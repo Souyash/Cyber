@@ -14,24 +14,104 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'sophos-navy': '#001A4D',
-        'sophos-blue': '#002B80',
-        'sophos-electric': '#0055FF',
-        'sophos-cyan': '#00A3FF',
-        'crowdstrike-red': '#FF2E4D',
-        'obsidian-void': '#04060F',
-        'dark-surface': '#0B0F19',
-        'dark-surface-container': '#141D30',
-        'dark-surface-container-low': '#0F1524',
-        'dark-surface-container-lowest': '#070A14',
+        'obsidian-void': '#050711',
+        'electric-cyan': '#00A3FF',
+        'cyan-badge': '#4FD1EA',
+        'signal-amber': '#FF9838',
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'light-primary': '#00629D',
+        'light-on-primary': '#FFFFFF',
+        'dark-primary': '#98CBFF',
+        'dark-on-primary': '#003354',
+        'dark-primary-container': '#00A3FF',
+        'dark-on-primary-container': '#00375A',
+        'dark-secondary': '#FFB782',
+        'dark-on-secondary': '#4F2500',
+        'dark-secondary-container': '#DB7614',
+        'dark-on-secondary-container': '#301500',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#EB8104',
+        'dark-on-tertiary-container': '#522900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131E',
+        'dark-on-background': '#E1E1F2',
+        'dark-surface': '#10131E',
+        'dark-surface-dim': '#10131E',
+        'dark-surface-bright': '#363845',
+        'dark-surface-container-lowest': '#0B0E19',
+        'dark-surface-container-low': '#191B27',
+        'dark-surface-container': '#1D1F2B',
+        'dark-surface-container-high': '#272936',
+        'dark-surface-container-highest': '#323441',
+        'dark-on-surface': '#E1E1F2',
+        'dark-surface-variant': '#3F4852',
+        'dark-on-surface-variant': '#BEC7D4',
+        'dark-outline': '#88919D',
+        'dark-outline-variant': '#3F4852',
+        'dark-inverse-surface': '#E1E1F2',
+        'dark-inverse-on-surface': '#2E303C',
+        'dark-inverse-primary': '#00629D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
       },
       fontFamily: {
-        'headline': ['"Fabric Grotesk"', '"Hanken Grotesk"', '"Space Grotesk"', '"Wix Madefor Display"', 'sans-serif'],
-        'body': ['"Fabric Grotesk"', '"Hanken Grotesk"', '"Instrument Sans"', 'sans-serif'],
+        'display': ['"Fabric Grotesk"', '"Space Grotesk"', '"Hanken Grotesk"', 'sans-serif'],
+        'headline': ['"Fabric Grotesk"', '"Space Grotesk"', '"Hanken Grotesk"', 'sans-serif'],
+        'title': ['"Fabric Grotesk"', '"Instrument Sans"', 'sans-serif'],
+        'body': ['"Fabric Grotesk"', '"Instrument Sans"', 'sans-serif'],
+        'label': ['"Fabric Grotesk"', '"Instrument Sans"', 'sans-serif'],
         'mono': ['"Red Hat Mono"', '"JetBrains Mono"', 'monospace'],
-      }
-    }
-  }
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
 };
 </script>
 
@@ -58,12 +138,12 @@ globalThis.tailwind.config = {
     }
   </style>
 </head>
-<body class="bg-[#050711] text-gray-100 font-body antialiased selection:bg-sophos-cyan selection:text-white">
+<body class="bg-obsidian-void text-dark-on-surface font-body antialiased selection:bg-electric-cyan selection:text-obsidian-void">
 
   <!-- ====================================================================
        Navigation Header (Exact Match to Uploaded Rebound Design)
        ==================================================================== -->
-  <header class="sticky top-0 z-50 w-full bg-[#05060A]/85 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-8 transition-all">
+  <header class="sticky top-0 z-50 w-full bg-obsidian-void/90 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-8 transition-all">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       
       <!-- Brand Logo (Left Side: Stylized Icon + Metallic Typography) -->
@@ -122,86 +202,93 @@ globalThis.tailwind.config = {
     </div>
   </header>
 
-  <main id="hero">
-    <!-- ====================================================================
-         3. Hero Section (Exact 1:1 Match to Uploaded Sophos Screenshot)
-         ==================================================================== -->
-    <section class="sophos-hero-gradient pt-16 pb-20 px-4 sm:px-8 text-center text-white relative overflow-hidden">
-      <div class="max-w-5xl mx-auto flex flex-col items-center gap-6 relative z-10">
-        
-        <!-- Main Headline -->
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-headline font-semibold tracking-tight text-white max-w-4xl">
-          Introducing Trapsdetect Fusion
-        </h1>
+  <main id="hero" class="flex-1 flex flex-col">
+      <!-- Hero Section (Faithful to Reference BG Theme) -->
+      <section class="relative overflow-hidden bg-obsidian-void hero-grid-bg pt-section pb-gutter-xl">
+        <div class="absolute inset-0 hero-top-glow pointer-events-none" aria-hidden="true"></div>
 
-        <!-- Subheadline -->
-        <p class="text-base sm:text-xl text-blue-100 max-w-3xl font-body leading-relaxed">
-          Trapsdetect Fusion sees everything, connects everything, and enables your defenses to respond as one. It's the industry's most complete cyber defense system, engineered for a world where threats move at AI speed.
-        </p>
+        <div class="relative z-10 max-w-5xl mx-auto px-gutter-lg flex flex-col items-center text-center gap-gutter-lg">
+          <!-- Hero Status Badge -->
+          <span role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-low/90 border border-dark-outline-variant text-dark-primary px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-label-lg text-cyan-badge" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-label-sm text-dark-primary font-medium tracking-wide">AI-Powered Cyber Defense</span>
+          </span>
 
-        <!-- CTA Pair -->
-        <div class="flex flex-wrap items-center justify-center gap-5 pt-2">
-          <button type="button" data-open-modal="demo" class="rounded-full bg-white text-[#001A4D] font-bold px-8 py-3.5 hover:bg-blue-50 transition-all text-base shadow-xl">
-            Explore Trapsdetect Fusion
-          </button>
-          <a href="#simulator" class="text-white hover:text-cyan-300 font-medium text-base flex items-center gap-1.5 transition-colors">
-            <span>Watch On-Demand</span>
-            <span class="text-lg">→</span>
-          </a>
-        </div>
+          <!-- Display Headline -->
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance max-w-4xl font-semibold">
+            AI-Driven Cyber Resilience for Critical <span class="text-signal-amber">Organizations</span>
+          </h1>
 
-        <!-- Video / Interactive Card with Glowing Cyber Orb & Play Button (Exact Match) -->
-        <div class="w-full max-w-4xl mt-8 rounded-2xl bg-[#060D1E] border border-blue-400/20 shadow-2xl relative overflow-hidden aspect-[16/9] flex items-center justify-center group">
-          <!-- Background Cyber Mesh Visual -->
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcKWubcwUr1oRz3riDx7N50-mJSgAQsIxh9CPfNaCQNDpUexUllfNVvQmMHGWgUu7iF4p96NEig0g6-3G3ZidJWBV5hy6PIMxRBKYY06NomKehVsSTXYCnKGveBJfl8R4Dt0fQFO6qbpfbqGf468Q97wKDWxZPkcnOPLC99kpKMIrFaDjU_qyUH6L8x_YGq2w1hSciLUOrisgT2XekUJc6m6FuXMgRTKy0W6IXoEquv_2-Aq99VgRyaA" alt="Trapsdetect Fusion 3D Cyber Core" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen transform transition-transform duration-700 group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060D1E] via-transparent to-[#060D1E]/60 pointer-events-none"></div>
+          <!-- Subheadline -->
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-2xl leading-relaxed">
+            Experience seamless threat exposure management powered by AI agents, designed to identify vulnerabilities, prioritize risks, and reduce exposure; all in real time.
+          </p>
 
-          <!-- Video Card Center Content -->
-          <div class="relative z-10 flex flex-col items-center gap-4 text-center">
-            <div class="flex items-center gap-2 text-sm font-headline tracking-widest uppercase font-bold text-cyan-300">
-              <span class="material-symbols-outlined text-lg">shield</span>
-              <span>TRAPSDETECT FUSION</span>
-            </div>
+          <!-- Primary CTA Pair -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <a href="#demo-modal" data-open-modal="demo" class="inline-flex items-center justify-center gap-gutter-md rounded-full bg-dark-on-surface text-dark-surface-container-lowest pl-gutter-lg pr-gutter-xs py-gutter-xs font-body font-medium transition-colors hover:bg-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <span class="font-body text-label-lg font-semibold">Get in Touch</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cyan-badge text-dark-surface-container-lowest" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">north_east</span>
+              </span>
+            </a>
 
-            <!-- Big Circular Play Button -->
-            <button id="hero-play-video-btn" type="button" class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border-2 border-white flex items-center justify-center text-white hover:bg-white hover:text-[#001A4D] hover:scale-110 transition-all shadow-2xl group/play">
-              <span class="material-symbols-outlined text-4xl ml-1">play_arrow</span>
-            </button>
-            <span class="text-xs text-blue-200 font-mono tracking-wider">CLICK TO SIMULATE LIVE FUSION DEFENSE</span>
+            <a href="#simulator" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-surface-container/70 border border-dark-outline-variant text-dark-on-surface px-gutter-lg py-gutter-sm font-body font-medium transition-colors hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <span class="font-body text-label-lg font-semibold">Request a Demo</span>
+            </a>
           </div>
         </div>
 
-      </div>
-    </section>
+        <!-- 3D Glass Wave Visual -->
+        <div class="relative max-w-7xl mx-auto px-gutter-lg mt-gutter-lg">
+          <div class="relative rounded-xl overflow-hidden border border-dark-outline-variant/30 shadow-2xl">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWRSqP6oP1xkc0_SrplINoaohb4K0AVbNYqadtDkMxnBJh4dTsQfYP4y87SeIyLJSl2VDoTKcff567gedBwev-D0dCNwofmSVXTk9yMhOXXWaRWQtmBqPm_2U5OvNFxTyrQMezsCJ8Z0vEW4MEsrNsMEHS_Ma_v4eNGC-pzJgnaiXYnUNjNFsskFSkMYgwPqoZTNZVSL_JANe70uRMUPrXm7-Qnyw49XGHjZng_Xg6mXLNCCStjHnfbw" alt="Sculptural electric cyan glass wave representing real-time AI cyber defense telemetry" class="w-full h-80 md:h-[420px] object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-void via-obsidian-void/30 to-transparent pointer-events-none" aria-hidden="true"></div>
+          </div>
+        </div>
 
-    <!-- ====================================================================
-         4. CrowdStrike-Style Speed Benchmarks (< 12s vs 1-10-60)
-         ==================================================================== -->
-    <section class="bg-[#050711] text-white py-16 border-y border-dark-outline-variant/40">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="p-6 rounded-xl bg-[#0B0F19] border border-blue-500/20 flex flex-col gap-2">
-          <span class="font-mono text-4xl text-[#00A3FF] font-bold tabular-nums">&lt; 12s</span>
-          <h2 class="font-headline text-lg font-semibold text-white">Autonomous Triage Latency</h2>
-          <p class="font-body text-sm text-gray-400">AI agents correlate asset context and active exploit signals before manual queues form.</p>
+        <!-- Trusted Organizations Bar -->
+        <div id="trusted" class="relative z-10 max-w-6xl mx-auto px-gutter-lg pt-gutter-xl flex flex-col items-center gap-gutter-lg">
+          <p class="font-body text-label-sm text-cyan-badge tracking-wide uppercase font-mono">Trusted by leading organizations</p>
+          <div class="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-lg items-center justify-items-center text-dark-on-surface-variant/80">
+            <span class="font-headline text-title-md tracking-tight font-semibold">Sysco</span>
+            <span class="font-body text-title-md font-semibold tracking-wider uppercase">McKesson</span>
+            <span class="font-headline text-title-lg font-bold tracking-tight">lyft</span>
+            <span class="font-body text-title-md">Shutterfly</span>
+            <span class="font-body text-label-lg font-semibold tracking-widest uppercase">HITACHI</span>
+            <span class="font-body text-title-md font-semibold tracking-tight">servicenow</span>
+            <span class="font-body text-label-lg font-semibold tracking-wide">HD Hyundai</span>
+            <span class="font-headline text-title-lg italic font-bold">flex</span>
+          </div>
         </div>
-        <div class="p-6 rounded-xl bg-[#0B0F19] border border-blue-500/20 flex flex-col gap-2">
-          <span class="font-mono text-4xl text-[#FF9838] font-bold tabular-nums">99.4%</span>
-          <h2 class="font-headline text-lg font-semibold text-white">Attack Path Visibility</h2>
-          <p class="font-body text-sm text-gray-400">Continuous mapping across hybrid cloud, identity fabrics, and critical edge workloads.</p>
+      </section>
+
+      <!-- Real-Time Telemetry Metrics Strip -->
+      <section id="telemetry" class="bg-dark-surface-container-lowest border-y border-dark-outline-variant/40 py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-display-md-mobile md:text-display-md text-dark-primary tabular-nums font-bold">&lt; 12s</span>
+            <h2 class="font-body text-title-md text-dark-on-surface font-semibold">Autonomous Triage Latency</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">AI agents correlate asset context and active exploit signals before manual queues form.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-display-md-mobile md:text-display-md text-signal-amber tabular-nums font-bold">99.4%</span>
+            <h2 class="font-body text-title-md text-dark-on-surface font-semibold">Attack Path Visibility</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Continuous mapping across hybrid cloud, identity fabrics, and critical edge workloads.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-display-md-mobile md:text-display-md text-success tabular-nums font-bold">4.2x</span>
+            <h2 class="font-body text-title-md text-dark-on-surface font-semibold">Faster Exposure Reduction</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Eliminate noise by prioritizing only reachable vulnerabilities tied to crown-jewel assets.</p>
+          </div>
         </div>
-        <div class="p-6 rounded-xl bg-[#0B0F19] border border-blue-500/20 flex flex-col gap-2">
-          <span class="font-mono text-4xl text-[#34D399] font-bold tabular-nums">4.2x</span>
-          <h2 class="font-headline text-lg font-semibold text-white">Faster Exposure Reduction</h2>
-          <p class="font-body text-sm text-gray-400">Eliminate noise by prioritizing only reachable vulnerabilities tied to crown-jewel assets.</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
     <!-- ====================================================================
          5. CrowdStrike Red Tempest vs Blue Solano Dual-Agent Learning Loop
          (Exact Match to Uploaded Screenshot)
          ==================================================================== -->
-    <section id="convergence" class="bg-[#050711] text-white py-20 px-4 sm:px-8 border-b border-gray-800 relative overflow-hidden">
+    <section id="convergence" class="bg-obsidian-void text-white py-20 px-4 sm:px-8 border-b border-gray-800 relative overflow-hidden">
       <!-- Glow ambience -->
       <div class="absolute inset-0 bg-radial from-red-600/5 via-transparent to-transparent pointer-events-none"></div>
 
@@ -331,7 +418,7 @@ globalThis.tailwind.config = {
          5. CrowdStrike Red Tempest vs Blue Solano Dual-Agent Learning Loop
          (Exact Match to Uploaded Screenshot)
          ==================================================================== -->
-        <section id="convergence" class="bg-[#050711] text-white py-20 px-4 sm:px-8 border-b border-gray-800 relative overflow-hidden">
+        <section id="convergence" class="bg-obsidian-void text-white py-20 px-4 sm:px-8 border-b border-gray-800 relative overflow-hidden">
       <!-- Ambient Glow Behind Wings -->
       <div class="absolute inset-0 bg-radial from-red-600/5 via-cyan-500/5 to-transparent pointer-events-none"></div>
 
@@ -509,7 +596,7 @@ globalThis.tailwind.config = {
     <!-- ====================================================================
          5. Sophos-Style Synchronized Security Platform Tabs
          ==================================================================== -->
-    <section id="modules" class="bg-[#060D1E] text-white py-20 px-6 scroll-mt-16">
+    <section id="modules" class="bg-dark-surface border-b border-dark-outline-variant/40 text-white py-20 px-6 scroll-mt-16">
       <div class="max-w-7xl mx-auto flex flex-col gap-10">
         
         <div class="flex flex-col gap-2 max-w-2xl">
@@ -666,7 +753,7 @@ globalThis.tailwind.config = {
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="flex flex-col gap-1">
         <span class="font-headline text-lg font-bold text-white tracking-tight">TRAPS<span class="text-[#0055FF]">DETECT</span></span>
-        <span>© 2026 Trapsdetect Inc. All rights reserved. Gartner Magic Quadrant Leader.</span>
+        <span>&copy; 2026 Trapsdetect Inc. All rights reserved. Gartner Magic Quadrant Leader.</span>
       </div>
       <div class="flex flex-wrap items-center gap-6 text-gray-300">
         <a href="#modules" class="hover:text-white">Products</a>
@@ -686,7 +773,7 @@ globalThis.tailwind.config = {
     <!-- Scout Header -->
     <div class="bg-white border-b border-gray-100 p-3.5 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="text-amber-500 font-bold text-sm">✦</span>
+        <span class="text-amber-500 font-bold text-sm"></span>
         <div class="flex flex-col">
           <span class="font-bold text-sm text-gray-900 leading-tight">Scout</span>
           <span class="text-[11px] text-gray-500 leading-tight">AI Chat Assistant</span>
@@ -727,7 +814,7 @@ globalThis.tailwind.config = {
 
       <!-- Input Bar (Exact Match to Screenshot) -->
       <form id="scout-chat-form" class="mt-2 relative flex items-center">
-        <input id="scout-chat-input" type="text" placeholder="Ask ✦ Scout a question" class="w-full text-xs rounded-full border border-gray-300 pl-4 pr-16 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0055FF] focus:ring-1 focus:ring-[#0055FF]">
+        <input id="scout-chat-input" type="text" placeholder="Ask  Scout a question" class="w-full text-xs rounded-full border border-gray-300 pl-4 pr-16 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0055FF] focus:ring-1 focus:ring-[#0055FF]">
         <div class="absolute right-2 flex items-center gap-1.5">
           <button type="button" class="text-gray-400 hover:text-gray-700" aria-label="Voice">
             <span class="material-symbols-outlined text-base">mic</span>
