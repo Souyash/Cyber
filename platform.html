@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Architecture — Trapsdetect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-void': '#050711',
+        'electric-cyan': '#00A3FF',
+        'cyan-badge': '#4FD1EA',
+        'signal-amber': '#FF9838',
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'dark-primary': '#98CBFF',
+        'dark-on-primary': '#003354',
+        'dark-background': '#10131E',
+        'dark-on-background': '#E1E1F2',
+        'dark-surface': '#10131E',
+        'dark-surface-container-lowest': '#0B0E19',
+        'dark-surface-container-low': '#191B27',
+        'dark-surface-container': '#1D1F2B',
+        'dark-surface-container-high': '#272936',
+        'dark-surface-container-highest': '#323441',
+        'dark-on-surface': '#E1E1F2',
+        'dark-on-surface-variant': '#BEC7D4',
+        'dark-outline': '#88919D',
+        'dark-outline-variant': '#3F4852',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fabric Grotesk"', '"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Fabric Grotesk"', '"Space Grotesk"', 'sans-serif'],
+        'title': ['"Fabric Grotesk"', '"Inter"', 'sans-serif'],
+        'body': ['"Fabric Grotesk"', '"Inter"', 'sans-serif'],
+        'label': ['"Fabric Grotesk"', '"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      }
+    }
+  }
+};
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      vertical-align: middle;
+    }
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(152, 203, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(152, 203, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-top-glow {
+      background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(0, 163, 255, 0.22) 0%, rgba(5, 7, 17, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-obsidian-void text-dark-on-surface font-body antialiased selection:bg-electric-cyan selection:text-obsidian-void">
+  <div class="min-h-screen flex flex-col bg-obsidian-void">
+
+    <!-- Navigation Header (Exact Match to Uploaded Rebound Design) -->
+    <header class="sticky top-0 z-50 w-full bg-[#05060A]/85 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-8 transition-all">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        
+        <!-- Brand Logo (Left Side: Stylized Icon + Metallic Typography) -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/90 group-hover:text-white group-hover:border-white/30 transition-all shadow-inner">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12"/>
+              <path d="M12 6a6 6 0 0 1 6 6c0 3.314-2.686 6-6 6"/>
+              <path d="M12 10a2 2 0 0 1 2 2"/>
+            </svg>
+          </div>
+          <span class="font-headline font-semibold text-lg sm:text-xl tracking-tight text-white group-hover:text-gray-200 transition-colors">
+            Trapsdetect
+          </span>
+        </a>
+
+        <!-- Center Segmented Pill Navigation Island -->
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center bg-[#07080C]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
+          <a href="index.html" class="text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+            Home
+          </a>
+          <!-- Active Tab: Inset Dark Pill -->
+          <a href="platform.html" aria-current="page" class="rounded-full bg-[#1A1D26] border border-white/15 text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_8px_rgba(0,0,0,0.4)] transition-all">
+            Platform
+          </a>
+          <a href="solutions.html" class="text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+            Solutions
+          </a>
+          <a href="index.html#simulator" class="text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+            Company
+          </a>
+        </nav>
+
+        <!-- Right Side: Double-Ring Tactile Capsule Button ("Get Yours") -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" data-open-modal="demo" class="group relative inline-flex items-center justify-center p-[2px] rounded-full bg-gradient-to-b from-white/20 via-white/5 to-black/60 shadow-[0_4px_16px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:from-white/30 transition-all duration-300">
+            <div class="px-6 py-2 rounded-full bg-gradient-to-b from-[#1C1F28] to-[#0E1017] border border-white/10 group-hover:border-white/25 group-hover:from-[#232733] transition-all flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+              <span class="font-headline text-xs sm:text-sm font-medium tracking-wide text-white">Get Yours</span>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- Platform Hero -->
+      <section class="relative overflow-hidden bg-obsidian-void hero-grid-bg pt-section pb-gutter-xl">
+        <div class="absolute inset-0 hero-top-glow pointer-events-none" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-gutter-lg flex flex-col items-center text-center gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-low/90 border border-dark-outline-variant text-dark-primary px-gutter-md py-gutter-xs font-mono text-label-sm">
+            <span class="material-symbols-outlined text-label-lg text-cyan-badge">hub</span>
+            <span>Zero-Agent Deception Fabric Architecture</span>
+          </span>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface max-w-3xl">
+            Deterministic Deception &amp; Sub-Second <span class="text-signal-amber">Isolation</span>
+          </h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant max-w-2xl">
+            Trapsdetect eliminates the latency of traditional telemetry pipelines. By deploying agentless honeytokens and synthetic lures, any touch triggers an instant blast-radius severance.
+          </p>
+        </div>
+      </section>
+
+      <!-- Architecture 3-Tier Grid -->
+      <section class="bg-dark-surface-container-lowest border-y border-dark-outline-variant/40 py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-label-sm text-cyan-badge uppercase tracking-wider">3-Tier Execution Model</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              How Trapsdetect Operates Behind the Wire
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-sm text-dark-primary">TIER 01 • SEEDING</span>
+                <h3 class="font-body text-title-lg text-dark-on-surface">Agentless Lure Distribution</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Automatically provisions synthetic AWS IAM roles, bait Active Directory SPNs, decoy S3 buckets, and fake API routes mimicking production naming schemes.
+                </p>
+              </div>
+              <span class="font-mono text-label-sm text-cyan-badge">Zero Host Overhead</span>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-sm text-signal-amber">TIER 02 • CORRELATION</span>
+                <h3 class="font-body text-title-lg text-dark-on-surface">Deterministic Attribution</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Any invocation on a canary represents an adversary intrusion attempt with zero false positives. Real-time packet inspection maps attacker TTPs to MITRE ATT&amp;CK.
+                </p>
+              </div>
+              <span class="font-mono text-label-sm text-signal-amber">100% Fidelity</span>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-sm text-success">TIER 03 • CONTAINMENT</span>
+                <h3 class="font-body text-title-lg text-dark-on-surface">Machine-Speed Quarantine</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Within &lt; 480ms, Trapsdetect invalidates compromised credentials, applies ephemeral WAF blocking rules, and isolates compromised pods via Calico/Cilium.
+                </p>
+              </div>
+              <span class="font-mono text-label-sm text-success">&lt; 480ms Execution</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Developer CLI Section -->
+      <section class="bg-dark-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-center">
+          <div class="flex flex-col gap-gutter-md">
+            <span class="font-mono text-label-sm text-cyan-badge uppercase tracking-wider">DevOps &amp; Infrastructure as Code</span>
+            <h2 class="font-headline text-headline-lg text-dark-on-surface">Manage Deception with `trapsctl`</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Deploy honeytokens across your CI/CD pipelines, Kubernetes manifests, and Terraform environments in a single command.
+            </p>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" data-open-modal="demo" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-on-surface text-dark-surface-container-lowest px-gutter-lg py-gutter-sm font-body text-label-lg font-semibold hover:bg-dark-primary transition-colors">
+                <span>Request API Access</span>
+                <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md font-mono text-mono-md text-dark-on-surface space-y-2">
+            <div class="text-dark-outline"># Install the Trapsdetect Engine CLI</div>
+            <div class="text-electric-cyan">$ curl -fsSL https://get.trapsdetect.io | sh</div>
+            <div class="text-dark-outline mt-3"># Deploy 50 canary tokens across AWS production</div>
+            <div class="text-dark-on-surface">$ trapsctl canary deploy --provider aws --env prod --types iam,s3</div>
+            <div class="text-success text-label-sm">
+              ✔ 25 Decoy IAM Roles provisioned<br>
+              ✔ 25 Ghost S3 Buckets created with synthetic access logs<br>
+              ✔ Status: Armed. Sub-second auto-quarantine active.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-void border-t border-dark-outline-variant/40 py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-headline text-title-md text-dark-on-surface">Traps<span class="text-electric-cyan">detect</span></span>
+          <span class="font-body text-label-sm text-dark-outline">Autonomous Cyber Deception for Critical Organizations.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg text-dark-on-surface-variant font-body text-label-sm">
+          <a href="index.html" class="hover:text-dark-on-surface">Home</a>
+          <a href="platform.html" class="hover:text-dark-on-surface">Platform</a>
+          <a href="solutions.html" class="hover:text-dark-on-surface">Solutions</a>
+          <span class="text-dark-outline">© 2026 Trapsdetect Inc.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="demo-modal" class="fixed inset-0 z-50 bg-obsidian-void/80 backdrop-blur-md hidden items-center justify-center p-gutter-md">
+    <div class="relative w-full max-w-lg rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
+      <button id="close-demo-modal" type="button" class="absolute top-gutter-md right-gutter-md p-1 text-dark-on-surface-variant hover:text-dark-on-surface" aria-label="Close modal">
+        <span class="material-symbols-outlined text-title-lg">close</span>
+      </button>
+      <h3 class="font-headline text-headline-md text-dark-on-surface">Request Architecture Access</h3>
+      <form id="demo-booking-form" class="flex flex-col gap-gutter-md">
+        <input type="email" required placeholder="Work Email" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm text-dark-on-surface">
+        <input type="text" required placeholder="Company" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm text-dark-on-surface">
+        <button type="submit" class="w-full py-gutter-sm rounded-full bg-dark-on-surface text-dark-surface-container-lowest font-body text-label-lg font-semibold hover:bg-dark-primary transition-colors">
+          Submit Request
+        </button>
+      </form>
+      <div id="demo-modal-success" class="hidden text-center py-gutter-md text-success font-semibold">
+        Request Received! An engineer will contact you shortly.
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="tilt3d.js"></script>
+</body>
+</html>

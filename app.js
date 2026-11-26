@@ -1,0 +1,522 @@
+/* ==========================================================================
+   Trapsdetect — Sophos + CrowdStrike Hybrid Interactive Engine
+   Includes Scout AI Chat Assistant, Adversary Simulator, ROI Calculator & Modules
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initReboundNav();
+  initScoutAssistant();
+  initSophosModuleTabs();
+  initAttackSimulator();
+  initRoiCalculator();
+  initModals();
+  initVideoModal();
+});
+
+/* --------------------------------------------------------------------------
+   0. Rebound Minimalist Navbar Tab Switcher & Mobile Menu
+   -------------------------------------------------------------------------- */
+function initReboundNav() {
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-nav-menu');
+  if (toggleBtn && menu) {
+    toggleBtn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+
+  const tabs = document.querySelectorAll('.rebound-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      tabs.forEach(t => {
+        t.classList.remove('active-rebound-tab', 'bg-[#1A1D26]', 'border', 'border-white/15', 'text-white');
+        t.classList.add('text-gray-400');
+      });
+      this.classList.add('active-rebound-tab', 'bg-[#1A1D26]', 'border', 'border-white/15', 'text-white');
+      this.classList.remove('text-gray-400');
+      if (menu && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+      }
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   1. Scout AI Chat Assistant (Sophos Floating Widget)
+   -------------------------------------------------------------------------- */
+function initScoutAssistant() {
+  const container = document.getElementById('scout-widget');
+  const toggleBtn = document.getElementById('toggle-scout-btn');
+  const chatForm = document.getElementById('scout-chat-form');
+  const chatInput = document.getElementById('scout-chat-input');
+  const chatMessages = document.getElementById('scout-messages');
+  const quickBtns = document.querySelectorAll('[data-scout-action]');
+
+  if (!container || !chatForm) return;
+
+  // Toggle minimize/maximize
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      container.classList.toggle('scout-minimized');
+      const isMin = container.classList.contains('scout-minimized');
+      toggleBtn.innerHTML = isMin ? '<span class="material-symbols-outlined text-lg">chat</span>' : '<span class="material-symbols-outlined text-lg">expand_more</span>';
+    });
+  }
+
+  // Handle Quick Action Buttons
+  quickBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const action = btn.getAttribute('data-scout-action');
+      handleUserQuery(action);
+    });
+  });
+
+  // Handle Form Submit
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const query = chatInput.value.trim();
+    if (!query) return;
+    chatInput.value = '';
+    handleUserQuery(query);
+  });
+
+  function handleUserQuery(text) {
+    // Add user bubble
+    const userBubble = document.createElement('div');
+    userBubble.className = 'self-end bg-[#0055ff] text-white text-xs rounded-xl rounded-tr-none px-3.5 py-2 max-w-[85%] my-1.5 shadow-sm';
+    userBubble.textContent = text;
+    chatMessages.appendChild(userBubble);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Simulate AI typing indicator
+    const typingIndicator = document.createElement('div');
+    typingIndicator.className = 'self-start bg-gray-100 text-gray-500 text-xs rounded-xl rounded-tl-none px-3 py-2 max-w-[85%] my-1.5 flex items-center gap-1';
+    typingIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce"></span><span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:0.2s]"></span><span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:0.4s]"></span>';
+    chatMessages.appendChild(typingIndicator);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    setTimeout(() => {
+      chatMessages.removeChild(typingIndicator);
+      const aiReply = document.createElement('div');
+      aiReply.className = 'self-start bg-gray-100 text-gray-800 text-xs rounded-xl rounded-tl-none p-3 max-w-[90%] my-1.5 leading-relaxed shadow-sm';
+
+      const lower = text.toLowerCase();
+      if (lower.includes('meeting') || lower.includes('book') || lower.includes('demo')) {
+        aiReply.innerHTML = `I'd be glad to schedule an architecture session! A Trapsdetect Senior Security Architect can walk you through live autonomous breach simulation and canary honeynet deployment. <button type="button" data-open-modal="demo" class="mt-2 block w-full py-1.5 rounded-lg bg-[#002266] text-white font-semibold text-center hover:bg-blue-700">Open Calendar Coordinate</button>`;
+      } else if (lower.includes('partner')) {
+        aiReply.textContent = `Welcome to the Trapsdetect MSP & Channel Partner Ecosystem! We offer 100% margin protection, NFR cloud deception licenses, and direct integration with your existing SOC/SIEM stack.`;
+      } else if (lower.includes('support')) {
+        aiReply.textContent = `Trapsdetect 24/7 Global SOC Incident Response hotline is live. For emergency containment assistance, call 1-800-TRAP-911 or trigger automated isolation via the platform HUD.`;
+      } else if (lower.includes('crowdstrike') || lower.includes('falcon') || lower.includes('sophos')) {
+        aiReply.textContent = `Trapsdetect Fusion bridges the gap between Sophos Synchronized Security and CrowdStrike Falcon speed: combining agentless deception honeynets with continuous adversary breach emulation for sub-480ms kill-chain containment.`;
+      } else {
+        aiReply.textContent = `Trapsdetect Fusion deploys deceptive canary honeytokens across cloud, identity, and workloads with zero false positives. Would you like to run a live adversary attack simulation?`;
+      }
+
+      chatMessages.appendChild(aiReply);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Rebind modal trigger if button was injected
+      const modalBtn = aiReply.querySelector('[data-open-modal="demo"]');
+      if (modalBtn) {
+        modalBtn.addEventListener('click', () => {
+          const modal = document.getElementById('demo-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        });
+      }
+    }, 850);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Sophos Module Tabs
+   -------------------------------------------------------------------------- */
+const MODULE_DATA = {
+  mdr: {
+    badge: 'SOPHOS MDR + CROWDSTRIKE FALCON COMPLETE HYBRID',
+    title: 'Managed Deception & Autonomous Containment',
+    description: '24/7/365 machine-speed triage that stops breaches in sub-second time. Legitimate traffic is never impacted because business systems never touch honeynets. When an adversary strikes, containment executes automatically across firewalls, IAM, and hypervisors.',
+    bullets: [
+      'Sub-480ms blast-radius severance across AWS WAF, Cloudflare, and Azure NSG',
+      'Zero false-positive alerts — 100% deterministic fidelity mathematically guaranteed',
+      'Automated Terraform, IAM, and Kubernetes NetworkPolicy remediation PRs',
+      'Court-admissible memory freeze and immutable forensic evidence vault'
+    ],
+    metric: '< 480ms',
+    metricLabel: 'Containment Latency'
+  },
+  bas: {
+    badge: 'CROWDSTRIKE ADVERSARY OVERDRIVE BREACH SIMULATION',
+    title: 'Continuous Autonomous Breach & Attack Simulation (BAS)',
+    description: 'Replace annual point-in-time penetration tests with continuous 24/7/365 adversary emulation. Safely stress-test your perimeter, cloud fabrics, and Active Directory against state-sponsored APTs and ransomware operators without risking production uptime.',
+    bullets: [
+      '1,400+ validated MITRE ATT&CK adversary tactics, techniques, and procedures',
+      'Safely emulates credential harvesting, Kerberoasting, and container escapes',
+      'Automatic drift detection against new CVEs and zero-day attack vectors',
+      'Executive-ready exposure scorecards and board-level risk metrics'
+    ],
+    metric: '1,400+',
+    metricLabel: 'Emulated TTPs'
+  },
+  cloud: {
+    badge: 'AGENTLESS CLOUD DECEPTION FABRIC',
+    title: 'Cloud & Kubernetes Canary Honeytoken Mesh',
+    description: 'Deploys synthetic breadcrumbs across your entire infrastructure without installing heavy endpoint drivers. Injects bait AWS IAM keys, ghost S3 storage buckets, poisoned GitHub tokens, and decoy Kubernetes service accounts.',
+    bullets: [
+      'Zero host performance overhead — completely cloud-native and agentless',
+      'Context-aware lure generation that mimics your true production naming schemes',
+      'Integrates in minutes via HashiCorp Terraform and Kubernetes Helm charts',
+      'Instant Tor exit-node and malicious IP geofencing on first invocation'
+    ],
+    metric: '74,180+',
+    metricLabel: 'Active Canaries'
+  },
+  ransomware: {
+    badge: 'PRECISION CRYPTOGRAPHIC STOPPER',
+    title: 'Ransomware Canary Tripwires & Process Freeze',
+    description: 'Places invisible, high-entropy canary files across network file shares and storage volumes. When ransomware begins encrypting files, it inevitably touches a canary file first. Trapsdetect instantly suspends the malicious PID, saving your critical data.',
+    bullets: [
+      'Halts LockBit, BlackCat, and Clop ransomware on first file modification',
+      'Sub-millisecond cryptographic entropy spike detection on write operations',
+      'Automated network NIC detachment preventing lateral malware propagation',
+      'Zero production data downtime and zero ransom negotiation required'
+    ],
+    metric: '0 Byte',
+    metricLabel: 'Data Loss'
+  },
+  identity: {
+    badge: 'ACTIVE DIRECTORY & ENTRA ID DEFENSE',
+    title: 'Identity Deception & Kerberos Trap Architecture',
+    description: 'Turn your Active Directory into a minefield for lateral movement. Trapsdetect registers decoy Service Principal Names (SPNs) and phantom high-privilege domain admins that sound alarms the moment a hacker attempts Kerberoasting or pass-the-hash attacks.',
+    bullets: [
+      'Detects unauthorized Active Directory queries and LDAP enumeration instantly',
+      'Issues poisoned Kerberos tickets containing forensic tracking beacons',
+      'Integrates seamlessly with Microsoft Entra ID, Okta, and on-premises AD',
+      'Prevents credential stuffing, golden ticket creation, and DC shadow attacks'
+    ],
+    metric: '100%',
+    metricLabel: 'Path Visibility'
+  }
+};
+
+function initSophosModuleTabs() {
+  const tabs = document.querySelectorAll('.sophos-tab-btn');
+  const badgeEl = document.getElementById('module-badge');
+  const titleEl = document.getElementById('module-title');
+  const descEl = document.getElementById('module-desc');
+  const bulletsEl = document.getElementById('module-bullets');
+  const metricEl = document.getElementById('module-metric');
+  const metricLabelEl = document.getElementById('module-metric-label');
+
+  if (!tabs.length || !titleEl) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-tab');
+      const data = MODULE_DATA[key];
+      if (!data) return;
+
+      tabs.forEach(t => {
+        t.classList.remove('active-tab', 'bg-white', 'text-blue-900', 'shadow-md');
+        t.classList.add('text-gray-300', 'hover:text-white');
+      });
+
+      tab.classList.add('active-tab', 'bg-white', 'text-blue-900', 'shadow-md');
+      tab.classList.remove('text-gray-300');
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.description;
+      if (metricEl) metricEl.textContent = data.metric;
+      if (metricLabelEl) metricLabelEl.textContent = data.metricLabel;
+
+      if (bulletsEl) {
+        bulletsEl.innerHTML = data.bullets.map(b => `
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[#00A3FF] text-lg shrink-0 mt-0.5">check_circle</span>
+            <span class="text-white font-body text-body-md">${b}</span>
+          </li>
+        `).join('');
+      }
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   3. Interactive Attack Simulator / Honeypot Sandbox HUD
+   -------------------------------------------------------------------------- */
+const SIMULATION_SCENARIOS = {
+  cred_token: {
+    title: 'Adversary Leaked AWS Canary Token Detonation',
+    ttp: 'T1078.004 (Cloud Accounts)',
+    sourceIp: '185.220.101.5 (Tor Exit Node, Frankfurt)',
+    target: 'Lure AWS IAM: arn:aws:iam::091823:user/devops-backup-svc',
+    logs: [
+      { text: '[00:00.012] [TRAPSDETECT SENSOR] Decoy AWS access key AKIA...9F4A invoked from anomalous IP 185.220.101.5', level: 'warn' },
+      { text: '[00:00.045] [CORRELATION] Match with synthetic lure dropped in decoy .git/config', level: 'info' },
+      { text: '[00:00.120] [ATT&CK MAP] T1078.004 Valid Accounts (Cloud) -> sts:GetCallerIdentity executed', level: 'warn' },
+      { text: '[00:00.280] [DECEPTION MESH] Dispatched poisoned IAM token profile to adversary', level: 'info' },
+      { text: '[00:00.390] [AUTONOMOUS CONTAINMENT] Blast radius isolated: Revoked temporary token & deployed Edge WAF blackhole', level: 'success' },
+      { text: '[00:00.480] [STATUS] Threat Neutralized in 468ms. Attacker confined to isolated sandbox tarpit.', level: 'success' }
+    ],
+    containmentAction: 'AWS IAM Session Annihilated & Edge WAF IP Drop Deployed in 468ms'
+  },
+  ransomware: {
+    title: 'Precision Ransomware Canary Encryption Tripwire',
+    ttp: 'T1486 (Data Encrypted for Impact)',
+    sourceIp: '10.14.88.192 (Compromised Finance Workstation)',
+    target: 'Canary Bait: \\\\FILESRV01\\Accounting\\2026_Q4_Executive_Payroll.xlsx',
+    logs: [
+      { text: '[00:00.008] [CANARY TRIPWIRE] Unauthorized entropy spike detected on lure file: 2026_Q4_Executive_Payroll.xlsx', level: 'danger' },
+      { text: '[00:00.034] [SIGNATURE] High-frequency write & rename attempt matching LockBit 3.0 heuristics', level: 'danger' },
+      { text: '[00:00.098] [ATT&CK MAP] T1486 Data Encrypted for Impact detected on decoy mount point', level: 'warn' },
+      { text: '[00:00.180] [MICRO-SEGMENTATION] Host 10.14.88.192 severed from enterprise VLAN 40 via 802.1X dynamic quarantine', level: 'success' },
+      { text: '[00:00.310] [FORENSIC FREEZE] Process PID 4912 memory frozen and dumped to secure evidence vault for analysis', level: 'success' },
+      { text: '[00:00.440] [STATUS] Zero production files touched. Total enterprise downtime avoided: 100%.', level: 'success' }
+    ],
+    containmentAction: 'VLAN Micro-Segment Severance & Process Memory Freeze in 440ms'
+  },
+  lateral_ad: {
+    title: 'Adversary Lateral Movement & Kerberoasting Trap',
+    ttp: 'T1558.003 (Steal/Forge Kerberos Tickets: Kerberoasting)',
+    sourceIp: '10.8.2.45 (Dev Pod: k8s-node-worker-04)',
+    target: 'Decoy Active Directory SPN: MSSQLSvc/sql-prod-db01.corp.internal',
+    logs: [
+      { text: '[00:00.015] [DECOY AD] Service Principal Name (SPN) requested for phantom account svc-db-backup', level: 'warn' },
+      { text: '[00:00.052] [DECEPTION MESH] Account has had zero legit logins in 365 days; exists purely as an acoustic lure', level: 'info' },
+      { text: '[00:00.110] [ATT&CK MAP] T1558.003 Kerberoasting detected from Kubernetes pod k8s-node-worker-04', level: 'danger' },
+      { text: '[00:00.220] [CONTAINMENT] Decoy TGS ticket issued with embedded honeypot hash containing forensic tracer payload', level: 'info' },
+      { text: '[00:00.350] [AEGIS ORCHESTRATOR] Kubernetes network policy applied: isolated pod egress & alerted SecOps', level: 'success' },
+      { text: '[00:00.480] [STATUS] Lateral attack chain truncated at step 2 of 7. Attack path eliminated.', level: 'success' }
+    ],
+    containmentAction: 'Kubernetes Network Egress Blocked & Poisoned Ticket Tracked'
+  },
+  api_shadow: {
+    title: 'Zero-Day API Recon & Shadow Endpoint Probing',
+    ttp: 'T1595 (Active Scanning & API Enumeration)',
+    sourceIp: '94.102.61.12 (External Crawler / Shodan Scout)',
+    target: 'Ghost API Endpoint: https://api.trapsdetect.cloud/v1/internal/admin_export',
+    logs: [
+      { text: '[00:00.005] [SHADOW RECON] Inbound POST request on undocumented decoy route /v1/internal/admin_export', level: 'warn' },
+      { text: '[00:00.021] [PAYLOAD INSPECT] Exploitation attempt: CVE-2024-GraphQL authorization fuzzing detected', level: 'danger' },
+      { text: '[00:00.089] [ADVERSARY FINGERPRINT] Tooling identified: Custom automated recon agent', level: 'info' },
+      { text: '[00:00.170] [TARPIT ACTIVE] Connection transitioned to synthetic latency tarpit (slow-drain 1 byte/sec)', level: 'info' },
+      { text: '[00:00.290] [CLOUD DEFENSE] IP added to global Edge Cloudflare/CloudFront blocklist with 0s cache propagation', level: 'success' },
+      { text: '[00:00.410] [STATUS] 0 true vulnerabilities exposed. Adversary burned reconnaissance assets.', level: 'success' }
+    ],
+    containmentAction: 'Edge Tarpit Engaged & Adversary Infrastructure Flagged Globally'
+  }
+};
+
+function initAttackSimulator() {
+  const terminal = document.getElementById('simulator-terminal');
+  const scenarioBtns = document.querySelectorAll('[data-scenario]');
+  const triggerBtn = document.getElementById('run-sim-btn');
+  const scenarioBadge = document.getElementById('sim-active-scenario-badge');
+  const ttpBadge = document.getElementById('sim-ttp-badge');
+  const containmentBanner = document.getElementById('sim-containment-result');
+  const latencyDisplay = document.getElementById('sim-latency-display');
+  
+  if (!terminal) return;
+
+  let currentKey = 'cred_token';
+  let isRunning = false;
+
+  function loadScenario(key) {
+    currentKey = key;
+    const scen = SIMULATION_SCENARIOS[key];
+    if (!scen) return;
+
+    scenarioBtns.forEach(b => {
+      if (b.getAttribute('data-scenario') === key) {
+        b.classList.add('bg-blue-900/40', 'border-blue-400', 'text-white');
+        b.classList.remove('text-gray-400');
+      } else {
+        b.classList.remove('bg-blue-900/40', 'border-blue-400', 'text-white');
+        b.classList.add('text-gray-400');
+      }
+    });
+
+    if (scenarioBadge) scenarioBadge.textContent = scen.title;
+    if (ttpBadge) ttpBadge.textContent = scen.ttp;
+    if (containmentBanner) {
+      containmentBanner.innerHTML = `<span class="material-symbols-outlined text-[#00A3FF] text-title-md">shield</span> Ready to simulate. Click "Trigger Adversary Attack" below.`;
+    }
+    if (latencyDisplay) latencyDisplay.textContent = '-- ms';
+
+    terminal.innerHTML = `
+      <div class="text-gray-500 text-mono-md">
+        # Trapsdetect Fusion Core [CROWDSTRIKE + SOPHOS SYNCHRONIZED ENGINE v4.2]
+        # Target Architecture: Hybrid AWS/EKS/Azure/EntraID
+        # Target: <span class="text-white">${scen.target}</span>
+        # Source Probe: <span class="text-[#FF9838]">${scen.sourceIp}</span>
+        # Ready to intercept. Click "Trigger Adversary Attack" to simulate.
+      </div>
+    `;
+  }
+
+  scenarioBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (isRunning) return;
+      loadScenario(btn.getAttribute('data-scenario'));
+    });
+  });
+
+  if (triggerBtn) {
+    triggerBtn.addEventListener('click', () => {
+      if (isRunning) return;
+      runSimulation(currentKey);
+    });
+  }
+
+  function runSimulation(key) {
+    const scen = SIMULATION_SCENARIOS[key];
+    if (!scen) return;
+    isRunning = true;
+    triggerBtn.disabled = true;
+    triggerBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+    terminal.innerHTML = `<div class="text-[#FF9838] text-mono-md font-bold mb-2">>>> [INJECTING ATTACK VECTOR] Vector: ${scen.title} ...</div>`;
+    
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index < scen.logs.length) {
+        const item = scen.logs[index];
+        let colorClass = 'text-gray-300';
+        if (item.level === 'warn') colorClass = 'text-[#FF9838]';
+        if (item.level === 'danger') colorClass = 'text-[#FF2E4D] font-bold';
+        if (item.level === 'success') colorClass = 'text-[#34D399] font-semibold';
+        if (item.level === 'info') colorClass = 'text-[#00A3FF]';
+
+        const line = document.createElement('div');
+        line.className = `text-mono-md py-0.5 ${colorClass}`;
+        line.textContent = item.text;
+        terminal.appendChild(line);
+        terminal.scrollTop = terminal.scrollHeight;
+        index++;
+      } else {
+        clearInterval(interval);
+        isRunning = false;
+        triggerBtn.disabled = false;
+        triggerBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+        if (containmentBanner) {
+          containmentBanner.innerHTML = `<span class="material-symbols-outlined text-[#34D399] text-title-md">check_circle</span> <strong>AUTO-CONTAINMENT SUCCEEDED:</strong> ${scen.containmentAction}`;
+        }
+        if (latencyDisplay) {
+          latencyDisplay.textContent = Math.floor(Math.random() * 60 + 410) + ' ms';
+        }
+      }
+    }, 450);
+  }
+
+  loadScenario('cred_token');
+}
+
+/* --------------------------------------------------------------------------
+   4. Video Simulation Modal Trigger
+   -------------------------------------------------------------------------- */
+function initVideoModal() {
+  const playBtn = document.getElementById('hero-play-video-btn');
+  if (!playBtn) return;
+
+  playBtn.addEventListener('click', () => {
+    const simSection = document.getElementById('simulator');
+    if (simSection) {
+      simSection.scrollIntoView({ behavior: 'smooth' });
+      // Auto run simulation
+      const runBtn = document.getElementById('run-sim-btn');
+      if (runBtn) {
+        setTimeout(() => runBtn.click(), 600);
+      }
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   5. Interactive ROI Calculator
+   -------------------------------------------------------------------------- */
+function initRoiCalculator() {
+  const empSlider = document.getElementById('calc-employees');
+  const cloudSlider = document.getElementById('calc-assets');
+  const empVal = document.getElementById('calc-emp-value');
+  const cloudVal = document.getElementById('calc-assets-value');
+
+  const metricDwell = document.getElementById('res-dwell-time');
+  const metricNoise = document.getElementById('res-noise-reduction');
+  const metricHours = document.getElementById('res-hours-saved');
+  const metricSavings = document.getElementById('res-dollar-saved');
+
+  if (!empSlider || !cloudSlider) return;
+
+  function update() {
+    const emps = parseInt(empSlider.value, 10);
+    const assets = parseInt(cloudSlider.value, 10);
+
+    if (empVal) empVal.textContent = emps.toLocaleString();
+    if (cloudVal) cloudVal.textContent = assets.toLocaleString();
+
+    const socHoursSaved = Math.round((emps * 0.12) + (assets * 0.35));
+    const annualSavingsK = Math.round(((emps * 140) + (assets * 450)) / 1000);
+
+    if (metricDwell) metricDwell.textContent = '< 9.4s';
+    if (metricNoise) metricNoise.textContent = '99.8%';
+    if (metricHours) metricHours.textContent = socHoursSaved.toLocaleString() + ' hrs/mo';
+    if (metricSavings) metricSavings.textContent = '$' + annualSavingsK.toLocaleString() + ',000';
+  }
+
+  empSlider.addEventListener('input', update);
+  cloudSlider.addEventListener('input', update);
+  update();
+}
+
+/* --------------------------------------------------------------------------
+   6. Modals
+   -------------------------------------------------------------------------- */
+function initModals() {
+  const openButtons = document.querySelectorAll('[data-open-modal="demo"]');
+  const modal = document.getElementById('demo-modal');
+  const closeButton = document.getElementById('close-demo-modal');
+  const form = document.getElementById('demo-booking-form');
+  const successState = document.getElementById('demo-modal-success');
+
+  if (!modal) return;
+
+  function openModal() {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    if (form && successState) {
+      form.classList.remove('hidden');
+      successState.classList.add('hidden');
+      form.reset();
+    }
+  }
+
+  openButtons.forEach(btn => btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal();
+  }));
+
+  if (closeButton) closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.classList.add('hidden');
+      if (successState) successState.classList.remove('hidden');
+    });
+  }
+}

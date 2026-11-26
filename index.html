@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trapsdetect Fusion — Synchronized Cyber Defense &amp; AI-Speed Resilience</title>
+  <meta name="description" content="Trapsdetect Fusion sees everything, connects everything, and enables your defenses to respond as one. The industry's most complete cyber defense system.">
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sophos-navy': '#001A4D',
+        'sophos-blue': '#002B80',
+        'sophos-electric': '#0055FF',
+        'sophos-cyan': '#00A3FF',
+        'crowdstrike-red': '#FF2E4D',
+        'obsidian-void': '#04060F',
+        'dark-surface': '#0B0F19',
+        'dark-surface-container': '#141D30',
+        'dark-surface-container-low': '#0F1524',
+        'dark-surface-container-lowest': '#070A14',
+      },
+      fontFamily: {
+        'headline': ['"Fabric Grotesk"', '"Hanken Grotesk"', '"Space Grotesk"', '"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Fabric Grotesk"', '"Hanken Grotesk"', '"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', '"JetBrains Mono"', 'monospace'],
+      }
+    }
+  }
+};
+</script>
+
+  <!-- Typography: Fabric Grotesk + Hanken Grotesk + Space Grotesk + Red Hat Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      vertical-align: middle;
+    }
+    .sophos-hero-gradient {
+      background: radial-gradient(circle at 50% 20%, #005ce6 0%, #002b80 40%, #001233 85%);
+    }
+    .scout-minimized #scout-body {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[#050711] text-gray-100 font-body antialiased selection:bg-sophos-cyan selection:text-white">
+
+  <!-- ====================================================================
+       Navigation Header (Exact Match to Uploaded Rebound Design)
+       ==================================================================== -->
+  <header class="sticky top-0 z-50 w-full bg-[#05060A]/85 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-8 transition-all">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo (Left Side: Stylized Icon + Metallic Typography) -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/90 group-hover:text-white group-hover:border-white/30 transition-all shadow-inner">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12"/>
+            <path d="M12 6a6 6 0 0 1 6 6c0 3.314-2.686 6-6 6"/>
+            <path d="M12 10a2 2 0 0 1 2 2"/>
+          </svg>
+        </div>
+        <span class="font-headline font-semibold text-lg sm:text-xl tracking-tight text-white group-hover:text-gray-200 transition-colors">
+          Trapsdetect
+        </span>
+      </a>
+
+      <!-- Center Segmented Pill Navigation Island -->
+      <nav aria-label="Main Navigation" class="hidden md:flex items-center bg-[#07080C]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
+        <!-- Active Tab: Inset Dark Pill -->
+        <a href="#hero" class="rebound-tab active-rebound-tab rounded-full bg-[#1A1D26] border border-white/15 text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_8px_rgba(0,0,0,0.4)] transition-all">
+          Home
+        </a>
+        <a href="#convergence" class="rebound-tab text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+          Platform
+        </a>
+        <a href="#modules" class="rebound-tab text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+          Solutions
+        </a>
+        <a href="#simulator" class="rebound-tab text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+          Company
+        </a>
+      </nav>
+
+      <!-- Right Side: Double-Ring Tactile Capsule Button ("Get Yours") -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" data-open-modal="demo" class="group relative inline-flex items-center justify-center p-[2px] rounded-full bg-gradient-to-b from-white/20 via-white/5 to-black/60 shadow-[0_4px_16px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:from-white/30 transition-all duration-300">
+          <div class="px-6 py-2 rounded-full bg-gradient-to-b from-[#1C1F28] to-[#0E1017] border border-white/10 group-hover:border-white/25 group-hover:from-[#232733] transition-all flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+            <span class="font-headline text-xs sm:text-sm font-medium tracking-wide text-white">Get Yours</span>
+          </div>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" type="button" class="md:hidden p-2 rounded-full bg-[#111319] border border-white/10 text-gray-300 hover:text-white" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav-menu" class="hidden md:hidden pt-4 pb-2 px-2 flex flex-col gap-2 border-t border-white/10 mt-3">
+      <a href="#hero" class="px-4 py-2 rounded-lg bg-[#1A1D26] text-white font-headline text-sm font-medium">Home</a>
+      <a href="#convergence" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 font-headline text-sm font-medium">Platform</a>
+      <a href="#modules" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 font-headline text-sm font-medium">Solutions</a>
+      <a href="#simulator" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 font-headline text-sm font-medium">Company</a>
+    </div>
+  </header>
+
+  <main id="hero">
+    <!-- ====================================================================
+         3. Hero Section (Exact 1:1 Match to Uploaded Sophos Screenshot)
+         ==================================================================== -->
+    <section class="sophos-hero-gradient pt-16 pb-20 px-4 sm:px-8 text-center text-white relative overflow-hidden">
+      <div class="max-w-5xl mx-auto flex flex-col items-center gap-6 relative z-10">
+        
+        <!-- Main Headline -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-headline font-semibold tracking-tight text-white max-w-4xl">
+          Introducing Trapsdetect Fusion
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-xl text-blue-100 max-w-3xl font-body leading-relaxed">
+          Trapsdetect Fusion sees everything, connects everything, and enables your defenses to respond as one. It's the industry's most complete cyber defense system, engineered for a world where threats move at AI speed.
+        </p>
+
+        <!-- CTA Pair -->
+        <div class="flex flex-wrap items-center justify-center gap-5 pt-2">
+          <button type="button" data-open-modal="demo" class="rounded-full bg-white text-[#001A4D] font-bold px-8 py-3.5 hover:bg-blue-50 transition-all text-base shadow-xl">
+            Explore Trapsdetect Fusion
+          </button>
+          <a href="#simulator" class="text-white hover:text-cyan-300 font-medium text-base flex items-center gap-1.5 transition-colors">
+            <span>Watch On-Demand</span>
+            <span class="text-lg">→</span>
+          </a>
+        </div>
+
+        <!-- Video / Interactive Card with Glowing Cyber Orb & Play Button (Exact Match) -->
+        <div class="w-full max-w-4xl mt-8 rounded-2xl bg-[#060D1E] border border-blue-400/20 shadow-2xl relative overflow-hidden aspect-[16/9] flex items-center justify-center group">
+          <!-- Background Cyber Mesh Visual -->
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcKWubcwUr1oRz3riDx7N50-mJSgAQsIxh9CPfNaCQNDpUexUllfNVvQmMHGWgUu7iF4p96NEig0g6-3G3ZidJWBV5hy6PIMxRBKYY06NomKehVsSTXYCnKGveBJfl8R4Dt0fQFO6qbpfbqGf468Q97wKDWxZPkcnOPLC99kpKMIrFaDjU_qyUH6L8x_YGq2w1hSciLUOrisgT2XekUJc6m6FuXMgRTKy0W6IXoEquv_2-Aq99VgRyaA" alt="Trapsdetect Fusion 3D Cyber Core" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen transform transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060D1E] via-transparent to-[#060D1E]/60 pointer-events-none"></div>
+
+          <!-- Video Card Center Content -->
+          <div class="relative z-10 flex flex-col items-center gap-4 text-center">
+            <div class="flex items-center gap-2 text-sm font-headline tracking-widest uppercase font-bold text-cyan-300">
+              <span class="material-symbols-outlined text-lg">shield</span>
+              <span>TRAPSDETECT FUSION</span>
+            </div>
+
+            <!-- Big Circular Play Button -->
+            <button id="hero-play-video-btn" type="button" class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border-2 border-white flex items-center justify-center text-white hover:bg-white hover:text-[#001A4D] hover:scale-110 transition-all shadow-2xl group/play">
+              <span class="material-symbols-outlined text-4xl ml-1">play_arrow</span>
+            </button>
+            <span class="text-xs text-blue-200 font-mono tracking-wider">CLICK TO SIMULATE LIVE FUSION DEFENSE</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. CrowdStrike-Style Speed Benchmarks (< 12s vs 1-10-60)
+         ==================================================================== -->
+    <section class="bg-[#050711] text-white py-16 border-y border-dark-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-xl bg-[#0B0F19] border border-blue-500/20 flex flex-col gap-2">
+          <span class="font-mono text-4xl text-[#00A3FF] font-bold tabular-nums">&lt; 12s</span>
+          <h2 class="font-headline text-lg font-semibold text-white">Autonomous Triage Latency</h2>
+          <p class="font-body text-sm text-gray-400">AI agents correlate asset context and active exploit signals before manual queues form.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-[#0B0F19] border border-blue-500/20 flex flex-col gap-2">
+          <span class="font-mono text-4xl text-[#FF9838] font-bold tabular-nums">99.4%</span>
+          <h2 class="font-headline text-lg font-semibold text-white">Attack Path Visibility</h2>
+          <p class="font-body text-sm text-gray-400">Continuous mapping across hybrid cloud, identity fabrics, and critical edge workloads.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-[#0B0F19] border border-blue-500/20 flex flex-col gap-2">
+          <span class="font-mono text-4xl text-[#34D399] font-bold tabular-nums">4.2x</span>
+          <h2 class="font-headline text-lg font-semibold text-white">Faster Exposure Reduction</h2>
+          <p class="font-body text-sm text-gray-400">Eliminate noise by prioritizing only reachable vulnerabilities tied to crown-jewel assets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. CrowdStrike Red Tempest vs Blue Solano Dual-Agent Learning Loop
+         (Exact Match to Uploaded Screenshot)
+         ==================================================================== -->
+    <section id="convergence" class="bg-[#050711] text-white py-20 px-4 sm:px-8 border-b border-gray-800 relative overflow-hidden">
+      <!-- Glow ambience -->
+      <div class="absolute inset-0 bg-radial from-red-600/5 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-6 relative z-10">
+        
+        <!-- Header text from screenshot -->
+        <p class="text-sm sm:text-base text-gray-300 max-w-3xl font-body">
+          Autonomous dual-agent learning loop to build cyber defense that learns faster than adversaries evolve.
+        </p>
+
+        <!-- CTA buttons from screenshot -->
+        <div class="flex items-center justify-center gap-4 mb-4">
+          <button type="button" data-open-modal="demo" class="rounded bg-[#FF002E] text-white font-semibold text-sm px-6 py-2.5 hover:bg-red-700 transition-colors flex items-center gap-1.5 shadow-lg shadow-red-600/25">
+            <span>Learn more</span>
+            <span>→</span>
+          </button>
+          <a href="#simulator" class="rounded border border-gray-600 text-white font-semibold text-sm px-6 py-2.5 hover:border-white transition-colors flex items-center gap-1.5">
+            <span>Explore research hub</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- ==============================================================
+             The Architecture Container
+             ============================================================== -->
+        <div class="w-full max-w-6xl flex flex-col items-center gap-4 pt-4">
+          
+          <!-- Top Red Pill Banner -->
+          <div class="w-full max-w-4xl py-3 px-6 rounded-full text-center font-headline text-xs sm:text-base font-semibold text-white tracking-wide border border-[#FF173D] bg-gradient-to-b from-[#660010] to-[#2B0007] shadow-xl shadow-red-900/40">
+            SafeMind Model Family &nbsp;•&nbsp; Open Models &nbsp;•&nbsp; Open Weights &nbsp;•&nbsp; CrowdStrike's Data &nbsp;•&nbsp; CrowdStrike Harnesses
+          </div>
+
+          <!-- Middle Routing Layer Pill -->
+          <div class="w-full max-w-4xl py-2.5 px-6 rounded-full text-center font-headline text-sm font-semibold text-white tracking-wide border border-gray-800 bg-gradient-to-b from-[#181B22] to-[#0D0E12] shadow-md">
+            Routing Layer
+          </div>
+
+          <!-- The Main Dual-Wing Convergence Funnel -->
+          <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-center relative my-2">
+            
+            <!-- Left Wing: Red Tempest (Adversary / Offensive) -->
+            <div class="lg:col-span-5 cs-funnel-red p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-left">
+              <div class="flex flex-col gap-1 shrink-0">
+                <h3 class="font-headline text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Red Tempest</h3>
+                <span class="font-mono text-xs text-[#FFA3AF] tracking-widest font-bold uppercase">ADVERSARY</span>
+                <span class="inline-block mt-2 px-3 py-0.5 rounded-full border border-white/60 text-white font-mono text-xs w-fit">
+                  Offensive
+                </span>
+              </div>
+
+              <div class="space-y-1.5 text-xs sm:text-sm font-body text-white font-medium">
+                <div>Finding Vulnerabilities</div>
+                <div>Finding Exploits</div>
+                <div>Finding Ways to Attack</div>
+              </div>
+            </div>
+
+            <!-- Center Convergence Loop (The Rotating Dual-Color Nucleus) -->
+            <div class="lg:col-span-2 flex items-center justify-center relative my-4 lg:my-0">
+              <div class="relative w-28 h-28 flex items-center justify-center">
+                
+                <!-- Cycling Ring of Glowing Dots -->
+                <div class="absolute inset-0 rounded-full border border-dashed border-gray-700/60 cs-loop-pulse">
+                  <!-- Red Dots on Left Half -->
+                  <span class="absolute top-1 left-7 w-2 h-2 rounded-full bg-[#FF173D] shadow-lg shadow-red-500"></span>
+                  <span class="absolute top-4 left-3 w-2.5 h-2.5 rounded-full bg-[#FF173D] shadow-lg shadow-red-500"></span>
+                  <span class="absolute top-11 left-1 w-2.5 h-2.5 rounded-full bg-[#FF173D] shadow-lg shadow-red-500"></span>
+                  <span class="absolute bottom-5 left-3 w-2 h-2 rounded-full bg-[#FF173D] shadow-lg shadow-red-500"></span>
+                  <span class="absolute bottom-1 left-8 w-2 h-2 rounded-full bg-[#FF173D] shadow-lg shadow-red-500"></span>
+
+                  <!-- Cyan Dots on Right Half -->
+                  <span class="absolute top-1 right-7 w-2 h-2 rounded-full bg-[#00E5FF] shadow-lg shadow-cyan-400"></span>
+                  <span class="absolute top-4 right-3 w-2.5 h-2.5 rounded-full bg-[#00E5FF] shadow-lg shadow-cyan-400"></span>
+                  <span class="absolute top-11 right-1 w-2.5 h-2.5 rounded-full bg-[#00E5FF] shadow-lg shadow-cyan-400"></span>
+                  <span class="absolute bottom-5 right-3 w-2 h-2 rounded-full bg-[#00E5FF] shadow-lg shadow-cyan-400"></span>
+                  <span class="absolute bottom-1 right-8 w-2 h-2 rounded-full bg-[#00E5FF] shadow-lg shadow-cyan-400"></span>
+                </div>
+
+                <!-- Center Core Ball with Red/Blue Gradient -->
+                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-[#FF173D] to-[#00E5FF] p-0.5 shadow-2xl flex items-center justify-center">
+                  <div class="w-full h-full rounded-full bg-[#070A14] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-base">sync</span>
+                  </div>
+                </div>
+
+                <!-- Cycle Arrows on Sides -->
+                <span class="absolute left-1 text-white font-mono text-sm font-bold">&lt;</span>
+                <span class="absolute right-1 text-white font-mono text-sm font-bold">&gt;</span>
+              </div>
+            </div>
+
+            <!-- Right Wing: Blue Solano (Protector / Defensive) -->
+            <div class="lg:col-span-5 cs-funnel-blue p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-left">
+              <div class="flex flex-col gap-1 shrink-0">
+                <h3 class="font-headline text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Blue Solano</h3>
+                <span class="font-mono text-xs text-[#99F6FF] tracking-widest font-bold uppercase">PROTECTOR</span>
+                <span class="inline-block mt-2 px-3 py-0.5 rounded-full border border-white/60 text-white font-mono text-xs w-fit">
+                  Defensive
+                </span>
+              </div>
+
+              <div class="space-y-1.5 text-xs sm:text-sm font-body text-white font-medium">
+                <div>Detects Threats</div>
+                <div>Stops Breaches</div>
+                <div>Uses Existing Cyber Tooling to Stop Attacks</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Pill: Unique Learning Loop -->
+          <div class="mt-2 py-2 px-6 rounded-full text-center font-headline text-xs sm:text-sm font-semibold text-white tracking-wide border border-gray-800 bg-[#0A0D15]">
+            SafeMind's Unique Learning Loop
+          </div>
+
+          <!-- Subline Tagline -->
+          <p class="text-xs sm:text-sm text-gray-400 font-body tracking-wider mt-1">
+            Constant Learning &nbsp;•&nbsp; Constant Goal Setting &nbsp;•&nbsp; Constant Improvement
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. CrowdStrike Red Tempest vs Blue Solano Dual-Agent Learning Loop
+         (Exact Match to Uploaded Screenshot)
+         ==================================================================== -->
+        <section id="convergence" class="bg-[#050711] text-white py-20 px-4 sm:px-8 border-b border-gray-800 relative overflow-hidden">
+      <!-- Ambient Glow Behind Wings -->
+      <div class="absolute inset-0 bg-radial from-red-600/5 via-cyan-500/5 to-transparent pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-6 relative z-10">
+        
+        <!-- Header Text from Screenshot -->
+        <p class="text-sm sm:text-base text-gray-300 max-w-3xl font-body">
+          learning loop to build cyber defense that learns faster than adversaries evolve.
+        </p>
+
+        <!-- CTA Action Buttons from Screenshot -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-2">
+          <button type="button" data-open-modal="demo" class="rounded bg-[#E00A1E] hover:bg-[#B30012] text-white font-semibold text-sm px-7 py-2.5 transition-colors flex items-center gap-2 shadow-lg shadow-red-900/40">
+            <span>Learn more</span>
+            <span class="text-base leading-none">→</span>
+          </button>
+          <a href="#simulator" class="rounded border border-gray-600 hover:border-white text-white font-semibold text-sm px-6 py-2.5 transition-colors flex items-center gap-2 bg-[#10131E]/80">
+            <span>Explore research hub</span>
+            <span class="text-base leading-none">→</span>
+          </a>
+        </div>
+
+        <!-- ==============================================================
+             The Full Convergence Architecture Graphic
+             ============================================================== -->
+        <div class="w-full max-w-6xl flex flex-col items-center gap-4 pt-4">
+          
+          <!-- Top SafeMind Model Family Pill Banner -->
+          <div class="w-full max-w-5xl py-3 px-6 rounded-full text-center font-headline text-xs sm:text-sm md:text-base font-semibold text-white tracking-wide border border-[#FF173D] bg-gradient-to-r from-[#4A000A] via-[#7A0512] to-[#4A000A] shadow-xl shadow-red-950/60 cs-glow-red">
+            SafeMind Model Family &nbsp;•&nbsp; Open Models &nbsp;•&nbsp; Open Weights &nbsp;•&nbsp; CrowdStrike's Data &nbsp;•&nbsp; CrowdStrike Harnesses
+          </div>
+
+          <!-- Middle Routing Layer Pill -->
+          <div class="w-full max-w-5xl py-2.5 px-6 rounded-xl sm:rounded-2xl text-center font-headline text-sm font-semibold text-white tracking-wide border border-white/10 bg-gradient-to-b from-[#1C1F28] to-[#0E1017] shadow-lg">
+            Routing Layer
+          </div>
+
+          <!-- The Main Dual-Wing Convergence Funnel Container -->
+          <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-center relative my-4">
+            
+            <!-- Left Wing: Red Tempest (Adversary / Offensive) -->
+            <div class="lg:col-span-5 relative w-full h-[180px] sm:h-[190px]">
+              <!-- Glowing Vector Funnel SVG -->
+              <svg viewBox="0 0 540 180" preserveAspectRatio="none" class="w-full h-full absolute inset-0 pointer-events-none drop-shadow-[0_0_15px_rgba(255,23,61,0.5)]">
+                <defs>
+                  <linearGradient id="redWingGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#7B0410" stop-opacity="0.95" />
+                    <stop offset="65%" stop-color="#4D020A" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#240105" stop-opacity="0.88" />
+                  </linearGradient>
+                </defs>
+                <path d="M 24 8 C 12 8 8 16 8 28 L 8 152 C 8 164 12 172 24 172 L 400 172 C 414 172 426 166 434 156 L 532 102 C 538 98 538 82 532 78 L 434 24 C 426 14 414 8 400 8 Z" 
+                      fill="url(#redWingGrad)" 
+                      stroke="#FF173D" 
+                      stroke-width="2.5" />
+              </svg>
+
+              <!-- Wing Content Overlay -->
+              <div class="relative z-10 w-full h-full flex items-center justify-between px-6 sm:px-8">
+                <!-- Left Titles -->
+                <div class="flex flex-col items-start gap-1 text-left">
+                  <h3 class="font-headline text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">Red Tempest</h3>
+                  <span class="font-mono text-xs text-[#FFA3AF] tracking-widest font-bold uppercase mt-1">ADVERSARY</span>
+                  <span class="inline-block mt-2 px-3.5 py-0.5 rounded-full border border-white text-white font-mono text-xs font-medium">
+                    Offensive
+                  </span>
+                </div>
+
+                <!-- Right Feature List (inside tapered section) -->
+                <div class="space-y-1.5 text-xs sm:text-sm font-body text-white font-normal text-left pr-6 sm:pr-10">
+                  <div class="hover:text-red-300 transition-colors">Finding Vulnerabilities</div>
+                  <div class="hover:text-red-300 transition-colors">Finding Exploits</div>
+                  <div class="hover:text-red-300 transition-colors">Finding Ways to Attack</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Convergence Nucleus & Loop Arrows -->
+            <div class="lg:col-span-2 flex items-center justify-center relative my-2 lg:my-0">
+              <div class="relative w-32 h-32 flex items-center justify-center">
+                
+                <!-- Top Flow Arrow ">" Pointing to Blue -->
+                <div class="absolute -top-1 left-1/2 -translate-x-1/2 flex items-center gap-1 text-white font-bold text-xs font-mono">
+                  <span class="opacity-80">⎯⎯⎯</span>
+                  <span class="text-base text-cyan-300 font-extrabold">&gt;</span>
+                </div>
+
+                <!-- Cycling Ring of Glowing Dual-Color Dots -->
+                <div class="absolute inset-2 rounded-full border border-gray-700/60 cs-loop-pulse">
+                  <!-- Red Dots (Adversary stream) -->
+                  <span class="absolute top-1 left-7 w-2 h-2 rounded-full bg-[#FF173D] shadow-[0_0_8px_#FF173D]"></span>
+                  <span class="absolute top-4 left-3 w-2.5 h-2.5 rounded-full bg-[#FF173D] shadow-[0_0_8px_#FF173D]"></span>
+                  <span class="absolute top-10 left-1 w-2.5 h-2.5 rounded-full bg-[#FF173D] shadow-[0_0_8px_#FF173D]"></span>
+                  <span class="absolute bottom-5 left-3 w-2 h-2 rounded-full bg-[#FF173D] shadow-[0_0_8px_#FF173D]"></span>
+                  <span class="absolute bottom-1 left-7 w-2 h-2 rounded-full bg-[#FF173D] shadow-[0_0_8px_#FF173D]"></span>
+
+                  <!-- Cyan Dots (Protector stream) -->
+                  <span class="absolute top-1 right-7 w-2 h-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
+                  <span class="absolute top-4 right-3 w-2.5 h-2.5 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
+                  <span class="absolute top-10 right-1 w-2.5 h-2.5 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
+                  <span class="absolute bottom-5 right-3 w-2.5 h-2.5 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
+                  <span class="absolute bottom-1 right-7 w-2 h-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
+                </div>
+
+                <!-- Center Core Ball (Split Red/Cyan Orb) -->
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#FF173D] via-[#0D0F16] to-[#00E5FF] p-0.5 shadow-2xl flex items-center justify-center relative z-10">
+                  <div class="w-full h-full rounded-full bg-[#070A14] flex items-center justify-center border border-white/20">
+                    <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-b from-[#FF173D] to-[#00E5FF] animate-ping opacity-75"></span>
+                  </div>
+                </div>
+
+                <!-- Bottom Flow Arrow "<" Pointing to Red -->
+                <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 flex items-center gap-1 text-white font-bold text-xs font-mono">
+                  <span class="text-base text-red-400 font-extrabold">&lt;</span>
+                  <span class="opacity-80">⎯⎯⎯</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right Wing: Blue Solano (Protector / Defensive) -->
+            <div class="lg:col-span-5 relative w-full h-[180px] sm:h-[190px]">
+              <!-- Glowing Vector Funnel SVG -->
+              <svg viewBox="0 0 540 180" preserveAspectRatio="none" class="w-full h-full absolute inset-0 pointer-events-none drop-shadow-[0_0_15px_rgba(0,229,255,0.5)]">
+                <defs>
+                  <linearGradient id="blueWingGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#021C2B" stop-opacity="0.88" />
+                    <stop offset="35%" stop-color="#043D56" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#07678C" stop-opacity="0.95" />
+                  </linearGradient>
+                </defs>
+                <path d="M 516 8 C 528 8 532 16 532 28 L 532 152 C 532 164 528 172 516 172 L 140 172 C 126 172 114 166 106 156 L 8 102 C 2 98 2 82 8 78 L 106 24 C 114 14 126 8 140 8 Z" 
+                      fill="url(#blueWingGrad)" 
+                      stroke="#00E5FF" 
+                      stroke-width="2.5" />
+              </svg>
+
+              <!-- Wing Content Overlay -->
+              <div class="relative z-10 w-full h-full flex items-center justify-between px-6 sm:px-8">
+                <!-- Left Titles (Closer to center neck) -->
+                <div class="flex flex-col items-start gap-1 text-left pl-6 sm:pl-10">
+                  <h3 class="font-headline text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">Blue Solano</h3>
+                  <span class="font-mono text-xs text-[#99F6FF] tracking-widest font-bold uppercase mt-1">PROTECTOR</span>
+                  <span class="inline-block mt-2 px-3.5 py-0.5 rounded-full border border-white text-white font-mono text-xs font-medium">
+                    Defensive
+                  </span>
+                </div>
+
+                <!-- Right Feature List (Outer edge) -->
+                <div class="space-y-1.5 text-xs sm:text-sm font-body text-white font-normal text-left">
+                  <div class="hover:text-cyan-300 transition-colors">Detects Threats</div>
+                  <div class="hover:text-cyan-300 transition-colors">Stops Breaches</div>
+                  <div class="hover:text-cyan-300 transition-colors">Uses Existing Cyber Tooling to Stop Attacks</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Pill: Unique Learning Loop -->
+          <div class="mt-2 py-2 px-8 rounded-full text-center font-headline text-xs sm:text-sm font-semibold text-white tracking-wide border border-white/10 bg-[#0B0E17] shadow-md">
+            SafeMind's Unique Learning Loop
+          </div>
+
+          <!-- Subline Tagline -->
+          <p class="text-xs sm:text-sm text-gray-400 font-body tracking-wider mt-1">
+            Constant Learning &nbsp;•&nbsp; Constant Goal Setting &nbsp;•&nbsp; Constant Improvement
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Sophos-Style Synchronized Security Platform Tabs
+         ==================================================================== -->
+    <section id="modules" class="bg-[#060D1E] text-white py-20 px-6 scroll-mt-16">
+      <div class="max-w-7xl mx-auto flex flex-col gap-10">
+        
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-mono text-xs text-[#00A3FF] uppercase font-bold tracking-wider">SYNCHRONIZED CYBER RESILIENCE</span>
+          <h2 class="font-headline text-3xl sm:text-4xl font-bold">Five Pillars of Trapsdetect Fusion</h2>
+          <p class="text-sm text-gray-400">Explore our unified modules combining Sophos managed detection with CrowdStrike adversary breach emulation.</p>
+        </div>
+
+        <!-- Pill Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-gray-800 pb-4">
+          <button type="button" data-tab="mdr" class="sophos-tab-btn active-tab px-5 py-2.5 rounded-full font-mono text-xs font-semibold bg-white text-blue-900 shadow-md transition-all">
+            01 • Managed Deception &amp; MDR
+          </button>
+          <button type="button" data-tab="bas" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-gray-300 hover:text-white transition-all">
+            02 • Continuous Red BAS
+          </button>
+          <button type="button" data-tab="cloud" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-gray-300 hover:text-white transition-all">
+            03 • Cloud &amp; K8s Honeytokens
+          </button>
+          <button type="button" data-tab="ransomware" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-gray-300 hover:text-white transition-all">
+            04 • Ransomware Tripwires
+          </button>
+          <button type="button" data-tab="identity" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-gray-300 hover:text-white transition-all">
+            05 • Active Directory Defense
+          </button>
+        </div>
+
+        <!-- Tab Content Card -->
+        <div class="rounded-2xl bg-[#091226] border border-blue-500/20 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xl">
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <span id="module-badge" class="font-mono text-xs text-[#00A3FF] font-bold uppercase tracking-wider">
+              SOPHOS MDR + CROWDSTRIKE FALCON COMPLETE HYBRID
+            </span>
+            <h3 id="module-title" class="font-headline text-2xl sm:text-3xl font-bold text-white">
+              Managed Deception &amp; Autonomous Containment
+            </h3>
+            <p id="module-desc" class="text-sm text-gray-300 leading-relaxed">
+              24/7/365 machine-speed triage that stops breaches in sub-second time. Legitimate traffic is never impacted because business systems never touch honeynets. When an adversary strikes, containment executes automatically across firewalls, IAM, and hypervisors.
+            </p>
+            <ul id="module-bullets" class="space-y-2 pt-2">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[#00A3FF] text-lg shrink-0 mt-0.5">check_circle</span>
+                <span class="text-white text-sm">Sub-480ms blast-radius severance across AWS WAF, Cloudflare, and Azure NSG</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[#00A3FF] text-lg shrink-0 mt-0.5">check_circle</span>
+                <span class="text-white text-sm">Zero false-positive alerts — 100% deterministic fidelity mathematically guaranteed</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[#00A3FF] text-lg shrink-0 mt-0.5">check_circle</span>
+                <span class="text-white text-sm">Automated Terraform, IAM, and Kubernetes NetworkPolicy remediation PRs</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-4 rounded-xl bg-[#0F1B38] p-6 border border-blue-400/20 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-xs text-gray-400">BENCHMARK</span>
+              <span id="module-metric" class="font-mono text-4xl text-[#00A3FF] font-bold">&lt; 480ms</span>
+              <span id="module-metric-label" class="text-sm text-white font-medium">Containment Latency</span>
+            </div>
+            <button type="button" data-open-modal="demo" class="w-full py-2.5 rounded-full bg-white text-[#001A4D] font-bold text-sm hover:bg-blue-50 transition-colors">
+              Deploy Module
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CrowdStrike Adversary Exploit Simulator HUD
+         ==================================================================== -->
+    <section id="simulator" class="bg-[#050711] text-white py-20 px-6 border-t border-gray-800 scroll-mt-16">
+      <div class="max-w-7xl mx-auto flex flex-col gap-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span class="font-mono text-xs text-[#FF2E4D] font-bold uppercase tracking-wider">
+              CROWDSTRIKE-STYLE ADVERSARY SIMULATION
+            </span>
+            <h2 class="font-headline text-3xl font-bold">Simulate Live Adversary Exploit Chains</h2>
+            <p class="text-sm text-gray-400">Detonate an adversary vector and observe sub-second telemetry correlation and automated blast-radius containment.</p>
+          </div>
+          <div class="font-mono text-xs text-gray-400 bg-[#0E1524] px-4 py-2 rounded border border-gray-800">
+            CONTAINMENT LATENCY: <span id="sim-latency-display" class="text-[#00A3FF] font-bold">428 ms</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#0A101F] border border-gray-800 overflow-hidden shadow-2xl">
+          <div class="grid grid-cols-2 md:grid-cols-4 border-b border-gray-800 bg-[#070C18] text-xs font-mono">
+            <button type="button" data-scenario="cred_token" class="p-4 text-left border-r border-gray-800 hover:bg-[#0E1524] transition-colors flex flex-col gap-1">
+              <span class="text-gray-500">VECTOR 01</span>
+              <span class="text-white font-semibold">AWS Token Detonation</span>
+            </button>
+            <button type="button" data-scenario="ransomware" class="p-4 text-left border-r border-gray-800 hover:bg-[#0E1524] transition-colors flex flex-col gap-1">
+              <span class="text-gray-500">VECTOR 02</span>
+              <span class="text-white font-semibold">Ransomware Canary</span>
+            </button>
+            <button type="button" data-scenario="lateral_ad" class="p-4 text-left border-r border-gray-800 hover:bg-[#0E1524] transition-colors flex flex-col gap-1">
+              <span class="text-gray-500">VECTOR 03</span>
+              <span class="text-white font-semibold">Kerberoasting Trap</span>
+            </button>
+            <button type="button" data-scenario="api_shadow" class="p-4 text-left hover:bg-[#0E1524] transition-colors flex flex-col gap-1">
+              <span class="text-gray-500">VECTOR 04</span>
+              <span class="text-white font-semibold">Shadow API Recon</span>
+            </button>
+          </div>
+
+          <div class="p-6 bg-[#04060F] flex flex-col gap-4">
+            <div id="simulator-terminal" class="h-56 cyber-terminal rounded p-4 overflow-y-auto terminal-scroll text-mono-md text-sm flex flex-col gap-1"></div>
+            <div id="sim-containment-result" class="p-3 rounded bg-[#0D1527] border border-gray-800 font-mono text-xs text-white flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#00A3FF] text-base">shield</span>
+              <span>Ready to simulate. Click "Trigger Adversary Attack" below.</span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-[#0A101F] flex flex-wrap items-center justify-between gap-4">
+            <div class="font-mono text-xs text-gray-400">
+              <span>ACTIVE SCENARIO:</span>
+              <strong id="sim-active-scenario-badge" class="text-white ml-1">Leaked AWS Canary Token Detonation</strong>
+            </div>
+            <button id="run-sim-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-[#FF2E4D] text-white px-6 py-2.5 font-sans text-sm font-bold hover:bg-red-600 transition-colors shadow-lg">
+              <span class="material-symbols-outlined text-base">bolt</span>
+              <span>Trigger Adversary Attack</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. Bottom Conversion Banner & Emergency Response Strip
+         ==================================================================== -->
+    <section id="incident-response" class="bg-[#001A4D] text-white py-16 px-6">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="flex flex-col gap-2 max-w-xl">
+          <span class="font-mono text-xs text-cyan-300 font-bold uppercase tracking-wider">RAPID DECEPTION DEPLOYMENT</span>
+          <h2 class="font-headline text-3xl font-bold">Deploy Trapsdetect Fusion in Under 15 Minutes</h2>
+          <p class="text-sm text-blue-200">Connect cloud connectors in read-only mode and activate automated canary tripwires instantly.</p>
+        </div>
+        <button type="button" data-open-modal="demo" class="rounded-full bg-white text-[#001A4D] font-bold px-8 py-3.5 hover:bg-blue-50 transition-all text-sm shrink-0 shadow-xl">
+          Start Free 14-Day Trial
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       8. Sophos-Style Enterprise Footer
+       ==================================================================== -->
+  <footer class="bg-[#04060F] text-gray-400 py-12 px-6 border-t border-gray-800 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-headline text-lg font-bold text-white tracking-tight">TRAPS<span class="text-[#0055FF]">DETECT</span></span>
+        <span>© 2026 Trapsdetect Inc. All rights reserved. Gartner Magic Quadrant Leader.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-gray-300">
+        <a href="#modules" class="hover:text-white">Products</a>
+        <a href="#services" class="hover:text-white">Services</a>
+        <a href="#simulator" class="hover:text-white">Simulator</a>
+        <a href="platform.html" class="hover:text-white">Platform</a>
+        <a href="#" class="hover:text-white">Privacy Notice</a>
+        <a href="#" class="hover:text-white">Legal &amp; Compliance</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       9. FLOATING AI ASSISTANT WIDGET (Exact Match to Scout in Screenshot)
+       ==================================================================== -->
+  <aside id="scout-widget" class="fixed bottom-6 right-6 z-50 w-80 sm:w-96 rounded-2xl bg-white text-gray-900 shadow-2xl border border-gray-200 overflow-hidden font-sans transition-all duration-300">
+    <!-- Scout Header -->
+    <div class="bg-white border-b border-gray-100 p-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-amber-500 font-bold text-sm">✦</span>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm text-gray-900 leading-tight">Scout</span>
+          <span class="text-[11px] text-gray-500 leading-tight">AI Chat Assistant</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-purple-500 to-blue-500 inline-block"></span>
+          <span>Speak now</span>
+        </button>
+        <button id="toggle-scout-btn" type="button" class="p-1 text-gray-400 hover:text-gray-800" aria-label="Minimize Scout">
+          <span class="material-symbols-outlined text-lg">expand_more</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scout Body -->
+    <div id="scout-body" class="p-4 flex flex-col gap-3 bg-white max-h-[480px]">
+      <!-- Messages Stream -->
+      <div id="scout-messages" class="flex flex-col gap-2 overflow-y-auto max-h-56 pr-1">
+        <div class="self-start bg-gray-100 text-gray-800 text-xs rounded-xl rounded-tl-none p-3 max-w-[95%] leading-relaxed shadow-sm">
+          Hi there! I'm Scout from Trapsdetect. We've been recognized as a Leader for the 17th time in Gartner's Magic Quadrant for Endpoint Protection Platforms, showcasing our strength in protecting endpoints. Are you interested in learning how our AI-native security can help keep your organization safe?
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons (Exact Match to Screenshot) -->
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" data-scout-action="Book a Meeting" class="w-full py-2 px-3.5 rounded-full border border-[#002266] text-[#002266] text-xs font-semibold hover:bg-blue-50 transition-colors text-center">
+          Book a Meeting
+        </button>
+        <button type="button" data-scout-action="Become a Trapsdetect Partner" class="w-full py-2 px-3.5 rounded-full border border-[#002266] text-[#002266] text-xs font-semibold hover:bg-blue-50 transition-colors text-center">
+          Become a Trapsdetect Partner
+        </button>
+        <button type="button" data-scout-action="Technical Support" class="w-full py-2 px-3.5 rounded-full border border-[#002266] text-[#002266] text-xs font-semibold hover:bg-blue-50 transition-colors text-center">
+          Technical Support
+        </button>
+      </div>
+
+      <!-- Input Bar (Exact Match to Screenshot) -->
+      <form id="scout-chat-form" class="mt-2 relative flex items-center">
+        <input id="scout-chat-input" type="text" placeholder="Ask ✦ Scout a question" class="w-full text-xs rounded-full border border-gray-300 pl-4 pr-16 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0055FF] focus:ring-1 focus:ring-[#0055FF]">
+        <div class="absolute right-2 flex items-center gap-1.5">
+          <button type="button" class="text-gray-400 hover:text-gray-700" aria-label="Voice">
+            <span class="material-symbols-outlined text-base">mic</span>
+          </button>
+          <button type="submit" class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 hover:bg-[#0055FF] hover:text-white flex items-center justify-center transition-colors" aria-label="Send">
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Legal Privacy Disclaimer (Exact Match to Screenshot) -->
+      <p class="text-[10px] text-gray-400 text-center leading-tight">
+        By chatting, you agree that Trapsdetect and our providers may use AI technology to respond to, monitor, record and use this chat per the <a href="#" class="underline hover:text-gray-600">Trapsdetect Privacy Notice</a>.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       10. Modal Form
+       ==================================================================== -->
+  <div id="demo-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-lg rounded-2xl bg-white p-8 shadow-2xl text-gray-900">
+      <button id="close-demo-modal" type="button" class="absolute top-4 right-4 p-1 text-gray-400 hover:text-gray-700" aria-label="Close">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0055FF]"></span>
+        <span class="font-mono text-xs text-[#0055FF] font-bold uppercase">TRAPSDETECT FUSION</span>
+      </div>
+      <h3 class="font-headline text-2xl font-bold text-gray-900 mb-2">Start Your 14-Day Trial</h3>
+      <p class="text-sm text-gray-500 mb-6">Experience synchronized deception and sub-second breach containment.</p>
+      <form id="demo-booking-form" class="space-y-4">
+        <input type="email" required placeholder="Work Email" class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm">
+        <input type="text" required placeholder="Organization" class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm">
+        <button type="submit" class="w-full py-3 rounded-full bg-[#001A4D] text-white font-bold text-sm hover:bg-[#002B80] transition-colors">
+          Confirm Free Trial
+        </button>
+      </form>
+      <div id="demo-modal-success" class="hidden text-center py-6 text-green-600 font-bold">Trial Initiated! Check your email for login credentials.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

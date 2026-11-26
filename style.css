@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Trapsdetect — Sophos + CrowdStrike Hybrid Cyber Engine Stylesheet
+   ========================================================================== */
+
+/* Fabric Grotesk Webfont Declarations */
+@font-face {
+  font-family: 'Fabric Grotesk';
+  src: local('Fabric Grotesk Regular'),
+       local('FabricGrotesk-Regular'),
+       local('Fabric Grotesk'),
+       local('FabricGrotesk'),
+       url('./fonts/FabricGrotesk-Regular.woff2') format('woff2'),
+       url('./fonts/FabricGrotesk-Regular.woff') format('woff'),
+       url('./fonts/FabricGrotesk-Regular.otf') format('opentype'),
+       url('./fonts/FabricGrotesk-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fabric Grotesk';
+  src: local('Fabric Grotesk Medium'),
+       local('FabricGrotesk-Medium'),
+       url('./fonts/FabricGrotesk-Medium.woff2') format('woff2'),
+       url('./fonts/FabricGrotesk-Medium.woff') format('woff'),
+       url('./fonts/FabricGrotesk-Medium.otf') format('opentype'),
+       url('./fonts/FabricGrotesk-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fabric Grotesk';
+  src: local('Fabric Grotesk SemiBold'),
+       local('FabricGrotesk-SemiBold'),
+       local('Fabric Grotesk Bold'),
+       local('FabricGrotesk-Bold'),
+       url('./fonts/FabricGrotesk-Bold.woff2') format('woff2'),
+       url('./fonts/FabricGrotesk-Bold.woff') format('woff'),
+       url('./fonts/FabricGrotesk-Bold.otf') format('opentype'),
+       url('./fonts/FabricGrotesk-Bold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fabric Grotesk';
+  src: local('Fabric Grotesk ExtraBold'),
+       local('FabricGrotesk-ExtraBold'),
+       local('Fabric Grotesk Black'),
+       local('FabricGrotesk-Black'),
+       url('./fonts/FabricGrotesk-ExtraBold.woff2') format('woff2'),
+       url('./fonts/FabricGrotesk-Black.woff2') format('woff2'),
+       url('./fonts/FabricGrotesk-ExtraBold.otf') format('opentype');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+body, html {
+  font-family: 'Fabric Grotesk', 'Hanken Grotesk', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  --obsidian-void: #04060F;
+  --carbon-base: #080D1A;
+  --surface-low: #0F172A;
+  --surface-card: #111B33;
+  --surface-card-hover: #172445;
+  
+  /* CrowdStrike Signature Crimson */
+  --crowdstrike-red: #FF2E4D;
+  --crowdstrike-crimson: #E01E37;
+  --crowdstrike-glow: rgba(255, 46, 77, 0.35);
+
+  /* Sophos Signature Electric Cyan & Royal Blue */
+  --sophos-cyan: #00A3FF;
+  --sophos-blue: #0055FE;
+  --sophos-glow: rgba(0, 163, 255, 0.25);
+  
+  --signal-amber: #FF9838;
+  --matrix-emerald: #34D399;
+}
+
+/* Background Grids */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 163, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 163, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-top-glow {
+  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0, 163, 255, 0.25) 0%, rgba(255, 46, 77, 0.08) 45%, rgba(4, 6, 15, 0) 75%);
+}
+
+/* CrowdStrike Tactical Gradient Border */
+.cs-border-glow {
+  border: 1px solid rgba(0, 163, 255, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 163, 255, 0.08);
+  transition: all 0.3s ease;
+}
+.cs-border-glow:hover {
+  border-color: rgba(0, 163, 255, 0.6);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 163, 255, 0.18);
+}
+
+.cs-red-border-glow {
+  border: 1px solid rgba(255, 46, 77, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 46, 77, 0.1);
+  transition: all 0.3s ease;
+}
+.cs-red-border-glow:hover {
+  border-color: rgba(255, 46, 77, 0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 46, 77, 0.22);
+}
+
+/* Terminal & Code Styling */
+.cyber-terminal {
+  background: #060914;
+  border: 1px solid rgba(0, 163, 255, 0.25);
+  font-family: 'Red Hat Mono', 'JetBrains Mono', monospace;
+}
+
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #080D1A;
+}
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 3px;
+}
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #00A3FF;
+}
+
+/* 3D Depth Card Presets */
+[data-3d-tilt] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+[data-3d-tilt] > * {
+  transform: translateZ(16px);
+}
+
+/* Sophos Module Tab Active States */
+.sophos-tab-btn.active-tab {
+  background: rgba(0, 163, 255, 0.15);
+  border-color: #00A3FF;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   CrowdStrike Red Tempest vs Blue Solano Convergence Architecture
+   ========================================================================== */
+.cs-glow-red {
+  box-shadow: 0 0 25px rgba(255, 23, 61, 0.4), inset 0 0 15px rgba(255, 23, 61, 0.2);
+}
+
+@keyframes loopPulse {
+  0% { transform: rotate(0deg) scale(0.98); opacity: 0.85; }
+  50% { transform: rotate(180deg) scale(1.03); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.98); opacity: 0.85; }
+}
+
+.cs-loop-pulse {
+  animation: loopPulse 10s linear infinite;
+}
+
+#convergence svg path {
+  transition: all 0.3s ease;
+}
+
+#convergence div:hover > svg path {
+  filter: brightness(1.15);
+}
+
+/* ==========================================================================
+   Rebound Minimalist Dark Floating Navbar Styles
+   ========================================================================== */
+.rebound-tab {
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rebound-tab.active-rebound-tab {
+  background: #1A1D26;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.45);
+  color: #FFFFFF !important;
+}
