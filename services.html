@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24/7 MDR &amp; Incident Response Services — Trapsdetect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        'headline': ['"Fabric Grotesk"', '"Hanken Grotesk"', '"Space Grotesk"', 'sans-serif'],
+        'body': ['"Fabric Grotesk"', '"Hanken Grotesk"', '"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', '"JetBrains Mono"', 'monospace'],
+      }
+    }
+  }
+};
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#090B10] text-white font-body antialiased selection:bg-[#3B82F6] selection:text-white">
+
+  <!-- Shared Rebound Liquid UX Navbar -->
+  <header class="sticky top-0 z-50 w-full bg-[#090B10]/90 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/90 group-hover:border-white/30 transition-all shadow-inner">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12"/>
+            <path d="M12 6a6 6 0 0 1 6 6c0 3.314-2.686 6-6 6"/>
+            <path d="M12 10a2 2 0 0 1 2 2"/>
+          </svg>
+        </div>
+        <span class="font-headline font-semibold text-lg sm:text-xl tracking-tight text-white">Trapsdetect</span>
+      </a>
+
+      <nav aria-label="Main Navigation" class="rebound-nav-island hidden lg:flex items-center bg-[#0D1017]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
+        <span class="liquid-nav-pill" aria-hidden="true"></span>
+        <a href="index.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Home</a>
+        <a href="products.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Products</a>
+        <a href="services.html" aria-current="page" class="rebound-tab active-rebound-tab rounded-full text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Services</a>
+        <a href="solutions.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Solutions</a>
+        <a href="resources.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Resources</a>
+        <a href="company.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Company</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" data-open-modal="demo" class="group relative inline-flex items-center justify-center p-[2px] rounded-full bg-gradient-to-b from-white/20 via-white/5 to-black/60 shadow-[0_4px_16px_rgba(0,0,0,0.8)] hover:from-white/30 transition-all">
+          <div class="px-6 py-2 rounded-full bg-gradient-to-b from-[#1C1F28] to-[#0E1017] border border-white/10 flex items-center justify-center">
+            <span class="font-headline text-xs sm:text-sm font-medium tracking-wide text-white">Get Yours</span>
+          </div>
+        </button>
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-full bg-[#121620] border border-white/10 text-gray-300 hover:text-white" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav-menu" class="hidden lg:hidden pt-4 pb-2 px-2 flex flex-col gap-2 border-t border-white/10 mt-3">
+      <a href="index.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Home</a>
+      <a href="products.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Products</a>
+      <a href="services.html" class="px-4 py-2 rounded-lg bg-[#1A1D26] text-white text-sm font-headline">Services</a>
+      <a href="solutions.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Solutions</a>
+      <a href="resources.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Resources</a>
+      <a href="company.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Company</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-[#090B10] py-20 px-4 sm:px-8 border-b border-white/10">
+      <div class="absolute inset-0 hero-god-rays pointer-events-none"></div>
+      <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center gap-6">
+        <span class="inline-flex items-center rounded-full bg-[#121620] border border-[#EF4444]/40 px-4 py-1 font-mono text-xs text-[#FCA5A5] uppercase tracking-wider">
+          24/7 AGENTIC SOC OPERATIONS
+        </span>
+        <h1 class="font-headline text-4xl sm:text-6xl font-semibold tracking-tight text-white max-w-4xl">
+          Managed Detection &amp; Response <span class="text-[#60A5FA]">With Your Existing Stack</span>
+        </h1>
+        <p class="font-body text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed">
+          Our Agentic SOC combines autonomous AI triage with elite human threat hunters to stop ransomware, lateral movement, and zero-day intrusions across native and third-party security tools.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button type="button" data-open-modal="demo" class="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm px-8 py-3.5 transition-all shadow-[0_0_25px_rgba(37,99,235,0.4)]">
+            Speak to an MDR Architect
+          </button>
+          <a href="#mdr-tiers" class="rounded-full bg-[#121620] border border-white/15 text-white font-headline font-semibold text-sm px-7 py-3.5 hover:border-[#60A5FA] transition-colors">
+            Compare Service Tiers
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Tiers (White + Ice-Slate) -->
+    <section id="mdr-tiers" class="bg-white text-[#0D1017] py-20 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Tier 1: MDR Essentials -->
+          <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-8 flex flex-col justify-between gap-8">
+            <div class="space-y-3">
+              <span class="font-mono text-xs text-[#2563EB] font-bold uppercase tracking-wider">FOUNDATION</span>
+              <h2 class="font-headline text-2xl font-semibold">Trapsdetect MDR Essentials</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                24/7 threat monitoring, threat hunting, and adversary containment across your Trapsdetect endpoints and firewalls.
+              </p>
+              <ul class="space-y-2.5 pt-4 text-sm text-gray-700 border-t border-black/5">
+                <li>+ 24/7/365 human-led threat hunting</li>
+                <li>+ Full-scale incident containment &amp; host isolation</li>
+                <li>+ Dedicated Threat Response Lead</li>
+                <li>+ Monthly executive posture briefings</li>
+              </ul>
+            </div>
+            <button type="button" data-open-modal="demo" class="w-full py-3 rounded-full border border-[#0D1017] text-[#0D1017] font-headline font-semibold text-sm hover:bg-[#0D1017] hover:text-white transition-colors">
+              Request Quote
+            </button>
+          </div>
+
+          <!-- Tier 2: MDR Complete (Highlighted) -->
+          <div class="rounded-3xl bg-[#0D1017] text-white border border-[#3B82F6]/40 p-8 flex flex-col justify-between gap-8 shadow-2xl">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-[#60A5FA] font-bold uppercase tracking-wider">MOST POPULAR</span>
+                <span class="px-3 py-0.5 rounded-full bg-[#2563EB] text-white font-mono text-[10px] font-bold uppercase">Breach Warranty</span>
+              </div>
+              <h2 class="font-headline text-2xl font-semibold">Trapsdetect MDR Complete</h2>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                Full-scale incident response, root-cause remediation, and third-party telemetry ingestion across cloud, identity, and email.
+              </p>
+              <ul class="space-y-2.5 pt-4 text-sm text-gray-300 border-t border-white/10">
+                <li>+ Everything in MDR Essentials</li>
+                <li>+ Full root-cause threat eradication</li>
+                <li>+ Up to $1M Breach Protection Warranty</li>
+                <li>+ Multi-vendor telemetry (Microsoft, AWS, Okta)</li>
+              </ul>
+            </div>
+            <button type="button" data-open-modal="demo" class="w-full py-3 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm transition-colors">
+              Deploy MDR Complete
+            </button>
+          </div>
+
+          <!-- Tier 3: Rapid Incident Response -->
+          <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-8 flex flex-col justify-between gap-8">
+            <div class="space-y-3">
+              <span class="font-mono text-xs text-[#EF4444] font-bold uppercase tracking-wider">EMERGENCY BREACH RESPONSE</span>
+              <h2 class="font-headline text-2xl font-semibold">Rapid Incident Response</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Immediate remote triage and containment for organizations currently experiencing an active ransomware or intruder event.
+              </p>
+              <ul class="space-y-2.5 pt-4 text-sm text-gray-700 border-t border-black/5">
+                <li>+ Under 4-hour emergency onboarding SLA</li>
+                <li>+ Neutralize active adversaries in real time</li>
+                <li>+ Forensic artifact preservation &amp; reporting</li>
+                <li>+ Post-breach hardening roadmap</li>
+              </ul>
+            </div>
+            <button type="button" data-open-modal="demo" class="w-full py-3 rounded-full bg-[#EF4444] hover:bg-[#DC2626] text-white font-headline font-semibold text-sm transition-colors">
+              Activate Emergency Response
+            </button>
+          </div>
+        </div>
+
+        <!-- Third-Party Compatibility Strip -->
+        <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-1 max-w-xl">
+            <h3 class="font-headline text-xl font-semibold text-[#0D1017]">Vendor-Agnostic Telemetry Ingestion</h3>
+            <p class="text-sm text-gray-600">Already invested in Microsoft Defender, CrowdStrike, Palo Alto Networks, Okta, or AWS Security Hub? Trapsdetect MDR ingests and correlates them all.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-[#0D1017]">Microsoft M365</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-[#0D1017]">AWS / Azure / GCP</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-[#0D1017]">Okta &amp; Entra ID</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-[#0D1017]">Palo Alto &amp; Fortinet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#090B10] text-gray-400 py-12 px-6 border-t border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-headline text-base font-bold text-white">TRAPS<span class="text-[#60A5FA]">DETECT</span></span>
+      <div class="flex flex-wrap gap-6">
+        <a href="index.html" class="hover:text-[#60A5FA]">Home</a>
+        <a href="products.html" class="hover:text-[#60A5FA]">Products</a>
+        <a href="services.html" class="hover:text-[#60A5FA]">Services</a>
+        <a href="solutions.html" class="hover:text-[#60A5FA]">Solutions</a>
+        <a href="resources.html" class="hover:text-[#60A5FA]">Resources</a>
+        <a href="company.html" class="hover:text-[#60A5FA]">Company</a>
+      </div>
+      <span>&copy; 2026 Trapsdetect Inc.</span>
+    </div>
+  </footer>
+
+  <!-- Demo Modal -->
+  <div id="demo-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-[#090B10] border border-white/15 p-8 shadow-2xl text-white">
+      <button id="close-demo-modal" type="button" class="absolute top-4 right-4 p-1 text-gray-400 hover:text-white" aria-label="Close">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#60A5FA]"></span>
+        <span class="font-mono text-xs text-[#60A5FA] font-bold uppercase tracking-wider">TRAPSDETECT MDR</span>
+      </div>
+      <h3 class="font-headline text-2xl font-semibold text-white mb-2">Connect With Our SOC Team</h3>
+      <p class="text-sm text-gray-400 mb-6">Schedule an architecture briefing or activate immediate incident response.</p>
+      <form id="demo-booking-form" class="space-y-4">
+        <input type="email" required placeholder="Work Email" class="w-full rounded-xl bg-[#121620] border border-white/15 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#60A5FA] focus:outline-none">
+        <input type="text" required placeholder="Organization" class="w-full rounded-xl bg-[#121620] border border-white/15 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#60A5FA] focus:outline-none">
+        <button type="submit" class="w-full py-3.5 rounded-full bg-[#2563EB] text-white font-headline font-semibold text-sm hover:bg-[#1D4ED8] transition-colors">
+          Submit Request
+        </button>
+      </form>
+      <div id="demo-modal-success" class="hidden text-center py-6 text-[#60A5FA] font-semibold">Request Confirmed. A SOC Lead will reach out shortly.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

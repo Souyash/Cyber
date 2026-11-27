@@ -10,9 +10,40 @@ document.addEventListener('DOMContentLoaded', () => {
   initSophosModuleTabs();
   initAttackSimulator();
   initRoiCalculator();
+  initResourceFilters();
   initModals();
   initVideoModal();
 });
+
+/* --------------------------------------------------------------------------
+   -2. Resource Library Category Filters (resources.html)
+   -------------------------------------------------------------------------- */
+function initResourceFilters() {
+  const filterBtns = document.querySelectorAll('[data-resource-filter]');
+  const cards = document.querySelectorAll('[data-resource-category]');
+  if (!filterBtns.length || !cards.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-resource-filter');
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
+        b.classList.add('bg-[#F4F6FA]', 'text-gray-600');
+      });
+      btn.classList.add('bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
+      btn.classList.remove('bg-[#F4F6FA]', 'text-gray-600');
+
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-resource-category');
+        if (cat === 'all' || cardCat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+}
 
 /* --------------------------------------------------------------------------
    -1. Cyber Preloader & Staggered Starting / Scroll Animations
