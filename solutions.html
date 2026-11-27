@@ -123,18 +123,18 @@ globalThis.tailwind.config = {
         </a>
 
         <!-- Center Segmented Pill Navigation Island -->
-        <nav aria-label="Main Navigation" class="hidden md:flex items-center bg-[#121620]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
-          <a href="index.html" class="text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+        <nav aria-label="Main Navigation" class="rebound-nav-island hidden md:flex items-center bg-[#0D1017]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
+          <span class="liquid-nav-pill" aria-hidden="true"></span>
+          <a href="index.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
             Home
           </a>
-          <a href="platform.html" class="text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+          <a href="platform.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
             Platform
           </a>
-          <!-- Active Tab: Inset Dark Pill -->
-          <a href="solutions.html" aria-current="page" class="rounded-full bg-[#22241C] border border-white/15 text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_8px_rgba(0,0,0,0.4)] transition-all">
+          <a href="solutions.html" class="rebound-tab active-rebound-tab rounded-full text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
             Solutions
           </a>
-          <a href="index.html#simulator" class="text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
+          <a href="index.html#simulator" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
             Company
           </a>
         </nav>

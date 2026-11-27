@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* --------------------------------------------------------------------------
-   0. Rebound Minimalist Navbar Tab Switcher & Mobile Menu
+   0. Rebound Minimalist Navbar Liquid Hover Pill & Mobile Menu
    -------------------------------------------------------------------------- */
 function initReboundNav() {
   const toggleBtn = document.getElementById('mobile-menu-toggle');
@@ -25,19 +25,62 @@ function initReboundNav() {
     });
   }
 
-  const tabs = document.querySelectorAll('.rebound-tab');
+  const navIsland = document.querySelector('.rebound-nav-island');
+  if (!navIsland) return;
+
+  let pill = navIsland.querySelector('.liquid-nav-pill');
+  if (!pill) {
+    pill = document.createElement('span');
+    pill.className = 'liquid-nav-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    navIsland.prepend(pill);
+  }
+
+  const tabs = navIsland.querySelectorAll('.rebound-tab');
+  let activeTab = navIsland.querySelector('.active-rebound-tab') || tabs[0];
+
+  function movePillTo(el, isHover = false) {
+    if (!el) return;
+    const navRect = navIsland.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    if (elRect.width === 0) return;
+    const offsetX = elRect.left - navRect.left;
+    pill.style.width = `${elRect.width}px`;
+    pill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+    pill.style.opacity = '1';
+    pill.classList.toggle('is-hovering', isHover);
+  }
+
+  // Initial placement & font-load alignment
+  requestAnimationFrame(() => movePillTo(activeTab, false));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => movePillTo(activeTab, false));
+  }
+  window.addEventListener('resize', () => movePillTo(activeTab, false));
+
   tabs.forEach(tab => {
+    tab.addEventListener('mouseenter', () => {
+      movePillTo(tab, true);
+    });
+
     tab.addEventListener('click', function() {
       tabs.forEach(t => {
-        t.classList.remove('active-rebound-tab', 'bg-[#1A1D26]', 'border', 'border-white/15', 'text-white');
+        t.classList.remove('active-rebound-tab', 'text-white');
         t.classList.add('text-gray-400');
       });
-      this.classList.add('active-rebound-tab', 'bg-[#1A1D26]', 'border', 'border-white/15', 'text-white');
+      this.classList.add('active-rebound-tab', 'text-white');
       this.classList.remove('text-gray-400');
+      activeTab = this;
+      movePillTo(activeTab, false);
+
       if (menu && !menu.classList.contains('hidden')) {
         menu.classList.add('hidden');
       }
     });
+  });
+
+  navIsland.addEventListener('mouseleave', () => {
+    movePillTo(activeTab, false);
   });
 }
 

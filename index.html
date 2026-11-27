@@ -161,21 +161,21 @@ globalThis.tailwind.config = {
       </a>
 
       <!-- Center Segmented Pill Navigation Island -->
-      <nav aria-label="Main Navigation" class="hidden md:flex items-center bg-[#07080C]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
-        <!-- Active Tab: Inset Dark Pill -->
-        <a href="#hero" class="rebound-tab active-rebound-tab rounded-full bg-[#1A1D26] border border-white/15 text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_8px_rgba(0,0,0,0.4)] transition-all">
-          Home
-        </a>
-        <a href="#convergence" class="rebound-tab text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
-          Platform
-        </a>
-        <a href="#modules" class="rebound-tab text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
-          Solutions
-        </a>
-        <a href="#simulator" class="rebound-tab text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2 transition-colors">
-          Company
-        </a>
-      </nav>
+      <nav aria-label="Main Navigation" class="rebound-nav-island hidden md:flex items-center bg-[#0D1017]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
+          <span class="liquid-nav-pill" aria-hidden="true"></span>
+          <a href="#hero" class="rebound-tab active-rebound-tab rounded-full text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
+            Home
+          </a>
+          <a href="#convergence" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
+            Platform
+          </a>
+          <a href="#bento-features" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
+            Solutions
+          </a>
+          <a href="#simulator" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-5 py-2">
+            Company
+          </a>
+        </nav>
 
       <!-- Right Side: Double-Ring Tactile Capsule Button ("Get Yours") -->
       <div class="flex items-center gap-3 shrink-0">
