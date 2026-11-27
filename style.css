@@ -228,6 +228,16 @@ body, html {
     0 0 18px rgba(239, 68, 68, 0.2);
 }
 
+.hero-radar-sweep {
+  background: conic-gradient(from 0deg, rgba(59, 130, 246, 0.45) 0deg, rgba(59, 130, 246, 0.08) 55deg, transparent 90deg);
+  animation: radarSpin 4s linear infinite;
+}
+
+@keyframes radarSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 .rebound-tab {
   position: relative;
   z-index: 1;
