@@ -139,6 +139,40 @@ globalThis.tailwind.config = {
   </style>
 </head>
 <body class="bg-[#090B10] text-white font-body antialiased selection:bg-[#3B82F6] selection:text-white">
+  <!-- ====================================================================
+       0. Cyber Boot Preloader Overlay
+       ==================================================================== -->
+  <div id="cyber-preloader" class="fixed inset-0 z-[100] bg-[#090B10] flex flex-col items-center justify-center px-6">
+    <div class="absolute inset-0 hero-god-rays pointer-events-none opacity-70"></div>
+    <div class="relative z-10 flex flex-col items-center gap-6 w-full max-w-xs">
+      <!-- Dual Spinning Cyber Rings + Core Lock -->
+      <div class="relative w-24 h-24 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-2 border-transparent border-t-[#3B82F6] border-r-[#60A5FA]/50 preloader-ring-blue"></div>
+        <div class="absolute inset-2.5 rounded-full border-2 border-transparent border-b-[#EF4444] border-l-[#EF4444]/40 preloader-ring-red"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#121620] border border-white/15 flex items-center justify-center shadow-[0_0_25px_rgba(59,130,246,0.35)]">
+          <span class="material-symbols-outlined text-[#60A5FA] text-2xl">lock</span>
+        </div>
+      </div>
+
+      <!-- Brand Wordmark -->
+      <div class="font-headline text-lg font-bold tracking-widest uppercase text-white">
+        TRAPS<span class="text-[#60A5FA]">DETECT</span>
+      </div>
+
+      <!-- Progress Track -->
+      <div class="w-full space-y-2">
+        <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+          <div id="preloader-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#EF4444] transition-all duration-200 ease-out"></div>
+        </div>
+        <div class="flex items-center justify-between font-mono text-[10px] tracking-wider text-gray-400">
+          <span id="preloader-status">BOOTING SECURITY ENGINE...</span>
+          <span id="preloader-percent" class="text-[#60A5FA] font-semibold">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
 
   <!-- ====================================================================
        Navigation Header (Exact Match to Uploaded Rebound Design)
@@ -211,7 +245,7 @@ globalThis.tailwind.config = {
         <div class="absolute inset-0 hero-god-rays pointer-events-none" aria-hidden="true"></div>
 
         <!-- Top-Left Floating 3D Glass Security Cards (Exact Match to Screenshot) -->
-        <div class="hidden lg:block absolute left-6 xl:left-14 top-10 z-10 select-none">
+        <div class="hidden lg:block absolute left-6 xl:left-14 top-10 z-10 select-none hero-reveal-left hero-float-slow" style="transition-delay: 180ms;">
           <!-- Back Card: Active Protection -->
           <div class="w-40 rounded-2xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-xl border border-white/10 p-5 shadow-2xl flex flex-col items-center text-center gap-3">
             <div class="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shadow-inner">
@@ -243,7 +277,7 @@ globalThis.tailwind.config = {
         </div>
 
         <!-- Top-Right Floating Zero-Trust Pill & Blue Radar Sweep (Exact Match to Screenshot) -->
-        <div class="hidden lg:flex flex-col items-end gap-4 absolute right-6 xl:right-14 top-10 z-10 select-none">
+        <div class="hidden lg:flex flex-col items-end gap-4 absolute right-6 xl:right-14 top-10 z-10 select-none hero-reveal-right hero-float-delayed" style="transition-delay: 220ms;">
           <div class="rounded-2xl bg-[#101522]/90 backdrop-blur-xl border border-white/15 px-4 py-2.5 shadow-2xl flex items-center gap-3 mr-10">
             <span class="w-7 h-7 rounded-lg bg-[#2563EB]/25 border border-[#3B82F6]/40 flex items-center justify-center text-[#60A5FA]">
               <span class="material-symbols-outlined text-base">check</span>
@@ -300,7 +334,7 @@ globalThis.tailwind.config = {
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 flex flex-col items-center text-center gap-6">
           
           <!-- Central Lime-Sage Circuit Padlock Emblem -->
-          <div class="relative w-28 h-28 flex items-center justify-center mb-2">
+          <div class="relative w-28 h-28 flex items-center justify-center mb-2 hero-reveal" style="transition-delay: 60ms;">
             <div class="absolute inset-0 rounded-full bg-[#60A5FA]/15 blur-2xl"></div>
             <svg viewBox="0 0 120 120" class="w-24 h-24 relative z-10 drop-shadow-[0_0_22px_rgba(59,130,246,0.5)]" fill="none">
               <defs>
@@ -327,29 +361,29 @@ globalThis.tailwind.config = {
           </div>
 
           <!-- Status Pill -->
-          <span role="status" class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/15 px-4 py-1 text-xs font-body text-gray-300 tracking-wide">
+          <span role="status" class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/15 px-4 py-1 text-xs font-body text-gray-300 tracking-wide hero-reveal" style="transition-delay: 140ms;">
             Ensuring Maximum Security
           </span>
 
           <!-- Hero Display Headline -->
-          <h1 class="font-headline text-4xl sm:text-6xl font-semibold tracking-tight text-white max-w-3xl leading-[1.1]">
+          <h1 class="font-headline text-4xl sm:text-6xl font-semibold tracking-tight text-white max-w-3xl leading-[1.1] hero-reveal" style="transition-delay: 220ms;">
             Secure Your Data<br>With Strong Protocols
           </h1>
 
           <!-- Hero Subheadline -->
-          <p class="font-body text-sm sm:text-base text-gray-400 max-w-xl leading-relaxed">
+          <p class="font-body text-sm sm:text-base text-gray-400 max-w-xl leading-relaxed hero-reveal" style="transition-delay: 300ms;">
             Trapsdetect safeguards your enterprise infrastructure with autonomous deception, AI-driven exposure defense, and zero-trust cyber resilience.
           </p>
 
           <!-- Primary Lime Pill CTA -->
-          <div class="pt-2">
+          <div class="pt-2 hero-reveal" style="transition-delay: 380ms;">
             <button type="button" data-open-modal="demo" class="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm px-8 py-3.5 transition-all shadow-[0_0_25px_rgba(37,99,235,0.45)] hover:scale-[1.02]">
               Request a Demo
             </button>
           </div>
 
           <!-- Bottom Hero Trust Strip (Left Review Rating + Right Architect Tag) -->
-          <div class="w-full pt-8 mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.06]">
+          <div class="w-full pt-8 mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.06] hero-reveal" style="transition-delay: 460ms;">
             <div class="flex flex-col items-center sm:items-start text-left">
               <div class="flex items-center gap-1.5">
                 <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#60A5FA] fill-current" aria-hidden="true">
@@ -412,7 +446,7 @@ globalThis.tailwind.config = {
            3. Light Bento Grid Feature Section (Exact Match to Reference UI)
            ==================================================================== -->
       <section id="bento-features" class="bg-white text-[#0D1017] py-20 px-4 sm:px-8 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
+        <div class="max-w-7xl mx-auto flex flex-col gap-12 reveal-on-scroll">
           
           <!-- Two-Column Asymmetric Section Header -->
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -553,7 +587,7 @@ globalThis.tailwind.config = {
     <section id="convergence" class="bg-[#090B10] py-20 px-4 sm:px-8 border-b border-white/10 relative overflow-hidden">
       <div class="absolute inset-0 hero-god-rays pointer-events-none opacity-60"></div>
 
-      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-10">
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-10 reveal-on-scroll">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-2 max-w-xl">
             <span class="font-mono text-xs text-[#60A5FA] uppercase tracking-widest font-semibold">AUTONOMOUS ADVERSARIAL LOOP</span>
@@ -696,7 +730,7 @@ globalThis.tailwind.config = {
          5. Five Pillars of Trapsdetect (Light Warm Cream + Crisp White Theme)
          ==================================================================== -->
     <section id="modules" class="bg-white text-[#0D1017] py-20 px-4 sm:px-8 border-b border-gray-200 scroll-mt-16">
-      <div class="max-w-7xl mx-auto flex flex-col gap-10">
+      <div class="max-w-7xl mx-auto flex flex-col gap-10 reveal-on-scroll">
         
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="font-mono text-xs text-[#EF4444] uppercase font-bold tracking-wider">SYNCHRONIZED CYBER RESILIENCE</span>
@@ -770,7 +804,7 @@ globalThis.tailwind.config = {
          6. Adversary Exploit Simulator HUD (Dark #090B10 + Lime/Coral)
          ==================================================================== -->
     <section id="simulator" class="bg-[#090B10] text-white py-20 px-4 sm:px-8 border-b border-white/10 scroll-mt-16">
-      <div class="max-w-7xl mx-auto flex flex-col gap-8">
+      <div class="max-w-7xl mx-auto flex flex-col gap-8 reveal-on-scroll">
         
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="flex flex-col gap-2 max-w-2xl">
@@ -832,7 +866,7 @@ globalThis.tailwind.config = {
          7. Bottom Conversion Banner (Warm Cream Frame + Dark Olive CTA Card)
          ==================================================================== -->
     <section id="incident-response" class="bg-white py-20 px-4 sm:px-8">
-      <div class="max-w-6xl mx-auto rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-4 sm:p-6">
+      <div class="max-w-6xl mx-auto rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-4 sm:p-6 reveal-on-scroll">
         <div class="rounded-2xl bg-[#090B10] text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden">
           <div class="absolute inset-0 hero-god-rays pointer-events-none opacity-60"></div>
           <div class="flex flex-col gap-3 max-w-xl relative z-10">

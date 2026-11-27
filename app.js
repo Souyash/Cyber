@@ -4,6 +4,7 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initPreloaderAndAnimations();
   initReboundNav();
   initScoutAssistant();
   initSophosModuleTabs();
@@ -12,6 +13,61 @@ document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initVideoModal();
 });
+
+/* --------------------------------------------------------------------------
+   -1. Cyber Preloader & Staggered Starting / Scroll Animations
+   -------------------------------------------------------------------------- */
+function initPreloaderAndAnimations() {
+  const preloader = document.getElementById('cyber-preloader');
+  const progressBar = document.getElementById('preloader-bar');
+  const statusEl = document.getElementById('preloader-status');
+  const percentEl = document.getElementById('preloader-percent');
+
+  const states = [
+    { pct: 28, text: 'INITIALIZING ZERO-TRUST MESH...' },
+    { pct: 64, text: 'CALIBRATING DECEPTION NODES...' },
+    { pct: 92, text: 'VERIFYING CRYPTOGRAPHIC PROTOCOLS...' },
+    { pct: 100, text: 'SYSTEM ARMED' }
+  ];
+
+  if (preloader && progressBar) {
+    let step = 0;
+    const interval = setInterval(() => {
+      if (step < states.length) {
+        const s = states[step];
+        progressBar.style.width = s.pct + '%';
+        if (percentEl) percentEl.textContent = s.pct + '%';
+        if (statusEl) statusEl.textContent = s.text;
+        step++;
+      } else {
+        clearInterval(interval);
+        setTimeout(() => {
+          preloader.classList.add('preloader-done');
+          document.body.classList.add('page-loaded');
+        }, 180);
+      }
+    }, 220);
+  } else {
+    document.body.classList.add('page-loaded');
+  }
+
+  // Scroll-triggered section reveals
+  const scrollTargets = document.querySelectorAll('.reveal-on-scroll');
+  if (scrollTargets.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    scrollTargets.forEach(el => observer.observe(el));
+  } else {
+    scrollTargets.forEach(el => el.classList.add('is-visible'));
+  }
+}
 
 /* --------------------------------------------------------------------------
    0. Rebound Minimalist Navbar Liquid Hover Pill & Mobile Menu

@@ -238,6 +238,89 @@ body, html {
   100% { transform: rotate(360deg); }
 }
 
+/* ==========================================================================
+   Preloader & Page Starting Entrance Animations
+   ========================================================================== */
+#cyber-preloader {
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s;
+}
+
+#cyber-preloader.preloader-done {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.preloader-ring-blue {
+  animation: spinSlow 1.8s linear infinite;
+}
+
+.preloader-ring-red {
+  animation: spinReverse 2.4s linear infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-float-slow {
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+.hero-float-delayed {
+  animation: heroFloat 7s ease-in-out 1.5s infinite;
+}
+
+/* Staggered Starting Entrance */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.hero-reveal-left {
+  opacity: 0;
+  transform: translateX(-32px) scale(0.96);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-reveal-right {
+  opacity: 0;
+  transform: translateX(32px) scale(0.96);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.page-loaded .hero-reveal,
+body.page-loaded .hero-reveal-left,
+body.page-loaded .hero-reveal-right {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .rebound-tab {
   position: relative;
   z-index: 1;
