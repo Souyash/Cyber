@@ -220,12 +220,12 @@ function initSophosModuleTabs() {
       if (!data) return;
 
       tabs.forEach(t => {
-        t.classList.remove('active-tab', 'bg-[#11120E]', 'text-[#E5F396]', 'shadow-md');
-        t.classList.add('bg-[#F4F4EE]', 'text-gray-600', 'hover:text-[#11120E]');
+        t.classList.remove('active-tab', 'bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
+        t.classList.add('bg-[#F4F6FA]', 'text-gray-600', 'hover:text-[#0D1017]');
       });
 
-      tab.classList.add('active-tab', 'bg-[#11120E]', 'text-[#E5F396]', 'shadow-md');
-      tab.classList.remove('bg-[#F4F4EE]', 'text-gray-600', 'hover:text-[#11120E]');
+      tab.classList.add('active-tab', 'bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
+      tab.classList.remove('bg-[#F4F6FA]', 'text-gray-600', 'hover:text-[#0D1017]');
 
       if (badgeEl) badgeEl.textContent = data.badge;
       if (titleEl) titleEl.textContent = data.title;
@@ -236,8 +236,8 @@ function initSophosModuleTabs() {
       if (bulletsEl) {
         bulletsEl.innerHTML = data.bullets.map(b => `
           <li class="flex items-start gap-2.5">
-            <span class="material-symbols-outlined text-[#11120E] text-lg shrink-0 mt-0.5">check_circle</span>
-            <span class="text-[#11120E] font-body text-sm">${b}</span>
+            <span class="material-symbols-outlined text-[#2563EB] text-lg shrink-0 mt-0.5">check_circle</span>
+            <span class="text-[#0D1017] font-body text-sm">${b}</span>
           </li>
         `).join('');
       }
@@ -332,10 +332,10 @@ function initAttackSimulator() {
 
     scenarioBtns.forEach(b => {
       if (b.getAttribute('data-scenario') === key) {
-        b.classList.add('bg-[#E5F396]/15', 'border-[#E5F396]/50', 'text-[#E5F396]');
+        b.classList.add('bg-[#3B82F6]/15', 'border-[#3B82F6]/50', 'text-[#60A5FA]');
         b.classList.remove('text-gray-400');
       } else {
-        b.classList.remove('bg-[#E5F396]/15', 'border-[#E5F396]/50', 'text-[#E5F396]');
+        b.classList.remove('bg-[#3B82F6]/15', 'border-[#3B82F6]/50', 'text-[#60A5FA]');
         b.classList.add('text-gray-400');
       }
     });
@@ -343,7 +343,7 @@ function initAttackSimulator() {
     if (scenarioBadge) scenarioBadge.textContent = scen.title;
     if (ttpBadge) ttpBadge.textContent = scen.ttp;
     if (containmentBanner) {
-      containmentBanner.innerHTML = `<span class="material-symbols-outlined text-[#E5F396] text-base">shield</span> Ready to simulate. Click "Trigger Adversary Attack" below.`;
+      containmentBanner.innerHTML = `<span class="material-symbols-outlined text-[#60A5FA] text-base">shield</span> Ready to simulate. Click "Trigger Adversary Attack" below.`;
     }
     if (latencyDisplay) latencyDisplay.textContent = '-- ms';
 
