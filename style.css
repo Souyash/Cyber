@@ -97,6 +97,13 @@ body, html {
   background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(0, 163, 255, 0.22) 0%, rgba(5, 7, 17, 0) 70%);
 }
 
+.hero-god-rays {
+  background:
+    linear-gradient(125deg, rgba(229, 243, 150, 0.08) 0%, transparent 42%),
+    linear-gradient(235deg, rgba(229, 243, 150, 0.05) 0%, transparent 40%),
+    radial-gradient(ellipse 55% 45% at 50% 18%, rgba(229, 243, 150, 0.14) 0%, rgba(14, 15, 12, 0) 75%);
+}
+
 /* CrowdStrike Tactical Gradient Border */
 .cs-border-glow {
   border: 1px solid rgba(0, 163, 255, 0.25);
