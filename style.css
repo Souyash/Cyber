@@ -363,6 +363,46 @@ body, html {
   animation: voiceWave 0.7s ease-in-out infinite;
 }
 
+/* Continuous Full-Page Ambient Nebula Background */
+@keyframes nebulaDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  33% { transform: translate3d(2%, -2%, 0) scale(1.04); opacity: 1; }
+  66% { transform: translate3d(-2%, 2%, 0) scale(0.98); opacity: 0.9; }
+}
+
+.ambient-nebula-orb {
+  animation: nebulaDrift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-nebula-orb-delayed {
+  animation: nebulaDrift 20s ease-in-out 4s infinite reverse;
+  will-change: transform, opacity;
+}
+
+/* Tactile Cyber Card Hover Elevation */
+.cyber-card-glass {
+  background: rgba(22, 27, 34, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cyber-card-glass:hover {
+  background: rgba(22, 27, 34, 0.9);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 24px rgba(37, 99, 235, 0.16);
+}
+
+@keyframes emergencyPulse {
+  0%, 100% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.15); }
+  50% { box-shadow: 0 0 42px rgba(239, 68, 68, 0.32); }
+}
+
+.emergency-card-pulse {
+  animation: emergencyPulse 4s ease-in-out infinite;
+}
+
 @keyframes spinReverse {
   0% { transform: rotate(360deg); }
   100% { transform: rotate(0deg); }

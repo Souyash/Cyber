@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initPreloaderAndAnimations();
+  initAmbientParticles();
   initReboundNav();
   initScoutAssistant();
   initSophosModuleTabs();
@@ -14,6 +15,107 @@ document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initVideoModal();
 });
+
+/* --------------------------------------------------------------------------
+   -1.5 Ambient Drifting Cyber Particle Canvas
+   -------------------------------------------------------------------------- */
+function initAmbientParticles() {
+  const canvas = document.getElementById('cyber-particles-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    const count = Math.min(48, Math.max(22, Math.floor((width * height) / 38000)));
+    particles = Array.from({ length: count }, () => {
+      const rand = Math.random();
+      let color = 'rgba(56, 189, 248, 0.45)'; // Sky Cyan
+      if (rand > 0.65 && rand <= 0.92) color = 'rgba(37, 99, 235, 0.5)'; // Electric Cobalt
+      else if (rand > 0.92) color = 'rgba(239, 68, 68, 0.45)'; // Signal Red
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.8,
+        color
+      };
+    });
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  window.addEventListener('mouseleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  resize();
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0) p.x = width;
+      if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      if (p.y > height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+
+      // Connect nearby particles to each other & cursor
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < 15000) {
+          const alpha = (1 - distSq / 15000) * 0.14;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+
+      const mdx = p.x - mouse.x;
+      const mdy = p.y - mouse.y;
+      const mDistSq = mdx * mdx + mdy * mdy;
+      if (mDistSq < 24000) {
+        const alpha = (1 - mDistSq / 24000) * 0.28;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = `rgba(37, 99, 235, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+}
 
 /* --------------------------------------------------------------------------
    -2. Resource Library Category Filters (resources.html)

@@ -37,15 +37,15 @@ function init3DTilt() {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = ((y - centerY) / centerY) * -10; // max 10 deg
-      const rotateY = ((x - centerX) / centerX) * 10;
+      const rotateX = ((y - centerY) / centerY) * -5; // max 5 deg
+      const rotateY = ((x - centerX) / centerX) * 5;
 
-      el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(12px)`;
-      el.style.boxShadow = `${-rotateY * 1.5}px ${rotateX * 1.5}px 30px rgba(0, 163, 255, 0.15)`;
+      el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
+      el.style.boxShadow = `${-rotateY * 1.5}px ${rotateX * 1.5}px 30px rgba(37, 99, 235, 0.16)`;
 
       if (glare) {
         glare.style.opacity = '1';
-        glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(0, 229, 255, 0.25), transparent 60%)`;
+        glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(56, 189, 248, 0.15), transparent 60%)`;
       }
     });
 

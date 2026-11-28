@@ -140,6 +140,19 @@ globalThis.tailwind.config = {
 </head>
 <body class="bg-[#0D1117] text-white font-body antialiased selection:bg-[#2563EB] selection:text-white">
   <!-- ====================================================================
+       Full-Page Ambient Cyber Nebula & Interactive Particle Canvas
+       ==================================================================== -->
+  <div id="ambient-cyber-bg" class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0D1117]" aria-hidden="true">
+    <!-- Drifting Cobalt / Sky Cyan / Signal Red Nebula Orbs -->
+    <div class="absolute -top-40 right-[-10%] w-[760px] h-[760px] rounded-full ambient-nebula-orb" style="background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, rgba(56,189,248,0.08) 38%, rgba(239,68,68,0.05) 58%, transparent 75%);"></div>
+    <div class="absolute top-[38%] -left-44 w-[700px] h-[700px] rounded-full ambient-nebula-orb-delayed" style="background: radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(37,99,235,0.12) 40%, rgba(239,68,68,0.05) 60%, transparent 75%);"></div>
+    <div class="absolute -bottom-44 right-[10%] w-[680px] h-[680px] rounded-full ambient-nebula-orb" style="background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, rgba(239,68,68,0.08) 45%, transparent 75%);"></div>
+    <!-- Interactive Particle Constellation Canvas -->
+    <canvas id="cyber-particles-canvas" class="absolute inset-0 w-full h-full opacity-75"></canvas>
+  </div>
+
+
+  <!-- ====================================================================
        0. Cyber Boot Preloader Overlay
        ==================================================================== -->
   <div id="cyber-preloader" class="fixed inset-0 z-[100] bg-[#0D1117] flex flex-col items-center justify-center px-6">
@@ -221,11 +234,11 @@ globalThis.tailwind.config = {
     </div>
   </header>
 
-  <main id="hero" class="flex-1 flex flex-col">
+  <main id="hero" class="flex-1 flex flex-col relative z-10">
     <!-- ====================================================================
          1. Opticore-Style 3D Liquid Hero Section (Exact Replica UI)
          ==================================================================== -->
-    <section class="relative overflow-hidden bg-[#0D1117] text-white pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-[#94A3B8]/20 min-h-[82vh] flex flex-col justify-between">
+    <section class="relative overflow-hidden bg-transparent text-white pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-[#94A3B8]/20 min-h-[82vh] flex flex-col justify-between">
       <!-- Ambient Cobalt / Cyan / Signal-Red Nebula Glow -->
       <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 72% 45%, rgba(37, 99, 235, 0.28) 0%, rgba(56, 189, 248, 0.12) 28%, rgba(239, 68, 68, 0.08) 48%, rgba(13, 17, 23, 0) 72%);" aria-hidden="true"></div>
 
@@ -320,7 +333,7 @@ globalThis.tailwind.config = {
     <!-- ====================================================================
          1.5 Opticore-Style ABOUT Section (Exact Replica of Lower Reference)
          ==================================================================== -->
-    <section id="about-section" class="relative overflow-hidden bg-[#0D1117] text-white py-20 sm:py-28 border-b border-[#94A3B8]/20">
+    <section id="about-section" class="relative overflow-hidden bg-transparent text-white py-20 sm:py-28 border-b border-[#94A3B8]/20">
       <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 22% 55%, rgba(37, 99, 235, 0.22) 0%, rgba(56, 189, 248, 0.08) 30%, rgba(239, 68, 68, 0.06) 50%, rgba(13, 17, 23, 0) 72%);" aria-hidden="true"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-on-scroll">
@@ -384,7 +397,7 @@ globalThis.tailwind.config = {
     <!-- ====================================================================
          2. Shield Plans ("Pick the protection that fits your life.")
          ==================================================================== -->
-    <section id="shield-plans" class="bg-[#0D1117] text-white py-20 px-4 sm:px-8 border-b border-[#94A3B8]/20">
+    <section id="shield-plans" class="bg-transparent text-white py-20 px-4 sm:px-8 border-b border-[#94A3B8]/20">
       <div class="max-w-7xl mx-auto flex flex-col gap-12 reveal-on-scroll">
         
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -402,7 +415,7 @@ globalThis.tailwind.config = {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           
           <!-- Plan 1: Shield Home -->
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 reveal-on-scroll" style="transition-delay: 60ms;" flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
             <div class="space-y-4">
               <h3 class="font-headline text-xl font-bold text-white">Shield Home</h3>
               <p class="font-body text-xs text-[#94A3B8] leading-relaxed">
@@ -434,7 +447,7 @@ globalThis.tailwind.config = {
           </div>
 
           <!-- Plan 2: Shield Office (Popular) -->
-          <div class="rounded-2xl bg-[#161B22] border-2 border-[#2563EB] p-6 flex flex-col justify-between gap-6 shadow-[0_0_35px_rgba(37,99,235,0.2)]">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border-2 border-[#2563EB] p-6 reveal-on-scroll" style="transition-delay: 140ms;" flex flex-col justify-between gap-6 shadow-[0_0_35px_rgba(37,99,235,0.2)]">
             <div class="space-y-4">
               <h3 class="font-headline text-xl font-bold text-white">Shield Office</h3>
               <p class="font-body text-xs text-[#94A3B8] leading-relaxed">
@@ -466,7 +479,7 @@ globalThis.tailwind.config = {
           </div>
 
           <!-- Plan 3: Shield Executive -->
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 reveal-on-scroll" style="transition-delay: 220ms;" flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
             <div class="space-y-4">
               <h3 class="font-headline text-xl font-bold text-white">Shield Executive</h3>
               <p class="font-body text-xs text-[#94A3B8] leading-relaxed">
@@ -498,7 +511,7 @@ globalThis.tailwind.config = {
           </div>
 
           <!-- Plan 4: Shield Creator -->
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 reveal-on-scroll" style="transition-delay: 300ms;" flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
             <div class="space-y-4">
               <h3 class="font-headline text-xl font-bold text-white">Shield Creator</h3>
               <p class="font-body text-xs text-[#94A3B8] leading-relaxed">
@@ -536,7 +549,7 @@ globalThis.tailwind.config = {
     <!-- ====================================================================
          3. Every Shield Service ("Also available on their own.")
          ==================================================================== -->
-    <section id="shield-services" class="bg-[#0D1117] text-white py-20 px-4 sm:px-8 border-b border-[#94A3B8]/20">
+    <section id="shield-services" class="bg-transparent text-white py-20 px-4 sm:px-8 border-b border-[#94A3B8]/20">
       <div class="max-w-7xl mx-auto flex flex-col gap-10 reveal-on-scroll">
         
         <div class="space-y-2">
@@ -547,7 +560,7 @@ globalThis.tailwind.config = {
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex items-start gap-4 hover:border-[#2563EB]/40 transition-colors">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 flex items-start gap-4 reveal-on-scroll" style="transition-delay: 0ms;">
             <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#38BDF8] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-xl">router</span>
             </span>
@@ -559,7 +572,7 @@ globalThis.tailwind.config = {
             </div>
           </div>
 
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex items-start gap-4 hover:border-[#2563EB]/40 transition-colors">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 flex items-start gap-4 reveal-on-scroll" style="transition-delay: 75ms;">
             <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#38BDF8] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-xl">shield</span>
             </span>
@@ -571,7 +584,7 @@ globalThis.tailwind.config = {
             </div>
           </div>
 
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex items-start gap-4 hover:border-[#2563EB]/40 transition-colors">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 flex items-start gap-4 reveal-on-scroll" style="transition-delay: 150ms;">
             <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#38BDF8] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-xl">phonelink_lock</span>
             </span>
@@ -583,7 +596,7 @@ globalThis.tailwind.config = {
             </div>
           </div>
 
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex items-start gap-4 hover:border-[#2563EB]/40 transition-colors">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 flex items-start gap-4 reveal-on-scroll" style="transition-delay: 225ms;">
             <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#38BDF8] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-xl">travel_explore</span>
             </span>
@@ -595,7 +608,7 @@ globalThis.tailwind.config = {
             </div>
           </div>
 
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex items-start gap-4 hover:border-[#2563EB]/40 transition-colors">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#94A3B8]/20 p-6 flex items-start gap-4 reveal-on-scroll" style="transition-delay: 300ms;">
             <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#38BDF8] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-xl">badge</span>
             </span>
@@ -607,7 +620,7 @@ globalThis.tailwind.config = {
             </div>
           </div>
 
-          <div class="rounded-2xl bg-[#161B22] border border-[#94A3B8]/20 p-6 flex items-start gap-4 hover:border-[#EF4444]/40 transition-colors">
+          <div data-3d-tilt class="rounded-2xl cyber-card-glass border border-[#EF4444]/30 p-6 flex items-start gap-4 hover:border-[#EF4444]/60 reveal-on-scroll" style="transition-delay: 375ms;">
             <span class="w-10 h-10 rounded-xl bg-[#EF4444]/15 border border-[#EF4444]/30 text-[#EF4444] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-xl">medical_services</span>
             </span>
@@ -626,9 +639,9 @@ globalThis.tailwind.config = {
     <!-- ====================================================================
          4. Emergency Remediation Banner ("Already Hacked?")
          ==================================================================== -->
-    <section id="emergency-help" class="bg-[#0D1117] py-16 px-4 sm:px-8 border-b border-[#94A3B8]/20">
+    <section id="emergency-help" class="bg-transparent py-16 px-4 sm:px-8 border-b border-[#94A3B8]/20">
       <div class="max-w-7xl mx-auto reveal-on-scroll">
-        <div class="rounded-2xl bg-gradient-to-r from-[#240A0E] via-[#170B10] to-[#161B22] border border-[#EF4444]/35 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
+        <div class="rounded-2xl bg-gradient-to-r from-[#240A0E]/90 via-[#170B10]/85 to-[#161B22]/85 backdrop-blur-xl border border-[#EF4444]/40 p-8 sm:p-10 emergency-card-pulse flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
           <div class="space-y-2 max-w-2xl">
             <h2 class="font-headline text-2xl sm:text-3xl font-bold text-white">
               Spyware, a taken-over account or a leaked identity?
@@ -647,7 +660,7 @@ globalThis.tailwind.config = {
     <!-- ====================================================================
          5. Free 15-Minute Consultation Strip
          ==================================================================== -->
-    <section class="bg-[#0D1117] py-16 px-4 sm:px-8">
+    <section class="bg-transparent py-16 px-4 sm:px-8">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 reveal-on-scroll">
         <h2 class="font-headline text-2xl sm:text-3xl font-bold text-white max-w-xl">
           Not sure which plan you need? We'll recommend one in a free 15-minute call.
@@ -842,6 +855,7 @@ globalThis.tailwind.config = {
     </div>
   </div>
 
+  <script src="tilt3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
