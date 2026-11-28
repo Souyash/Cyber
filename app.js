@@ -304,69 +304,73 @@ function initScoutAssistant() {
     });
   }
 
-  // Module Search Catalog for Voice & Text Queries
-  const VOICE_MODULES = [
+  // Clustered Knowledge Groups for Voice Explanation & Module Search
+  const VOICE_CLUSTERS = [
     {
-      keywords: ['home', 'family', 'router', 'wifi', 'wi-fi', 'shield home'],
-      title: 'Shield Home & Router Security',
-      desc: 'Protects your home Wi-Fi, router firmware, family phones, and parental privacy settings.',
-      actionLabel: 'View Shield Home',
-      target: '#shield-plans'
+      clusterName: 'Personal & Small Office Shield Cluster',
+      keywords: ['shield', 'home', 'office', 'family', 'router', 'wifi', 'wi-fi', 'executive', 'creator', 'influencer', 'plan', 'team', 'business', 'identity', 'dark web'],
+      target: '#shield-plans',
+      actionLabel: 'Explore All Shield Plans',
+      items: [
+        {
+          title: 'Shield Home',
+          summary: 'Protects your home Wi-Fi, router firmware, family phones, and parental privacy settings.'
+        },
+        {
+          title: 'Shield Office',
+          summary: 'Our most popular plan for small teams without IT staff, covering office firewalls, Wi-Fi, and staff awareness.'
+        },
+        {
+          title: 'Shield Executive & Creator',
+          summary: 'Personal device hardening, dark web identity monitoring, and rapid impersonation response.'
+        }
+      ]
     },
     {
-      keywords: ['office', 'small office', 'team', 'business', 'shield office'],
-      title: 'Shield Office (Most Popular)',
-      desc: 'Complete office network, firewall, Wi-Fi security, and device hardening for small teams without IT staff.',
-      actionLabel: 'View Shield Office',
-      target: '#shield-plans'
+      clusterName: 'Enterprise Platform & 24/7 MDR Cluster',
+      keywords: ['product', 'service', 'mdr', 'soc', 'endpoint', 'firewall', 'cloud', 'email', 'central', 'ztna', 'monitoring', 'hunt', 'incident'],
+      href: 'products.html',
+      actionLabel: 'Open Products & MDR Suite',
+      items: [
+        {
+          title: 'TrapsDetect Endpoint & Firewall',
+          summary: 'Deep-learning anti-malware, ransomware rollback, and Xstream next-gen firewall inspection.'
+        },
+        {
+          title: '24/7 Agentic MDR',
+          summary: 'Human-led threat hunting and sub-second containment across native and third-party tools.'
+        },
+        {
+          title: 'Cloud & K8s Deception',
+          summary: 'Agentless posture defense paired with synthetic AWS IAM and Kubernetes canary traps.'
+        }
+      ]
     },
     {
-      keywords: ['executive', 'leader', 'creator', 'influencer', 'impersonation', 'dark web', 'identity'],
-      title: 'Shield Executive & Creator Protection',
-      desc: 'Dark web identity monitoring, impersonation response, and personal device hardening for high-profile leaders and creators.',
-      actionLabel: 'View Executive & Creator Plans',
-      target: '#shield-plans'
-    },
-    {
-      keywords: ['emergency', 'hacked', 'spyware', 'breach', 'remediation', 'taken over', 'ransomware'],
-      title: 'Spyware & Breach Remediation',
-      desc: 'Immediate help to remove spyware, recover hijacked accounts, and lock down compromised devices.',
-      actionLabel: 'Jump to Emergency Help',
-      target: '#emergency-help'
-    },
-    {
-      keywords: ['product', 'endpoint', 'firewall', 'cloud', 'email', 'central', 'ztna'],
-      title: 'TrapsDetect Products Suite',
-      desc: 'Unified Endpoint, Xstream Firewall, Cloud & K8s Deception, Email AI, and TrapsDetect Central.',
-      actionLabel: 'Open Products Page',
-      href: 'products.html'
-    },
-    {
-      keywords: ['service', 'mdr', 'soc', 'monitoring', 'hunt', 'incident response'],
-      title: '24/7 Agentic MDR Services',
-      desc: 'Round-the-clock human-led threat hunting and sub-second containment across native and third-party stacks.',
-      actionLabel: 'Open Services Page',
-      href: 'services.html'
-    },
-    {
-      keywords: ['resource', 'report', 'x-ops', 'research', 'whitepaper', 'simulator'],
-      title: 'X-Ops Threat Research & Resources',
-      desc: 'State of Ransomware 2026, Active Adversary Playbooks, and zero-day threat advisories.',
-      actionLabel: 'Open Resources',
-      href: 'resources.html'
-    },
-    {
-      keywords: ['about', 'who we are', 'company', 'contact'],
-      title: 'About TrapsDetect',
-      desc: 'Learn how our red and blue team engineers protect organizations before attackers exploit gaps.',
-      actionLabel: 'Jump to About Section',
-      target: '#about-section'
+      clusterName: 'Emergency Remediation & X-Ops Cluster',
+      keywords: ['emergency', 'hacked', 'spyware', 'breach', 'remediation', 'taken over', 'ransomware', 'resource', 'report', 'x-ops', 'research', 'whitepaper', 'about', 'who we are', 'company'],
+      target: '#emergency-help',
+      actionLabel: 'Go to Emergency Help',
+      items: [
+        {
+          title: 'Spyware & Breach Remediation',
+          summary: 'Immediate containment to remove spyware, recover hijacked accounts, and lock down compromised devices.'
+        },
+        {
+          title: 'X-Ops Threat Research',
+          summary: 'State of Ransomware 2026 benchmarks and Active Adversary playbooks from 1,000 plus researchers.'
+        },
+        {
+          title: 'Red & Blue Team Architecture',
+          summary: 'Continuous offensive probing and autonomous defensive hardening tailored to your organization.'
+        }
+      ]
     }
   ];
 
-  function findMatchingModule(query) {
+  function findMatchingCluster(query) {
     const q = query.toLowerCase();
-    return VOICE_MODULES.find(m => m.keywords.some(kw => q.includes(kw))) || null;
+    return VOICE_CLUSTERS.find(c => c.keywords.some(kw => q.includes(kw))) || null;
   }
 
   // Voice Output (Speech Synthesis) Setup
@@ -537,30 +541,41 @@ function initScoutAssistant() {
       aiReply.className = 'self-start bg-white text-[#0D1117] text-xs rounded-xl rounded-tl-none p-3 max-w-[92%] my-1 leading-relaxed shadow-sm border border-black/5';
 
       const lower = text.toLowerCase();
-      const matchedModule = findMatchingModule(text);
+      const matchedCluster = findMatchingCluster(text);
       let spokenSummary = '';
 
-      if (matchedModule) {
-        spokenSummary = `Here is ${matchedModule.title}. ${matchedModule.desc}`;
-        const navControl = matchedModule.href
-          ? `<a href="${matchedModule.href}" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedModule.actionLabel}</a>`
-          : `<a href="${matchedModule.target}" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedModule.actionLabel}</a>`;
+      if (matchedCluster) {
+        spokenSummary = `I've clustered ${matchedCluster.items.length} related modules under ${matchedCluster.clusterName}. First, ${matchedCluster.items[0].title}: ${matchedCluster.items[0].summary} Second, ${matchedCluster.items[1].title}: ${matchedCluster.items[1].summary} And third, ${matchedCluster.items[2].title}: ${matchedCluster.items[2].summary}`;
+
+        const navControl = matchedCluster.href
+          ? `<a href="${matchedCluster.href}" class="mt-2.5 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedCluster.actionLabel}</a>`
+          : `<a href="${matchedCluster.target}" class="mt-2.5 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedCluster.actionLabel}</a>`;
+
+        const clusterRows = matchedCluster.items.map((item, idx) => `
+          <div class="p-2 rounded-lg bg-[#F4F6FA] border border-black/5">
+            <div class="font-semibold text-[#0D1117] text-[11px] flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-[#2563EB]/15 text-[#2563EB] font-mono text-[9px] flex items-center justify-center font-bold">${idx + 1}</span>
+              <span>${item.title}</span>
+            </div>
+            <div class="text-[11px] text-gray-600 mt-0.5 leading-snug">${item.summary}</div>
+          </div>
+        `).join('');
 
         aiReply.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-mono text-[10px] text-[#2563EB] font-bold uppercase">MODULE MATCH</span>
-            <button type="button" class="scout-replay-voice text-[#2563EB] hover:text-[#0D1117] flex items-center gap-0.5 font-mono text-[10px]" title="Listen to explanation">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-[10px] text-[#2563EB] font-bold uppercase">CLUSTERED RESULT</span>
+            <button type="button" class="scout-replay-voice text-[#2563EB] hover:text-[#0D1117] flex items-center gap-0.5 font-mono text-[10px]" title="Listen to cluster explanation">
               <span class="material-symbols-outlined text-xs">volume_up</span>
               <span>Explain</span>
             </button>
           </div>
-          <div class="font-semibold text-[#0D1117] mb-1">${matchedModule.title}</div>
-          <div class="text-gray-600">${matchedModule.desc}</div>
+          <div class="font-semibold text-[#0D1117] mb-2">${matchedCluster.clusterName}</div>
+          <div class="space-y-1.5">${clusterRows}</div>
           ${navControl}
         `;
 
-        if (matchedModule.target) {
-          const targetEl = document.querySelector(matchedModule.target);
+        if (matchedCluster.target) {
+          const targetEl = document.querySelector(matchedCluster.target);
           if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
         }
       } else if (lower.includes('meeting') || lower.includes('book') || lower.includes('demo') || lower.includes('call')) {
@@ -573,8 +588,8 @@ function initScoutAssistant() {
         spokenSummary = 'Our Spyware and Breach Remediation and 24/7 SOC team is ready to assist. Use Get emergency help for rapid containment.';
         aiReply.textContent = spokenSummary;
       } else {
-        spokenSummary = 'Try asking or speaking a module like Shield Home, Shield Office, Products, MDR Services, Emergency Help, or Resources.';
-        aiReply.textContent = `Try asking or speaking a module like "Shield Home", "Shield Office", "Products", "MDR Services", "Emergency Help", or "Resources".`;
+        spokenSummary = 'Try speaking a topic like Shield, Products, MDR Services, or Emergency Help to hear a clustered voice explanation.';
+        aiReply.textContent = `Try speaking a topic like "Shield", "Products", "MDR Services", or "Emergency Help" to hear a clustered voice explanation.`;
       }
 
       chatMessages.appendChild(aiReply);
