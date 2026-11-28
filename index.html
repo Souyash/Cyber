@@ -226,689 +226,451 @@ globalThis.tailwind.config = {
   </header>
 
   <main id="hero" class="flex-1 flex flex-col">
-      <!-- ====================================================================
-           1. Dark Circuit Hero Section (Exact Match to Uploaded UI Design)
-           ==================================================================== -->
-      <section class="relative overflow-hidden bg-[#090B10] text-white pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-white/10">
-        <!-- Diagonal God Rays & Ambient Lighting -->
-        <div class="absolute inset-0 hero-god-rays pointer-events-none" aria-hidden="true"></div>
+    <!-- ====================================================================
+         1. TrapsDetect Shield Hero Section (Exact Content from Reference)
+         ==================================================================== -->
+    <section class="relative overflow-hidden bg-[#090B10] text-white pt-12 pb-20 sm:pt-16 sm:pb-24 border-b border-white/10">
+      <div class="absolute inset-0 hero-god-rays pointer-events-none" aria-hidden="true"></div>
 
-        <!-- Top-Left Floating 3D Glass Security Cards (Exact Match to Screenshot) -->
-        <div class="hidden lg:block absolute left-6 xl:left-14 top-10 z-10 select-none hero-reveal-left hero-float-slow" style="transition-delay: 180ms;">
-          <!-- Back Card: Active Protection -->
-          <div class="w-40 rounded-2xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-xl border border-white/10 p-5 shadow-2xl flex flex-col items-center text-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shadow-inner">
-              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none">
-                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" fill="rgba(59,130,246,0.14)" stroke="rgba(147,197,253,0.5)" stroke-width="1.5"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-headline text-xs font-semibold text-white">Active Protection</div>
-              <div class="font-body text-[11px] text-gray-400 mt-0.5">System Secure</div>
-            </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left gap-6">
+          <!-- Breadcrumb -->
+          <div class="font-mono text-xs text-gray-400 flex items-center gap-2 hero-reveal" style="transition-delay: 60ms;">
+            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+            <span>/</span>
+            <span class="text-[#60A5FA]">Shield</span>
           </div>
 
-          <!-- Overlapping Front Card: Blue Node Mesh -->
-          <div class="w-44 h-40 -mt-20 ml-24 rounded-2xl bg-[#0D1322]/85 backdrop-blur-2xl border border-white/15 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.8)] flex items-center justify-center relative overflow-hidden">
-            <div class="absolute inset-0 bg-radial from-blue-500/15 via-transparent to-transparent"></div>
-            <svg viewBox="0 0 140 120" class="w-full h-full relative z-10" fill="none">
-              <path d="M70 60 L30 30 M70 60 L110 28 M70 60 L115 70 M70 60 L85 100 M70 60 L35 95 M70 60 L20 65 M30 30 L110 28 L115 70 L85 100 L35 95 L20 65 Z" stroke="rgba(96,165,250,0.3)" stroke-width="1"/>
-              <circle cx="30" cy="30" r="3" fill="#60A5FA" opacity="0.8"/>
-              <circle cx="110" cy="28" r="3.5" fill="#60A5FA" opacity="0.9"/>
-              <circle cx="115" cy="70" r="3" fill="#60A5FA" opacity="0.75"/>
-              <circle cx="85" cy="100" r="3" fill="#60A5FA" opacity="0.85"/>
-              <circle cx="35" cy="95" r="3.5" fill="#60A5FA" opacity="0.8"/>
-              <circle cx="20" cy="65" r="2.5" fill="#93C5FD" opacity="0.7"/>
-              <circle cx="70" cy="60" r="12" fill="#3B82F6" opacity="0.22" class="animate-pulse"/>
-              <circle cx="70" cy="60" r="6" fill="#60A5FA"/>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Top-Right Floating Zero-Trust Pill & Blue Radar Sweep (Exact Match to Screenshot) -->
-        <div class="hidden lg:flex flex-col items-end gap-4 absolute right-6 xl:right-14 top-10 z-10 select-none hero-reveal-right hero-float-delayed" style="transition-delay: 220ms;">
-          <div class="rounded-2xl bg-[#101522]/90 backdrop-blur-xl border border-white/15 px-4 py-2.5 shadow-2xl flex items-center gap-3 mr-10">
-            <span class="w-7 h-7 rounded-lg bg-[#2563EB]/25 border border-[#3B82F6]/40 flex items-center justify-center text-[#60A5FA]">
-              <span class="material-symbols-outlined text-base">check</span>
-            </span>
-            <span class="font-headline text-xs font-medium text-gray-200 leading-tight text-left">
-              Zero-Trust<br>Verification
-            </span>
-          </div>
-
-          <div class="relative flex items-center">
-            <svg viewBox="0 0 120 80" class="w-28 h-20 -mr-4 pointer-events-none" fill="none">
-              <path d="M25 20 H65 L80 35 H120" stroke="rgba(96,165,250,0.35)" stroke-width="1.2"/>
-              <path d="M10 45 H120" stroke="rgba(96,165,250,0.25)" stroke-width="1"/>
-              <path d="M35 68 H70 L85 52 H120" stroke="rgba(96,165,250,0.35)" stroke-width="1.2"/>
-              <circle cx="25" cy="20" r="2.5" fill="#60A5FA"/>
-              <circle cx="10" cy="45" r="2" fill="#93C5FD"/>
-              <circle cx="35" cy="68" r="3" fill="#3B82F6"/>
-            </svg>
-
-            <div class="relative w-32 h-32 rounded-full bg-[#0C1220]/80 border border-white/10 flex items-center justify-center shadow-[0_0_40px_rgba(37,99,235,0.22)] overflow-hidden">
-              <div class="absolute inset-3 rounded-full border border-blue-400/15"></div>
-              <div class="absolute inset-7 rounded-full border border-blue-400/20"></div>
-              <div class="absolute inset-11 rounded-full border border-blue-400/25"></div>
-              <div class="absolute inset-0 rounded-full hero-radar-sweep"></div>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#60A5FA] shadow-[0_0_12px_#60A5FA] relative z-10"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Left Circuit Board Trace SVG -->
-        <svg viewBox="0 0 320 260" class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-64 lg:w-80 h-auto pointer-events-none opacity-35" fill="none" aria-hidden="true">
-          <path d="M0 60 H130 L160 90 H260" stroke="#60A5FA" stroke-width="1.2"/>
-          <path d="M0 100 H90 L115 125 H220" stroke="#60A5FA" stroke-width="1"/>
-          <path d="M0 140 H150 L185 110 H290" stroke="#60A5FA" stroke-width="1.2"/>
-          <path d="M0 180 H110 L140 205 H240" stroke="#60A5FA" stroke-width="1"/>
-          <circle cx="260" cy="90" r="3" fill="#60A5FA"/>
-          <circle cx="220" cy="125" r="2.5" fill="#60A5FA"/>
-          <circle cx="290" cy="110" r="3.5" fill="#60A5FA"/>
-          <circle cx="240" cy="205" r="2.5" fill="#60A5FA"/>
-        </svg>
-
-        <!-- Right Circuit Board Trace SVG -->
-        <svg viewBox="0 0 320 260" class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-64 lg:w-80 h-auto pointer-events-none opacity-35" fill="none" aria-hidden="true">
-          <path d="M320 60 H190 L160 90 H60" stroke="#60A5FA" stroke-width="1.2"/>
-          <path d="M320 100 H230 L205 125 H100" stroke="#60A5FA" stroke-width="1"/>
-          <path d="M320 140 H170 L135 110 H30" stroke="#60A5FA" stroke-width="1.2"/>
-          <path d="M320 180 H210 L180 205 H80" stroke="#60A5FA" stroke-width="1"/>
-          <circle cx="60" cy="90" r="3" fill="#60A5FA"/>
-          <circle cx="100" cy="125" r="2.5" fill="#60A5FA"/>
-          <circle cx="30" cy="110" r="3.5" fill="#60A5FA"/>
-          <circle cx="80" cy="205" r="2.5" fill="#60A5FA"/>
-        </svg>
-
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 flex flex-col items-center text-center gap-6">
-          
-          <!-- Central Lime-Sage Circuit Padlock Emblem -->
-          <div class="relative w-28 h-28 flex items-center justify-center mb-2 hero-reveal" style="transition-delay: 60ms;">
-            <div class="absolute inset-0 rounded-full bg-[#60A5FA]/15 blur-2xl"></div>
-            <svg viewBox="0 0 120 120" class="w-24 h-24 relative z-10 drop-shadow-[0_0_22px_rgba(59,130,246,0.5)]" fill="none">
-              <defs>
-                <linearGradient id="padlockLimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#93C5FD"/>
-                  <stop offset="100%" stop-color="#1D4ED8"/>
-                </linearGradient>
-              </defs>
-              <!-- Circuit Connector Arms -->
-              <path d="M22 58 H34 M20 74 H34 M86 58 H98 M86 74 H100 M60 94 V106" stroke="url(#padlockLimeGrad)" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="18" cy="58" r="4" fill="#60A5FA"/>
-              <circle cx="16" cy="74" r="4" fill="#60A5FA"/>
-              <circle cx="102" cy="58" r="4" fill="#60A5FA"/>
-              <circle cx="104" cy="74" r="4" fill="#60A5FA"/>
-              <rect x="46" y="102" width="28" height="8" rx="4" fill="url(#padlockLimeGrad)"/>
-              <!-- Shackle -->
-              <path d="M42 48 V34 C42 23 50 16 60 16 C70 16 78 23 78 34 V48" stroke="url(#padlockLimeGrad)" stroke-width="8" stroke-linecap="round"/>
-              <!-- Lock Body -->
-              <rect x="34" y="46" width="52" height="44" rx="10" fill="url(#padlockLimeGrad)"/>
-              <!-- Keyhole -->
-              <circle cx="60" cy="64" r="5.5" fill="#090B10"/>
-              <path d="M57.5 67 L56 78 H64 L62.5 67 Z" fill="#090B10"/>
-            </svg>
-          </div>
-
-          <!-- Status Pill -->
-          <span role="status" class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/15 px-4 py-1 text-xs font-body text-gray-300 tracking-wide hero-reveal" style="transition-delay: 140ms;">
-            Ensuring Maximum Security
+          <!-- Eyebrow Badge -->
+          <span role="status" class="inline-flex items-center rounded-full bg-[#121620] border border-[#3B82F6]/35 px-4 py-1.5 font-mono text-[11px] font-semibold text-[#60A5FA] uppercase tracking-widest hero-reveal" style="transition-delay: 120ms;">
+            TRAPSDETECT SHIELD &middot; PERSONAL &amp; SMALL OFFICE
           </span>
 
-          <!-- Hero Display Headline -->
-          <h1 class="font-headline text-4xl sm:text-6xl font-semibold tracking-tight text-white max-w-3xl leading-[1.1] hero-reveal" style="transition-delay: 220ms;">
-            Secure Your Data<br>With Strong Protocols
+          <!-- Display Headline -->
+          <h1 class="font-headline text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.08] hero-reveal" style="transition-delay: 180ms;">
+            Enterprise-grade security,<br>
+            <span class="text-[#60A5FA]">sized for real life.</span>
           </h1>
 
-          <!-- Hero Subheadline -->
-          <p class="font-body text-sm sm:text-base text-gray-400 max-w-xl leading-relaxed hero-reveal" style="transition-delay: 300ms;">
-            Trapsdetect safeguards your enterprise infrastructure with autonomous deception, AI-driven exposure defense, and zero-trust cyber resilience.
+          <!-- Subheadline -->
+          <p class="font-body text-sm sm:text-base text-gray-400 max-w-xl leading-relaxed hero-reveal" style="transition-delay: 240ms;">
+            Your home Wi-Fi, your family's phones, your office router, your public profile. Attackers go after the people when the company is locked down. Shield protects them.
           </p>
 
-          <!-- Primary Lime Pill CTA -->
-          <div class="pt-2 hero-reveal" style="transition-delay: 380ms;">
-            <button type="button" data-open-modal="demo" class="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm px-8 py-3.5 transition-all shadow-[0_0_25px_rgba(37,99,235,0.45)] hover:scale-[1.02]">
-              Request a Demo
+          <!-- CTA Pair -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 hero-reveal" style="transition-delay: 300ms;">
+            <button type="button" data-open-modal="demo" class="rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm px-6 py-3.5 transition-all shadow-[0_0_25px_rgba(37,99,235,0.4)]">
+              Book a security check-up
             </button>
+            <a href="#shield-plans" class="rounded-xl bg-[#121620] border border-white/15 hover:border-[#60A5FA] text-white font-headline font-semibold text-sm px-6 py-3.5 transition-colors">
+              Compare Shield plans
+            </a>
           </div>
-
-          <!-- Bottom Hero Trust Strip (Left Review Rating + Right Architect Tag) -->
-          <div class="w-full pt-8 mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.06] hero-reveal" style="transition-delay: 460ms;">
-            <div class="flex flex-col items-center sm:items-start text-left">
-              <div class="flex items-center gap-1.5">
-                <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#60A5FA] fill-current" aria-hidden="true">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-                <span class="font-headline text-lg font-semibold text-white">4.8</span>
-              </div>
-              <span class="text-xs text-gray-400 font-body">from 150,000+ Security Audits</span>
-            </div>
-
-            <div class="text-center sm:text-right font-mono text-[11px] tracking-widest uppercase text-gray-300 leading-snug">
-              <div>BY EXPERT</div>
-              <div class="text-white font-semibold">CYBER ARCHITECTS</div>
-            </div>
-          </div>
-
         </div>
-      </section>
 
-      <!-- ====================================================================
-           2. Clean White Partner Logo Strip (Exact Match to Reference Grid)
-           ==================================================================== -->
-      <section class="bg-white text-gray-500 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
-          
-          <div class="py-7 px-4 flex items-center justify-center gap-2 hover:text-gray-900 transition-colors">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current text-gray-400" aria-hidden="true"><path d="M12 2L2 19h20L12 2zm0 4.5L18.5 17h-13L12 6.5z"/></svg>
-            <span class="font-headline font-semibold text-sm tracking-tight">Sisyphus</span>
+        <!-- Right Hero Orbital Graphic (Exact Match to Screenshot) -->
+        <div class="lg:col-span-5 flex items-center justify-center relative hero-reveal-right hero-float-slow" style="transition-delay: 200ms;">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+            <!-- Outer Dashed Orbital Ring -->
+            <div class="absolute inset-0 rounded-full border border-dashed border-[#3B82F6]/30"></div>
+            <!-- Inner Glow Ring -->
+            <div class="absolute inset-10 rounded-full bg-[#121620]/90 border border-[#3B82F6]/40 shadow-[0_0_50px_rgba(37,99,235,0.25)] flex items-center justify-center">
+              <!-- Center User Silhouette Icon -->
+              <svg viewBox="0 0 64 64" class="w-20 h-20 text-[#60A5FA]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="22" r="10"/>
+                <path d="M14 52c0-9.94 8.06-18 18-18s18 8.06 18 18"/>
+              </svg>
+            </div>
+
+            <!-- 4 Orbiting Nodes -->
+            <!-- Top: Device -->
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#121620] border border-[#3B82F6]/50 flex items-center justify-center text-[#60A5FA] shadow-lg">
+              <span class="material-symbols-outlined text-lg">laptop_mac</span>
+            </div>
+            <!-- Right: Wifi / Network -->
+            <div class="absolute top-1/2 -right-3 -translate-y-1/2 w-10 h-10 rounded-full bg-[#121620] border border-[#3B82F6]/50 flex items-center justify-center text-[#60A5FA] shadow-lg">
+              <span class="material-symbols-outlined text-lg">wifi_lock</span>
+            </div>
+            <!-- Bottom: Cloud / Identity -->
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#121620] border border-[#EF4444]/50 flex items-center justify-center text-[#FCA5A5] shadow-lg">
+              <span class="material-symbols-outlined text-lg">verified_user</span>
+            </div>
+            <!-- Left: Shield Lock -->
+            <div class="absolute top-1/2 -left-3 -translate-y-1/2 w-10 h-10 rounded-full bg-[#121620] border border-[#3B82F6]/50 flex items-center justify-center text-[#60A5FA] shadow-lg">
+              <span class="material-symbols-outlined text-lg">lock</span>
+            </div>
           </div>
-
-          <div class="py-7 px-4 flex items-center justify-center gap-2 hover:text-gray-900 transition-colors">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current text-gray-400" aria-hidden="true"><circle cx="10" cy="12" r="6"/><circle cx="15" cy="12" r="5" opacity="0.5"/></svg>
-            <span class="font-headline font-semibold text-sm tracking-tight">Circooles</span>
-          </div>
-
-          <div class="py-7 px-4 flex items-center justify-center gap-2 hover:text-gray-900 transition-colors">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current text-gray-400" aria-hidden="true"><path d="M12 3a9 9 0 109 9 9 9 0 00-9-9zm0 14a5 5 0 115-5 5 5 0 01-5 5z"/></svg>
-            <span class="font-headline font-semibold text-sm tracking-tight">Quotient</span>
-          </div>
-
-          <div class="py-7 px-4 flex items-center justify-center gap-2 hover:text-gray-900 transition-colors">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current text-gray-400" aria-hidden="true"><rect x="4" y="4" width="7" height="16" rx="2"/><circle cx="16" cy="9" r="4"/></svg>
-            <span class="font-headline font-semibold text-sm tracking-tight">Command+R</span>
-          </div>
-
-          <div class="py-7 px-4 flex items-center justify-center gap-2 hover:text-gray-900 transition-colors">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current text-gray-400" aria-hidden="true"><path d="M12 4a8 8 0 100 16v-4a4 4 0 110-8V4z"/></svg>
-            <span class="font-headline font-semibold text-sm tracking-tight">Catalog</span>
-          </div>
-
-          <div class="py-7 px-4 flex items-center justify-center gap-2 hover:text-gray-900 transition-colors">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current text-gray-400" aria-hidden="true"><path d="M12 3L2 8l10 5 10-5-10-5zm0 7l-10 5 10 5 10-5-10-5z"/></svg>
-            <span class="font-headline font-semibold text-sm tracking-tight">Layers</span>
-          </div>
-
         </div>
-      </section>
 
-      <!-- ====================================================================
-           3. Light Bento Grid Feature Section (Exact Match to Reference UI)
-           ==================================================================== -->
-      <section id="bento-features" class="bg-white text-[#0D1017] py-20 px-4 sm:px-8 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12 reveal-on-scroll">
-          
-          <!-- Two-Column Asymmetric Section Header -->
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 class="font-headline text-3xl sm:text-5xl font-semibold tracking-tight text-[#0D1017] max-w-xl leading-[1.12]">
-              Data Exchange Is The Most Secure Across All Devices
-            </h2>
-            <p class="font-body text-sm sm:text-base text-gray-600 max-w-sm leading-relaxed">
-              Data security refers to the process of protecting all data from unauthorized access, lateral breaches, and data corruption throughout its lifecycle.
-            </p>
-          </div>
-
-          <!-- Top 3-Column Bento Row -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <!-- Bento Card 1: End-To-End Encryption -->
-            <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-8 min-h-[270px] hover:shadow-lg transition-shadow">
-              <div class="space-y-2">
-                <h3 class="font-headline text-xl font-semibold text-[#0D1017]">End-To-End Encryption</h3>
-                <p class="font-body text-sm text-gray-600 leading-relaxed">
-                  Zero-knowledge cryptographic tunnels protect telemetry across every endpoint and cloud node.
-                </p>
-              </div>
-              <div class="rounded-2xl bg-[#0D1017] text-white p-4 flex items-center justify-between shadow-md">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-xl bg-[#60A5FA]/15 text-[#60A5FA] flex items-center justify-center">
-                    <span class="material-symbols-outlined text-lg">lock</span>
-                  </span>
-                  <div>
-                    <div class="font-mono text-xs text-[#60A5FA] font-semibold">AES-256-GCM</div>
-                    <div class="text-[11px] text-gray-400">Hardware Root Verified</div>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full bg-[#2563EB] text-white font-mono text-[10px] font-bold uppercase">Active</span>
-              </div>
-            </div>
-
-            <!-- Bento Card 2: Fast (Autonomous Triage) -->
-            <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-8 min-h-[270px] hover:shadow-lg transition-shadow">
-              <div class="space-y-2">
-                <h3 class="font-headline text-xl font-semibold text-[#0D1017]">Fast</h3>
-                <p class="font-body text-sm text-gray-600 leading-relaxed">
-                  Manage enterprise assets and neutralize active threats with sub-12s autonomous triage.
-                </p>
-              </div>
-              <div class="rounded-2xl bg-gradient-to-br from-[#DBEAFE] to-[#93C5FD] p-5 border border-black/5 flex items-end justify-between min-h-[110px]">
-                <div>
-                  <div class="font-mono text-2xl font-bold text-[#0D1017]">&lt; 12s</div>
-                  <div class="text-xs text-[#0D1017]/70 font-medium">Autonomous Containment</div>
-                </div>
-                <span class="text-xs font-mono text-[#0D1017]/80 bg-white/60 px-3 py-1 rounded-full">Real-Time</span>
-              </div>
-            </div>
-
-            <!-- Bento Card 3: Multi-Layer Authentication (Stacked Lime Card) -->
-            <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-8 min-h-[270px] hover:shadow-lg transition-shadow">
-              <div class="space-y-2">
-                <h3 class="font-headline text-xl font-semibold text-[#0D1017]">Multi-Layer Authentication</h3>
-                <p class="font-body text-sm text-gray-600 leading-relaxed">
-                  Prevents unauthorized access with layered identity checks and decoy canary traps.
-                </p>
-              </div>
-              <!-- Stacked 3D Lime Card Visual -->
-              <div class="relative pt-3">
-                <div class="absolute top-0 inset-x-4 h-6 rounded-t-2xl bg-[#DBEAFE] border border-black/5"></div>
-                <div class="relative rounded-2xl bg-[#BFDBFE] border border-black/5 p-4 shadow-sm flex items-center justify-between">
-                  <div>
-                    <div class="font-headline text-sm font-semibold text-[#0D1017]">Zero-Trust Verification</div>
-                    <div class="font-mono text-[11px] text-gray-700 mt-0.5">Identity Mesh Guard</div>
-                  </div>
-                  <div class="flex flex-col items-end gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#EF4444]/15 text-[#B91C1C] font-mono text-[10px] font-semibold">Enforced</span>
-                    <div class="flex -space-x-1.5">
-                      <span class="w-5 h-5 rounded-full bg-[#0D1017] border border-white text-[9px] text-white flex items-center justify-center font-mono">S</span>
-                      <span class="w-5 h-5 rounded-full bg-[#1E3A8A] border border-white text-[9px] text-white flex items-center justify-center font-mono">C</span>
-                      <span class="w-5 h-5 rounded-full bg-[#991B1B] border border-white text-[9px] text-white flex items-center justify-center font-mono">T</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Bottom 2-Column Asymmetric Bento Row -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            
-            <!-- Bento Card 4: Secure Cloud Infrastructure (Coral Waveform SVG) -->
-            <div class="lg:col-span-7 rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 sm:p-8 flex flex-col justify-between gap-8 min-h-[260px] hover:shadow-lg transition-shadow">
-              <div class="space-y-2 max-w-md">
-                <h3 class="font-headline text-xl sm:text-2xl font-semibold text-[#0D1017]">Secure Cloud Infrastructure</h3>
-                <p class="font-body text-sm text-gray-600 leading-relaxed">
-                  Built on trusted, compliant, and scalable systems with continuous attack path visibility across hybrid clouds.
-                </p>
-              </div>
-              <!-- Coral-Orange Sine Waveform -->
-              <div class="w-full py-4">
-                <svg viewBox="0 0 500 70" class="w-full h-16 overflow-visible" fill="none">
-                  <path d="M0 35 C 35 10, 65 10, 100 35 C 135 60, 165 60, 200 35 C 235 10, 265 10, 300 35 C 335 60, 365 60, 400 35 C 435 10, 465 10, 500 35" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="250" cy="16" r="10" fill="#EF4444" opacity="0.18"/>
-                  <circle cx="250" cy="16" r="5" fill="#EF4444"/>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Bento Card 5: Secured & Safe Exchange (Dark Frame inside Cream Card) -->
-            <div class="lg:col-span-5 rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-4 sm:p-5 flex flex-col justify-between">
-              <div class="rounded-2xl bg-[#0E0F12] p-5 flex flex-col justify-between h-full min-h-[240px] relative overflow-hidden">
-                <!-- Isometric Cyber Terminal Vector Graphic -->
-                <div class="flex items-center justify-center py-4 relative z-10">
-                  <svg viewBox="0 0 180 110" class="w-44 h-28 drop-shadow-xl" fill="none">
-                    <rect x="50" y="10" width="80" height="86" rx="10" fill="#1F2229" stroke="#363A45" stroke-width="1.5"/>
-                    <rect x="60" y="20" width="60" height="36" rx="5" fill="#111318" stroke="#2D313B"/>
-                    <path d="M72 34 H108 M72 42 H96" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
-                    <!-- Floating Shield Badge -->
-                    <path d="M126 48 L144 55 V70 C144 82 135 90 126 94 C117 90 108 82 108 70 V55 L126 48 Z" fill="#2A2E38" stroke="#60A5FA" stroke-width="1.5"/>
-                    <circle cx="126" cy="70" r="5" fill="#60A5FA"/>
-                  </svg>
-                </div>
-
-                <!-- White Floating Bottom Card -->
-                <div class="rounded-xl bg-white p-4 text-[#0D1017] shadow-lg relative z-10">
-                  <h3 class="font-headline text-sm sm:text-base font-semibold text-[#0D1017]">Secured &amp; Safe Exchange</h3>
-                  <p class="font-body text-xs text-gray-600 mt-1 leading-relaxed">
-                    Every identity token and data exchange is continuously verified inside isolated zero-trust enclaves.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
+      </div>
+    </section>
 
     <!-- ====================================================================
-         4. Dual-Agent Architecture (Clean & Minimal Two-Card Design)
+         2. Shield Plans ("Pick the protection that fits your life.")
          ==================================================================== -->
-    <section id="convergence" class="bg-[#090B10] py-20 px-4 sm:px-8 border-b border-white/10 relative overflow-hidden">
-      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-10 reveal-on-scroll">
+    <section id="shield-plans" class="bg-[#090B10] text-white py-20 px-4 sm:px-8 border-b border-white/10">
+      <div class="max-w-7xl mx-auto flex flex-col gap-12 reveal-on-scroll">
         
-        <!-- Clean Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="space-y-2 max-w-xl">
-            <span class="font-mono text-xs text-[#60A5FA] uppercase tracking-widest font-semibold">DUAL-AGENT ARCHITECTURE</span>
-            <h2 class="font-headline text-3xl sm:text-4xl font-semibold text-white tracking-tight">
-              Offense &amp; Defense in One Loop
+            <span class="font-mono text-xs text-[#60A5FA] uppercase tracking-widest font-semibold">SHIELD PLANS</span>
+            <h2 class="font-headline text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              Pick the protection that fits your life.
             </h2>
           </div>
           <p class="font-body text-sm text-gray-400 max-w-sm leading-relaxed">
-            Autonomous red-team probing and real-time blue-team containment working together continuously.
+            Every plan starts with a hands-on setup by a Trapsdetect specialist, on-site or remote.
           </p>
         </div>
 
-        <!-- Dribbble Cyber Animation Showcase -->
-        <div class="w-full rounded-3xl bg-[#121620] border border-white/10 overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.85)] relative">
-          <video autoplay loop muted playsinline preload="auto" class="w-full aspect-video object-cover block">
-            <source src="https://cdn.dribbble.com/userupload/47570689/file/527b7e6f77c58bf1f0a7861a83815a46.mp4" type="video/mp4">
-          </video>
-          <div class="absolute inset-0 pointer-events-none border border-white/10 rounded-3xl"></div>
-        </div>
-
-        <!-- Simple Two-Card Layout -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <!-- 4 Plan Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           
-          <!-- Left Card: Red Tempest (Offensive) -->
-          <div class="rounded-3xl bg-[#121620] border border-[#EF4444]/30 p-8 sm:p-10 flex flex-col justify-between gap-8 hover:border-[#EF4444]/60 transition-colors">
+          <!-- Plan 1: Shield Home -->
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
             <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="px-3.5 py-1 rounded-full bg-[#EF4444]/15 text-[#FCA5A5] font-mono text-xs font-semibold uppercase tracking-wider">
-                  Adversary • Offensive
-                </span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]"></span>
-              </div>
-              <h3 class="font-headline text-2xl sm:text-3xl font-semibold text-white tracking-tight">Red Tempest</h3>
-              <p class="font-body text-sm text-gray-400 leading-relaxed">
-                Continuously simulates real-world attacker behavior to uncover reachable vulnerabilities before adversaries do.
+              <span class="font-mono text-[10px] text-gray-400 uppercase tracking-widest font-semibold">FAMILIES &amp; HOMES</span>
+              <h3 class="font-headline text-xl font-semibold text-white">Shield Home</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                A safer home network and protected devices for everyone in the house.
               </p>
+              <div class="font-headline text-lg font-semibold text-white pt-1">From [YOUR PRICE]</div>
+              <ul class="space-y-2.5 pt-4 border-t border-white/10 text-xs text-gray-300">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Home Network &amp; Router Security</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Antivirus &amp; Anti-Malware setup</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Device Hardening &amp; Setup</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Parental and privacy settings</span>
+                </li>
+              </ul>
             </div>
-            <ul class="space-y-3 pt-6 border-t border-white/10 text-sm text-gray-200 font-body">
-              <li class="flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0"></span>
-                <span>Continuous vulnerability discovery</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0"></span>
-                <span>Automated exploit path validation</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0"></span>
-                <span>Zero-day attack simulation</span>
-              </li>
-            </ul>
+            <button type="button" data-open-modal="demo" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white font-headline text-xs font-semibold transition-colors">
+              Choose Shield Home
+            </button>
           </div>
 
-          <!-- Right Card: Blue Solano (Defensive) -->
-          <div class="rounded-3xl bg-[#121620] border border-[#3B82F6]/30 p-8 sm:p-10 flex flex-col justify-between gap-8 hover:border-[#3B82F6]/60 transition-colors">
+          <!-- Plan 2: Shield Office (Popular) -->
+          <div class="rounded-2xl bg-[#121620] border-2 border-[#3B82F6] p-6 flex flex-col justify-between gap-6 shadow-[0_0_35px_rgba(37,99,235,0.2)]">
             <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="px-3.5 py-1 rounded-full bg-[#2563EB]/20 text-[#93C5FD] font-mono text-xs font-semibold uppercase tracking-wider">
-                  Protector • Defensive
-                </span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#60A5FA]"></span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] text-[#60A5FA] uppercase tracking-widest font-semibold">SMALL OFFICES</span>
+                <span class="px-2 py-0.5 rounded bg-[#2563EB] text-white font-mono text-[9px] font-bold uppercase tracking-wider">POPULAR</span>
               </div>
-              <h3 class="font-headline text-2xl sm:text-3xl font-semibold text-white tracking-tight">Blue Solano</h3>
-              <p class="font-body text-sm text-gray-400 leading-relaxed">
-                Translates every simulated attack path into instant telemetry rules and automated containment across your stack.
+              <h3 class="font-headline text-xl font-semibold text-white">Shield Office</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                Security for small teams that don't have an IT department.
               </p>
+              <div class="font-headline text-lg font-semibold text-white pt-1">From [YOUR PRICE]</div>
+              <ul class="space-y-2.5 pt-4 border-t border-white/10 text-xs text-gray-300">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Office Network, Firewall &amp; Wi-Fi security</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Device Hardening &amp; Setup (per seat)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Antivirus &amp; Anti-Malware</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Staff awareness session from Trapsdetect Academy</span>
+                </li>
+              </ul>
             </div>
-            <ul class="space-y-3 pt-6 border-t border-white/10 text-sm text-gray-200 font-body">
-              <li class="flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#60A5FA] shrink-0"></span>
-                <span>Real-time threat detection</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#60A5FA] shrink-0"></span>
-                <span>Sub-second breach containment</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#60A5FA] shrink-0"></span>
-                <span>Automated policy &amp; firewall hardening</span>
-              </li>
-            </ul>
+            <button type="button" data-open-modal="demo" class="w-full py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline text-xs font-semibold transition-colors shadow-lg">
+              Choose Shield Office
+            </button>
+          </div>
+
+          <!-- Plan 3: Shield Executive -->
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
+            <div class="space-y-4">
+              <span class="font-mono text-[10px] text-gray-400 uppercase tracking-widest font-semibold">LEADERS &amp; HIGH-PROFILE</span>
+              <h3 class="font-headline text-xl font-semibold text-white">Shield Executive</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                Personal protection for the people attackers most want to impersonate.
+              </p>
+              <div class="font-headline text-lg font-semibold text-white pt-1">From [YOUR PRICE]</div>
+              <ul class="space-y-2.5 pt-4 border-t border-white/10 text-xs text-gray-300">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Executive Protection</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Identity Theft &amp; Dark Web Monitoring</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Personal device hardening</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Priority breach response</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-open-modal="demo" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white font-headline text-xs font-semibold transition-colors">
+              Choose Shield Executive
+            </button>
+          </div>
+
+          <!-- Plan 4: Shield Creator -->
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex flex-col justify-between gap-6 hover:border-white/25 transition-all">
+            <div class="space-y-4">
+              <span class="font-mono text-[10px] text-gray-400 uppercase tracking-widest font-semibold">CREATORS &amp; INFLUENCERS</span>
+              <h3 class="font-headline text-xl font-semibold text-white">Shield Creator</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                Keep your channels, accounts and income safe from takeovers and impersonation.
+              </p>
+              <div class="font-headline text-lg font-semibold text-white pt-1">From [YOUR PRICE]</div>
+              <ul class="space-y-2.5 pt-4 border-t border-white/10 text-xs text-gray-300">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Creator account protection</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Identity Theft &amp; Dark Web Monitoring</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Impersonation response</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[#60A5FA] text-base shrink-0">check</span>
+                  <span>Creator safety coaching from Trapsdetect Academy</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-open-modal="demo" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white font-headline text-xs font-semibold transition-colors">
+              Choose Shield Creator
+            </button>
           </div>
 
         </div>
-
       </div>
     </section>
 
     <!-- ====================================================================
-         5. Five Pillars of Trapsdetect (Light Warm Cream + Crisp White Theme)
+         3. Every Shield Service ("Also available on their own.")
          ==================================================================== -->
-    <section id="modules" class="bg-white text-[#0D1017] py-20 px-4 sm:px-8 border-b border-gray-200 scroll-mt-16">
+    <section id="shield-services" class="bg-[#090B10] text-white py-20 px-4 sm:px-8 border-b border-white/10">
       <div class="max-w-7xl mx-auto flex flex-col gap-10 reveal-on-scroll">
         
-        <div class="flex flex-col gap-2 max-w-2xl">
-          <span class="font-mono text-xs text-[#EF4444] uppercase font-bold tracking-wider">SYNCHRONIZED CYBER RESILIENCE</span>
-          <h2 class="font-headline text-3xl sm:text-4xl font-semibold tracking-tight text-[#0D1017]">Five Pillars of Trapsdetect Fusion</h2>
-          <p class="text-sm sm:text-base text-gray-600">Explore our unified modules combining managed deception detection with continuous adversary breach emulation.</p>
+        <div class="space-y-2">
+          <span class="font-mono text-xs text-[#60A5FA] uppercase tracking-widest font-semibold">EVERY SHIELD SERVICE</span>
+          <h2 class="font-headline text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            Also available on their own.
+          </h2>
         </div>
 
-        <!-- Pill Tabs -->
-        <div class="flex flex-wrap gap-2 border-b border-gray-200 pb-4">
-          <button type="button" data-tab="mdr" class="sophos-tab-btn active-tab px-5 py-2.5 rounded-full font-mono text-xs font-semibold bg-[#0D1017] text-[#60A5FA] shadow-md transition-all">
-            01 • Managed Deception &amp; MDR
-          </button>
-          <button type="button" data-tab="bas" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold bg-[#F4F6FA] text-gray-600 hover:text-[#0D1017] transition-all">
-            02 • Continuous Red BAS
-          </button>
-          <button type="button" data-tab="cloud" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold bg-[#F4F6FA] text-gray-600 hover:text-[#0D1017] transition-all">
-            03 • Cloud &amp; K8s Honeytokens
-          </button>
-          <button type="button" data-tab="ransomware" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold bg-[#F4F6FA] text-gray-600 hover:text-[#0D1017] transition-all">
-            04 • Ransomware Tripwires
-          </button>
-          <button type="button" data-tab="identity" class="sophos-tab-btn px-5 py-2.5 rounded-full font-mono text-xs font-semibold bg-[#F4F6FA] text-gray-600 hover:text-[#0D1017] transition-all">
-            05 • Active Directory Defense
-          </button>
-        </div>
-
-        <!-- Tab Content Card (Warm Cream #F4F6FA + Dark Metric Box #0D1017) -->
-        <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
-          <div class="lg:col-span-8 flex flex-col gap-4">
-            <span id="module-badge" class="font-mono text-xs text-[#B91C1C] font-bold uppercase tracking-wider">
-              MANAGED DECEPTION + AUTONOMOUS CONTAINMENT
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex items-start gap-4 hover:border-[#3B82F6]/40 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#60A5FA] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">router</span>
             </span>
-            <h3 id="module-title" class="font-headline text-2xl sm:text-3xl font-semibold text-[#0D1017]">
-              Managed Deception &amp; Autonomous Containment
-            </h3>
-            <p id="module-desc" class="text-sm sm:text-base text-gray-600 leading-relaxed">
-              24/7/365 machine-speed triage that stops breaches in sub-second time. Legitimate traffic is never impacted because business systems never touch honeynets. When an adversary strikes, containment executes automatically across firewalls, IAM, and hypervisors.
-            </p>
-            <ul id="module-bullets" class="space-y-2.5 pt-2">
-              <li class="flex items-start gap-2.5">
-                <span class="material-symbols-outlined text-[#0D1017] text-lg shrink-0 mt-0.5">check_circle</span>
-                <span class="text-[#0D1017] text-sm">Sub-480ms blast-radius severance across AWS WAF, Cloudflare, and Azure NSG</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="material-symbols-outlined text-[#0D1017] text-lg shrink-0 mt-0.5">check_circle</span>
-                <span class="text-[#0D1017] text-sm">Zero false-positive alerts — 100% deterministic fidelity mathematically guaranteed</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="material-symbols-outlined text-[#0D1017] text-lg shrink-0 mt-0.5">check_circle</span>
-                <span class="text-[#0D1017] text-sm">Automated Terraform, IAM, and Kubernetes NetworkPolicy remediation PRs</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="lg:col-span-4 rounded-2xl bg-[#0D1017] p-7 border border-white/10 flex flex-col justify-between gap-6 text-white shadow-xl">
-            <div class="flex flex-col gap-1">
-              <span class="font-mono text-xs text-gray-400">BENCHMARK</span>
-              <span id="module-metric" class="font-mono text-4xl text-[#60A5FA] font-bold">&lt; 480ms</span>
-              <span id="module-metric-label" class="text-sm text-gray-300 font-medium">Containment Latency</span>
+            <div class="space-y-1.5">
+              <h3 class="font-headline text-base font-semibold text-white">Home Network &amp; Router Security</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                Router hardening, firmware updates, strong Wi-Fi encryption, guest networks, and safe DNS for the whole household.
+              </p>
             </div>
-            <button type="button" data-open-modal="demo" class="w-full py-3 rounded-full bg-[#2563EB] text-white font-headline font-semibold text-sm hover:bg-[#d7e87a] transition-colors">
-              Deploy Module
-            </button>
           </div>
-        </div>
 
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex items-start gap-4 hover:border-[#3B82F6]/40 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#60A5FA] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">shield</span>
+            </span>
+            <div class="space-y-1.5">
+              <h3 class="font-headline text-base font-semibold text-white">Antivirus &amp; Anti-Malware</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                The right protection installed, configured and checked on every laptop and phone, not just switched on.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex items-start gap-4 hover:border-[#3B82F6]/40 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#60A5FA] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">phonelink_lock</span>
+            </span>
+            <div class="space-y-1.5">
+              <h3 class="font-headline text-base font-semibold text-white">Device Hardening &amp; Setup</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                Hands-on hardening for phones, laptops and tablets: setup with secure settings, encryption, backups and updates.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex items-start gap-4 hover:border-[#3B82F6]/40 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#60A5FA] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">travel_explore</span>
+            </span>
+            <div class="space-y-1.5">
+              <h3 class="font-headline text-base font-semibold text-white">Identity Theft &amp; Dark Web Monitoring</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                We watch for your emails, passwords and personal data in breaches and on the dark web, and help you act fast.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex items-start gap-4 hover:border-[#3B82F6]/40 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#60A5FA] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">badge</span>
+            </span>
+            <div class="space-y-1.5">
+              <h3 class="font-headline text-base font-semibold text-white">Creator &amp; Executive Protection</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                Reduce your public attack surface, secure high-value accounts and respond quickly to impersonation and doxxing.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#121620] border border-white/10 p-6 flex items-start gap-4 hover:border-[#EF4444]/40 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-[#EF4444]/15 border border-[#EF4444]/30 text-[#FCA5A5] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">medical_services</span>
+            </span>
+            <div class="space-y-1.5">
+              <h3 class="font-headline text-base font-semibold text-white">Spyware &amp; Breach Remediation</h3>
+              <p class="font-body text-xs text-gray-400 leading-relaxed">
+                Find and remove spyware, recover hijacked accounts and secure everything after a breach.
+              </p>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         6. Adversary Exploit Simulator HUD (Dark #090B10 + Lime/Coral)
+         4. Emergency Remediation Banner ("Already Hacked?")
          ==================================================================== -->
-    <section id="simulator" class="bg-[#090B10] text-white py-20 px-4 sm:px-8 border-b border-white/10 scroll-mt-16">
-      <div class="max-w-7xl mx-auto flex flex-col gap-8 reveal-on-scroll">
-        
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="flex flex-col gap-2 max-w-2xl">
-            <span class="font-mono text-xs text-[#EF4444] font-bold uppercase tracking-wider">
-              LIVE ADVERSARY SIMULATION
-            </span>
-            <h2 class="font-headline text-3xl sm:text-4xl font-semibold">Simulate Live Adversary Exploit Chains</h2>
-            <p class="text-sm text-gray-400">Detonate an adversary vector and observe sub-second telemetry correlation and automated blast-radius containment.</p>
-          </div>
-          <div class="font-mono text-xs text-gray-400 bg-[#121620] px-4 py-2 rounded-full border border-white/10">
-            CONTAINMENT LATENCY: <span id="sim-latency-display" class="text-[#60A5FA] font-bold">428 ms</span>
-          </div>
-        </div>
-
-        <div class="rounded-3xl bg-[#121620] border border-white/10 overflow-hidden shadow-2xl">
-          <div class="grid grid-cols-2 md:grid-cols-4 border-b border-white/10 bg-[#0D1017] text-xs font-mono">
-            <button type="button" data-scenario="cred_token" class="p-4 text-left border-r border-white/10 hover:bg-[#1B212E] transition-colors flex flex-col gap-1">
-              <span class="text-gray-500">VECTOR 01</span>
-              <span class="text-white font-semibold">AWS Token Detonation</span>
-            </button>
-            <button type="button" data-scenario="ransomware" class="p-4 text-left border-r border-white/10 hover:bg-[#1B212E] transition-colors flex flex-col gap-1">
-              <span class="text-gray-500">VECTOR 02</span>
-              <span class="text-white font-semibold">Ransomware Canary</span>
-            </button>
-            <button type="button" data-scenario="lateral_ad" class="p-4 text-left border-r border-white/10 hover:bg-[#1B212E] transition-colors flex flex-col gap-1">
-              <span class="text-gray-500">VECTOR 03</span>
-              <span class="text-white font-semibold">Kerberoasting Trap</span>
-            </button>
-            <button type="button" data-scenario="api_shadow" class="p-4 text-left hover:bg-[#1B212E] transition-colors flex flex-col gap-1">
-              <span class="text-gray-500">VECTOR 04</span>
-              <span class="text-white font-semibold">Shadow API Recon</span>
-            </button>
-          </div>
-
-          <div class="p-6 bg-[#07090E] flex flex-col gap-4">
-            <div id="simulator-terminal" class="h-56 cyber-terminal rounded-xl p-4 overflow-y-auto terminal-scroll text-mono-md text-sm flex flex-col gap-1 border border-white/5"></div>
-            <div id="sim-containment-result" class="p-3.5 rounded-xl bg-[#121620] border border-white/10 font-mono text-xs text-white flex items-center gap-2">
-              <span class="material-symbols-outlined text-[#60A5FA] text-base">shield</span>
-              <span>Ready to simulate. Click "Trigger Adversary Attack" below.</span>
-            </div>
-          </div>
-
-          <div class="p-5 bg-[#121620] border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-            <div class="font-mono text-xs text-gray-400">
-              <span>ACTIVE SCENARIO:</span>
-              <strong id="sim-active-scenario-badge" class="text-white ml-1">Leaked AWS Canary Token Detonation</strong>
-            </div>
-            <button id="run-sim-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-[#EF4444] text-white px-6 py-2.5 font-headline text-sm font-semibold hover:bg-[#DC2626] transition-colors shadow-lg">
-              <span class="material-symbols-outlined text-base">bolt</span>
-              <span>Trigger Adversary Attack</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-        <!-- ====================================================================
-         6.5 Trapsdetect X-Ops Intelligence & Global Recognition (Sophos Content)
-         ==================================================================== -->
-    <section id="xops-intel" class="bg-white text-[#0D1017] py-20 px-4 sm:px-8 border-b border-gray-200">
-      <div class="max-w-7xl mx-auto flex flex-col gap-12 reveal-on-scroll">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section id="emergency-help" class="bg-[#090B10] py-16 px-4 sm:px-8 border-b border-white/10">
+      <div class="max-w-7xl mx-auto reveal-on-scroll">
+        <div class="rounded-2xl bg-gradient-to-r from-[#240A0E] via-[#170B10] to-[#121620] border border-[#EF4444]/35 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
           <div class="space-y-2 max-w-2xl">
-            <span class="font-mono text-xs text-[#2563EB] font-bold uppercase tracking-wider">TRAPSDETECT X-OPS &amp; RECOGNITION</span>
-            <h2 class="font-headline text-3xl sm:text-4xl font-semibold tracking-tight">Trusted by 600,000+ Organizations Worldwide</h2>
-            <p class="text-sm sm:text-base text-gray-600">Backed by 1,000+ threat intelligence researchers and recognized 17 times as a Gartner Magic Quadrant Leader.</p>
+            <span class="font-mono text-[11px] text-[#FCA5A5] font-bold uppercase tracking-widest">ALREADY HACKED?</span>
+            <h2 class="font-headline text-2xl sm:text-3xl font-semibold text-white">
+              Spyware, a taken-over account or a leaked identity?
+            </h2>
+            <p class="font-body text-sm text-gray-400 leading-relaxed">
+              Our Spyware &amp; Breach Remediation team will help you regain control, clean your devices and lock things down so it doesn't happen again.
+            </p>
           </div>
-          <a href="resources.html" class="inline-flex items-center gap-2 rounded-full bg-[#0D1017] text-white font-headline font-semibold text-xs sm:text-sm px-6 py-3 hover:bg-[#2563EB] transition-colors shrink-0">
-            <span>Explore X-Ops Threat Reports</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <a href="resources.html" class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-6 hover:shadow-lg transition-all group">
-            <div class="space-y-2">
-              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#EF4444]/15 text-[#B91C1C]">2026 REPORT</span>
-              <h3 class="font-headline text-xl font-semibold group-hover:text-[#2563EB] transition-colors">The State of Ransomware 2026</h3>
-              <p class="text-sm text-gray-600 leading-relaxed">Global survey of 5,000 cybersecurity leaders detailing dwell times, root causes, and automated recovery benchmarks.</p>
-            </div>
-            <span class="font-headline text-xs font-semibold text-[#2563EB]">Read Full Report &rarr;</span>
-          </a>
-
-          <a href="services.html" class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-6 hover:shadow-lg transition-all group">
-            <div class="space-y-2">
-              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">AGENTIC SOC</span>
-              <h3 class="font-headline text-xl font-semibold group-hover:text-[#2563EB] transition-colors">24/7 Managed Detection &amp; Response</h3>
-              <p class="text-sm text-gray-600 leading-relaxed">Human-led threat hunting powered by AI triage across Trapsdetect, Microsoft, CrowdStrike, and AWS.</p>
-            </div>
-            <span class="font-headline text-xs font-semibold text-[#2563EB]">Explore MDR Services &rarr;</span>
-          </a>
-
-          <a href="company.html" class="rounded-3xl bg-[#0D1017] text-white border border-white/10 p-7 flex flex-col justify-between gap-6 hover:shadow-xl transition-all group">
-            <div class="space-y-2">
-              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#2563EB]/25 text-[#60A5FA]">INDUSTRY LEADER</span>
-              <h3 class="font-headline text-xl font-semibold">17x Gartner Magic Quadrant Leader</h3>
-              <p class="text-sm text-gray-400 leading-relaxed">Proven excellence in Endpoint Protection Platforms, XDR telemetry, and synchronized firewall security.</p>
-            </div>
-            <span class="font-headline text-xs font-semibold text-[#60A5FA]">Why Trapsdetect &rarr;</span>
-          </a>
+          <button type="button" data-open-modal="demo" class="rounded-xl bg-[#EF4444] hover:bg-[#DC2626] text-white font-headline font-semibold text-sm px-6 py-3 transition-colors shrink-0 shadow-[0_0_20px_rgba(239,68,68,0.35)]">
+            Get emergency help
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         7. Bottom Conversion Banner (Warm Cream Frame + Dark Olive CTA Card)
+         5. Free 15-Minute Consultation Strip
          ==================================================================== -->
-    <section id="incident-response" class="bg-white py-20 px-4 sm:px-8">
-      <div class="max-w-6xl mx-auto rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-4 sm:p-6 reveal-on-scroll">
-        <div class="rounded-2xl bg-[#090B10] text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden">
-          <div class="absolute inset-0 hero-god-rays pointer-events-none opacity-60"></div>
-          <div class="flex flex-col gap-3 max-w-xl relative z-10">
-            <span class="font-mono text-xs text-[#60A5FA] font-bold uppercase tracking-wider">RAPID DECEPTION DEPLOYMENT</span>
-            <h2 class="font-headline text-3xl sm:text-4xl font-semibold tracking-tight">Deploy Trapsdetect Fusion in Under 15 Minutes</h2>
-            <p class="text-sm sm:text-base text-gray-400">Connect cloud connectors in read-only mode and activate automated canary tripwires instantly.</p>
-          </div>
-          <button type="button" data-open-modal="demo" class="relative z-10 rounded-full bg-[#2563EB] text-white font-headline font-semibold px-8 py-3.5 hover:bg-[#d7e87a] transition-all text-sm shrink-0 shadow-[0_0_25px_rgba(37,99,235,0.4)]">
-            Start Free 14-Day Trial
-          </button>
-        </div>
+    <section class="bg-[#090B10] py-16 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 reveal-on-scroll">
+        <h2 class="font-headline text-2xl sm:text-3xl font-semibold text-white max-w-xl">
+          Not sure which plan you need? We'll recommend one in a free 15-minute call.
+        </h2>
+        <button type="button" data-open-modal="demo" class="rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm px-6 py-3 transition-colors shrink-0 shadow-[0_0_20px_rgba(37,99,235,0.35)]">
+          Book a free call
+        </button>
       </div>
     </section>
   </main>
 
   <!-- ====================================================================
-       8. Enterprise Footer (Unified #090B10 + #60A5FA)
+       6. Enterprise Footer (Red/Blue Top Accent + Multi-Column Links)
        ==================================================================== -->
-  <footer class="bg-[#090B10] text-gray-400 py-14 px-4 sm:px-8 border-t border-white/10 text-xs">
-    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 pb-10 border-b border-white/10">
-      <div class="col-span-2 md:col-span-1 flex flex-col gap-2">
-        <span class="font-headline text-lg font-bold text-white tracking-tight">TRAPS<span class="text-[#60A5FA]">DETECT</span></span>
-        <p class="text-gray-500 leading-relaxed">Synchronized AI-driven cyber resilience for 600,000+ organizations worldwide.</p>
+  <footer class="bg-[#07090E] text-gray-400 border-t-2 border-transparent relative text-xs">
+    <div class="h-[2px] w-full bg-gradient-to-r from-[#EF4444] via-[#3B82F6] to-[#2563EB]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8">
+      
+      <!-- Brand Column -->
+      <div class="col-span-2 sm:col-span-3 lg:col-span-2 flex flex-col gap-3 pr-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12"/>
+              <path d="M12 6a6 6 0 0 1 6 6c0 3.314-2.686 6-6 6"/>
+            </svg>
+          </div>
+          <span class="font-headline text-base font-bold text-white">TrapsDetect</span>
+        </div>
+        <p class="text-gray-400 leading-relaxed max-w-xs">
+          Offensive, defensive and personal cybersecurity services. We find the gaps before attackers exploit them.
+        </p>
+        <div class="font-mono text-[11px] text-gray-500 space-y-1 pt-2">
+          <div>[YOUR EMAIL]</div>
+          <div>[YOUR PHONE]</div>
+          <div>[YOUR ADDRESS]</div>
+        </div>
       </div>
+
+      <!-- Red Team -->
       <div class="flex flex-col gap-2">
-        <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Products</span>
-        <a href="products.html" class="hover:text-[#60A5FA]">Endpoint Protection</a>
-        <a href="products.html" class="hover:text-[#60A5FA]">Xstream Firewall</a>
-        <a href="products.html" class="hover:text-[#60A5FA]">Cloud &amp; Deception</a>
-        <a href="products.html" class="hover:text-[#60A5FA]">Trapsdetect Central</a>
+        <span class="font-headline text-white font-semibold mb-1">Red Team</span>
+        <a href="solutions.html" class="hover:text-[#FCA5A5] transition-colors">VAPT</a>
+        <a href="solutions.html" class="hover:text-[#FCA5A5] transition-colors">Network Pentesting</a>
+        <a href="solutions.html" class="hover:text-[#FCA5A5] transition-colors">API Pentesting</a>
+        <a href="solutions.html" class="hover:text-[#FCA5A5] transition-colors">Mobile App Pentesting</a>
+        <a href="solutions.html" class="hover:text-[#FCA5A5] transition-colors">Web App Security</a>
+        <a href="solutions.html" class="hover:text-[#FCA5A5] transition-colors">Phishing Simulations</a>
       </div>
+
+      <!-- Blue Team -->
       <div class="flex flex-col gap-2">
-        <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Services</span>
-        <a href="services.html" class="hover:text-[#60A5FA]">24/7 Agentic MDR</a>
-        <a href="services.html" class="hover:text-[#60A5FA]">Incident Response</a>
-        <a href="services.html" class="hover:text-[#60A5FA]">Managed Risk &amp; BAS</a>
+        <span class="font-headline text-white font-semibold mb-1">Blue Team</span>
+        <a href="services.html" class="hover:text-[#60A5FA] transition-colors">Exposure Management</a>
+        <a href="services.html" class="hover:text-[#60A5FA] transition-colors">Monitoring</a>
+        <a href="services.html" class="hover:text-[#60A5FA] transition-colors">Identity &amp; Access</a>
+        <a href="services.html" class="hover:text-[#60A5FA] transition-colors">Cloud Security</a>
+        <a href="services.html" class="hover:text-[#60A5FA] transition-colors">Network Security</a>
       </div>
+
+      <!-- AI Security & Infrastructure -->
       <div class="flex flex-col gap-2">
-        <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Solutions</span>
-        <a href="solutions.html" class="hover:text-[#60A5FA]">Ransomware Prevention</a>
-        <a href="solutions.html" class="hover:text-[#60A5FA]">Zero-Trust Architecture</a>
-        <a href="solutions.html" class="hover:text-[#60A5FA]">Healthcare &amp; Finance</a>
+        <span class="font-headline text-white font-semibold mb-1">AI Security</span>
+        <a href="products.html" class="hover:text-[#60A5FA] transition-colors">Red Team AI Guardrails</a>
+        <a href="products.html" class="hover:text-[#60A5FA] transition-colors">Enterprise AI Security</a>
+        <a href="products.html" class="hover:text-[#60A5FA] transition-colors">Agentic Workflows &amp; MCP</a>
+        <a href="products.html" class="hover:text-[#60A5FA] transition-colors">AI Risk Assessment</a>
+        <a href="products.html" class="hover:text-[#60A5FA] transition-colors">Self-Hosted LLMs</a>
       </div>
+
+      <!-- Shield & Company -->
       <div class="flex flex-col gap-2">
-        <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Company</span>
-        <a href="resources.html" class="hover:text-[#60A5FA]">X-Ops Threat Research</a>
-        <a href="company.html" class="hover:text-[#60A5FA]">Why Trapsdetect</a>
-        <a href="company.html" class="hover:text-[#60A5FA]">Global SOC &amp; Contact</a>
+        <span class="font-headline text-white font-semibold mb-1">Shield &amp; Company</span>
+        <a href="#shield-plans" class="hover:text-[#60A5FA] transition-colors">Shield Home</a>
+        <a href="#shield-plans" class="hover:text-[#60A5FA] transition-colors">Shield Office</a>
+        <a href="#shield-plans" class="hover:text-[#60A5FA] transition-colors">Shield Executive</a>
+        <a href="#shield-plans" class="hover:text-[#60A5FA] transition-colors">Shield Creator</a>
+        <a href="company.html" class="hover:text-[#60A5FA] transition-colors">About us</a>
+        <a href="company.html" class="hover:text-[#60A5FA] transition-colors">Contact</a>
       </div>
+
     </div>
-    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span>&copy; 2026 Trapsdetect Inc. All rights reserved.</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500">
+      <span>&copy; 2026 TrapsDetect Inc. All rights reserved.</span>
       <div class="flex gap-6">
-        <a href="company.html" class="hover:text-white">Privacy Notice</a>
-        <a href="company.html" class="hover:text-white">SOC2 &amp; ISO 27001</a>
+        <a href="company.html" class="hover:text-white">Privacy Policy</a>
+        <a href="company.html" class="hover:text-white">Security &amp; Compliance</a>
       </div>
     </div>
   </footer>
