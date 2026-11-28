@@ -2,6 +2,38 @@
    Trapsdetect — Sophos + CrowdStrike Hybrid Cyber Engine Stylesheet
    ========================================================================== */
 
+/* Gabriel Sans Header Webfont Declarations */
+@font-face {
+  font-family: 'Gabriel Sans';
+  src: local('Gabriel Sans Bold'),
+       local('GabrielSans-Bold'),
+       local('Gabriel Sans'),
+       local('GabrielSans'),
+       url('./fonts/GabrielSans-Bold.woff2') format('woff2'),
+       url('./fonts/GabrielSans-Bold.woff') format('woff'),
+       url('./fonts/GabrielSans-Bold.otf') format('opentype'),
+       url('./fonts/GabrielSans-Bold.ttf') format('truetype');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gabriel Sans';
+  src: local('Gabriel Sans Medium'),
+       local('GabrielSans-Medium'),
+       url('./fonts/GabrielSans-Medium.woff2') format('woff2'),
+       url('./fonts/GabrielSans-Regular.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3, h4, .font-headline {
+  font-family: 'Gabriel Sans', 'Plus Jakarta Sans', 'Fabric Grotesk', 'Space Grotesk', sans-serif;
+  font-weight: 700 !important;
+}
+
 /* Fabric Grotesk Webfont Declarations */
 @font-face {
   font-family: 'Fabric Grotesk';
