@@ -325,15 +325,15 @@ globalThis.tailwind.config = {
 
       <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-on-scroll">
         
-        <!-- Left 3D Liquid Splash Sculpture (Transparent Cutout) -->
-        <div class="lg:col-span-6 flex items-center justify-center">
+        <!-- Left 3D Liquid Splash Sculpture (After ABOUT on mobile, Left on desktop) -->
+        <div class="lg:col-span-6 order-2 lg:order-1 flex items-center justify-center">
           <div class="relative w-full max-w-md lg:max-w-lg aspect-square flex items-center justify-center hero-float-delayed">
             <img src="assets/about-liquid-3d.png" alt="3D Iridescent Liquid Cyber Wave" class="w-full h-full object-contain drop-shadow-[0_25px_60px_rgba(37,99,235,0.35)] select-none pointer-events-none">
           </div>
         </div>
 
-        <!-- Right ABOUT Content -->
-        <div class="lg:col-span-6 flex flex-col items-start text-left gap-4 relative">
+        <!-- Right ABOUT Content (First on mobile, Right on desktop) -->
+        <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col items-start text-left gap-4 relative">
           <!-- Giant Hollow Wireframe Watermark -->
           <div class="text-stroke-about font-headline text-6xl sm:text-8xl font-bold uppercase tracking-wider leading-none -mb-2">
             ABOUT
