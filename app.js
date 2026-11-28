@@ -369,6 +369,36 @@ function initScoutAssistant() {
     return VOICE_MODULES.find(m => m.keywords.some(kw => q.includes(kw))) || null;
   }
 
+  // Voice Output (Speech Synthesis) Setup
+  const ttsToggleBtn = document.getElementById('scout-tts-toggle');
+  const ttsIcon = document.getElementById('scout-tts-icon');
+  let voiceOutputEnabled = true;
+
+  if (ttsToggleBtn) {
+    ttsToggleBtn.addEventListener('click', () => {
+      voiceOutputEnabled = !voiceOutputEnabled;
+      if (ttsIcon) ttsIcon.textContent = voiceOutputEnabled ? 'volume_up' : 'volume_off';
+      ttsToggleBtn.classList.toggle('text-[#38BDF8]', voiceOutputEnabled);
+      ttsToggleBtn.classList.toggle('text-[#94A3B8]', !voiceOutputEnabled);
+      if (!voiceOutputEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+  }
+
+  function speakExplanation(spokenText) {
+    if (!voiceOutputEnabled || !('speechSynthesis' in window) || !spokenText) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(spokenText);
+    utterance.rate = 1.02;
+    utterance.pitch = 1.0;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v => /en(-|_)(US|GB)/i.test(v.lang) && /Samantha|Daniel|Google|Alex|Natural/i.test(v.name))
+      || voices.find(v => v.lang.startsWith('en'));
+    if (preferred) utterance.voice = preferred;
+    window.speechSynthesis.speak(utterance);
+  }
+
   // Voice Recognition Setup (Web Speech API + Graceful Fallback)
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recognition = null;
@@ -508,14 +538,22 @@ function initScoutAssistant() {
 
       const lower = text.toLowerCase();
       const matchedModule = findMatchingModule(text);
+      let spokenSummary = '';
 
       if (matchedModule) {
+        spokenSummary = `Here is ${matchedModule.title}. ${matchedModule.desc}`;
         const navControl = matchedModule.href
           ? `<a href="${matchedModule.href}" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedModule.actionLabel}</a>`
           : `<a href="${matchedModule.target}" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedModule.actionLabel}</a>`;
 
         aiReply.innerHTML = `
-          <div class="font-mono text-[10px] text-[#2563EB] font-bold uppercase mb-1">MODULE MATCH</div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[10px] text-[#2563EB] font-bold uppercase">MODULE MATCH</span>
+            <button type="button" class="scout-replay-voice text-[#2563EB] hover:text-[#0D1117] flex items-center gap-0.5 font-mono text-[10px]" title="Listen to explanation">
+              <span class="material-symbols-outlined text-xs">volume_up</span>
+              <span>Explain</span>
+            </button>
+          </div>
           <div class="font-semibold text-[#0D1117] mb-1">${matchedModule.title}</div>
           <div class="text-gray-600">${matchedModule.desc}</div>
           ${navControl}
@@ -526,17 +564,36 @@ function initScoutAssistant() {
           if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
         }
       } else if (lower.includes('meeting') || lower.includes('book') || lower.includes('demo') || lower.includes('call')) {
+        spokenSummary = 'I can schedule a free 15-minute security check-up with a TrapsDetect specialist. Click Open Booking Form to pick a time.';
         aiReply.innerHTML = `I can schedule a free 15-minute security check-up with a TrapsDetect specialist. <button type="button" data-open-modal="demo" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8]">Open Booking Form</button>`;
       } else if (lower.includes('partner')) {
-        aiReply.textContent = `Welcome to the TrapsDetect Partner Ecosystem. We offer MSP licensing, co-managed 24/7 MDR, and full channel margin protection.`;
+        spokenSummary = 'Welcome to the TrapsDetect Partner Ecosystem. We offer MSP licensing, co-managed 24/7 MDR, and full channel margin protection.';
+        aiReply.textContent = spokenSummary;
       } else if (lower.includes('support')) {
-        aiReply.textContent = `Our Spyware & Breach Remediation and 24/7 SOC team is ready to assist. Use "Get emergency help" for rapid containment.`;
+        spokenSummary = 'Our Spyware and Breach Remediation and 24/7 SOC team is ready to assist. Use Get emergency help for rapid containment.';
+        aiReply.textContent = spokenSummary;
       } else {
+        spokenSummary = 'Try asking or speaking a module like Shield Home, Shield Office, Products, MDR Services, Emergency Help, or Resources.';
         aiReply.textContent = `Try asking or speaking a module like "Shield Home", "Shield Office", "Products", "MDR Services", "Emergency Help", or "Resources".`;
       }
 
       chatMessages.appendChild(aiReply);
       chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Speak the voice explanation automatically on voice queries (or when voice output is active)
+      if (isVoice || voiceOutputEnabled) {
+        speakExplanation(spokenSummary);
+      }
+
+      const replayBtn = aiReply.querySelector('.scout-replay-voice');
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          const prev = voiceOutputEnabled;
+          voiceOutputEnabled = true;
+          speakExplanation(spokenSummary);
+          voiceOutputEnabled = prev;
+        });
+      }
 
       const modalBtn = aiReply.querySelector('[data-open-modal="demo"]');
       if (modalBtn) {

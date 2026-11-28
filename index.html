@@ -852,7 +852,10 @@ globalThis.tailwind.config = {
           <span class="text-[11px] text-[#94A3B8] leading-tight">AI Cyber Assistant</span>
         </div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5">
+        <button id="scout-tts-toggle" type="button" title="Toggle Voice Explanation" class="p-1.5 rounded-full text-[#38BDF8] hover:bg-white/10 transition-colors" aria-label="Toggle Voice Explanation">
+          <span id="scout-tts-icon" class="material-symbols-outlined text-base">volume_up</span>
+        </button>
         <button id="scout-speak-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#94A3B8]/25 bg-white/5 text-xs font-medium text-white hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors">
           <span id="scout-speak-dot" class="w-2 h-2 rounded-full bg-[#38BDF8] inline-block"></span>
           <span id="scout-speak-label">Speak now</span>
