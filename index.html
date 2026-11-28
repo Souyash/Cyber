@@ -753,14 +753,30 @@ globalThis.tailwind.config = {
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#94A3B8]/25 bg-white/5 text-xs font-medium text-white hover:bg-white/10 transition-colors">
-          <span class="w-2 h-2 rounded-full bg-[#38BDF8] inline-block"></span>
-          <span>Speak now</span>
+        <button id="scout-speak-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#94A3B8]/25 bg-white/5 text-xs font-medium text-white hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors">
+          <span id="scout-speak-dot" class="w-2 h-2 rounded-full bg-[#38BDF8] inline-block"></span>
+          <span id="scout-speak-label">Speak now</span>
         </button>
         <button id="toggle-scout-btn" type="button" class="p-1 text-[#94A3B8] hover:text-white" aria-label="Minimize Scout">
           <span class="material-symbols-outlined text-lg">expand_more</span>
         </button>
       </div>
+    </div>
+
+    <!-- Voice Module Search Listening Banner (Hidden by Default) -->
+    <div id="scout-voice-status" class="hidden bg-[#161B22] border-b border-[#2563EB]/40 px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-0.5 h-4" aria-hidden="true">
+          <span class="w-1 bg-[#38BDF8] rounded-full voice-wave-bar" style="animation-delay: 0s;"></span>
+          <span class="w-1 bg-[#2563EB] rounded-full voice-wave-bar" style="animation-delay: 0.15s;"></span>
+          <span class="w-1 bg-[#EF4444] rounded-full voice-wave-bar" style="animation-delay: 0.3s;"></span>
+          <span class="w-1 bg-[#38BDF8] rounded-full voice-wave-bar" style="animation-delay: 0.45s;"></span>
+        </div>
+        <span id="scout-voice-transcript" class="font-mono text-[11px] text-[#38BDF8] truncate max-w-[190px]">Listening for module...</span>
+      </div>
+      <button id="scout-voice-stop" type="button" class="font-mono text-[10px] uppercase tracking-wider text-[#EF4444] hover:text-white font-semibold">
+        Stop
+      </button>
     </div>
 
     <!-- Scout Body -->
@@ -784,9 +800,9 @@ globalThis.tailwind.config = {
       </div>
 
       <form id="scout-chat-form" class="mt-2 relative flex items-center">
-        <input id="scout-chat-input" type="text" placeholder="Ask Scout a question" class="w-full text-xs rounded-full border border-black/15 bg-white pl-4 pr-16 py-2.5 text-[#0D1117] placeholder-gray-400 focus:outline-none focus:border-[#0D1117]">
+        <input id="scout-chat-input" type="text" placeholder="Ask or speak a module name..." class="w-full text-xs rounded-full border border-black/15 bg-white pl-4 pr-16 py-2.5 text-[#0D1117] placeholder-gray-400 focus:outline-none focus:border-[#2563EB]">
         <div class="absolute right-2 flex items-center gap-1.5">
-          <button type="button" class="text-[#94A3B8] hover:text-[#0D1117]" aria-label="Voice">
+          <button id="scout-mic-btn" type="button" class="text-[#94A3B8] hover:text-[#2563EB] transition-colors" aria-label="Voice Module Search">
             <span class="material-symbols-outlined text-base">mic</span>
           </button>
           <button type="submit" class="w-6 h-6 rounded-full bg-[#0D1117] text-[#38BDF8] hover:bg-[#2563EB] hover:text-white flex items-center justify-center transition-colors" aria-label="Send">

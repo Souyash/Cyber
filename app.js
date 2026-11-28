@@ -182,6 +182,15 @@ function initScoutAssistant() {
   const chatMessages = document.getElementById('scout-messages');
   const quickBtns = document.querySelectorAll('[data-scout-action]');
 
+  // Voice Module Search Elements
+  const speakBtn = document.getElementById('scout-speak-btn');
+  const speakDot = document.getElementById('scout-speak-dot');
+  const speakLabel = document.getElementById('scout-speak-label');
+  const micBtn = document.getElementById('scout-mic-btn');
+  const voiceStatus = document.getElementById('scout-voice-status');
+  const voiceTranscript = document.getElementById('scout-voice-transcript');
+  const voiceStopBtn = document.getElementById('scout-voice-stop');
+
   if (!container || !chatForm) return;
 
   // Toggle minimize/maximize
@@ -193,11 +202,178 @@ function initScoutAssistant() {
     });
   }
 
+  // Module Search Catalog for Voice & Text Queries
+  const VOICE_MODULES = [
+    {
+      keywords: ['home', 'family', 'router', 'wifi', 'wi-fi', 'shield home'],
+      title: 'Shield Home & Router Security',
+      desc: 'Protects your home Wi-Fi, router firmware, family phones, and parental privacy settings.',
+      actionLabel: 'View Shield Home',
+      target: '#shield-plans'
+    },
+    {
+      keywords: ['office', 'small office', 'team', 'business', 'shield office'],
+      title: 'Shield Office (Most Popular)',
+      desc: 'Complete office network, firewall, Wi-Fi security, and device hardening for small teams without IT staff.',
+      actionLabel: 'View Shield Office',
+      target: '#shield-plans'
+    },
+    {
+      keywords: ['executive', 'leader', 'creator', 'influencer', 'impersonation', 'dark web', 'identity'],
+      title: 'Shield Executive & Creator Protection',
+      desc: 'Dark web identity monitoring, impersonation response, and personal device hardening for high-profile leaders and creators.',
+      actionLabel: 'View Executive & Creator Plans',
+      target: '#shield-plans'
+    },
+    {
+      keywords: ['emergency', 'hacked', 'spyware', 'breach', 'remediation', 'taken over', 'ransomware'],
+      title: 'Spyware & Breach Remediation',
+      desc: 'Immediate help to remove spyware, recover hijacked accounts, and lock down compromised devices.',
+      actionLabel: 'Jump to Emergency Help',
+      target: '#emergency-help'
+    },
+    {
+      keywords: ['product', 'endpoint', 'firewall', 'cloud', 'email', 'central', 'ztna'],
+      title: 'TrapsDetect Products Suite',
+      desc: 'Unified Endpoint, Xstream Firewall, Cloud & K8s Deception, Email AI, and TrapsDetect Central.',
+      actionLabel: 'Open Products Page',
+      href: 'products.html'
+    },
+    {
+      keywords: ['service', 'mdr', 'soc', 'monitoring', 'hunt', 'incident response'],
+      title: '24/7 Agentic MDR Services',
+      desc: 'Round-the-clock human-led threat hunting and sub-second containment across native and third-party stacks.',
+      actionLabel: 'Open Services Page',
+      href: 'services.html'
+    },
+    {
+      keywords: ['resource', 'report', 'x-ops', 'research', 'whitepaper', 'simulator'],
+      title: 'X-Ops Threat Research & Resources',
+      desc: 'State of Ransomware 2026, Active Adversary Playbooks, and zero-day threat advisories.',
+      actionLabel: 'Open Resources',
+      href: 'resources.html'
+    },
+    {
+      keywords: ['about', 'who we are', 'company', 'contact'],
+      title: 'About TrapsDetect',
+      desc: 'Learn how our red and blue team engineers protect organizations before attackers exploit gaps.',
+      actionLabel: 'Jump to About Section',
+      target: '#about-section'
+    }
+  ];
+
+  function findMatchingModule(query) {
+    const q = query.toLowerCase();
+    return VOICE_MODULES.find(m => m.keywords.some(kw => q.includes(kw))) || null;
+  }
+
+  // Voice Recognition Setup (Web Speech API + Graceful Fallback)
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let isListening = false;
+
+  function setListeningUI(active, statusText = 'Listening for module...') {
+    isListening = active;
+    if (active) {
+      container.classList.remove('scout-minimized');
+      if (toggleBtn) toggleBtn.innerHTML = '<span class="material-symbols-outlined text-lg">expand_more</span>';
+      if (voiceStatus) voiceStatus.classList.remove('hidden');
+      if (voiceTranscript) voiceTranscript.textContent = statusText;
+      if (speakDot) {
+        speakDot.classList.remove('bg-[#38BDF8]');
+        speakDot.classList.add('bg-[#EF4444]', 'animate-ping');
+      }
+      if (speakLabel) speakLabel.textContent = 'Listening...';
+      if (micBtn) micBtn.classList.add('text-[#EF4444]');
+    } else {
+      if (voiceStatus) voiceStatus.classList.add('hidden');
+      if (speakDot) {
+        speakDot.classList.add('bg-[#38BDF8]');
+        speakDot.classList.remove('bg-[#EF4444]', 'animate-ping');
+      }
+      if (speakLabel) speakLabel.textContent = 'Speak now';
+      if (micBtn) micBtn.classList.remove('text-[#EF4444]');
+    }
+  }
+
+  function startVoiceSearch() {
+    if (isListening) {
+      if (recognition) recognition.stop();
+      setListeningUI(false);
+      return;
+    }
+
+    if (!SpeechRec) {
+      setListeningUI(true, 'Voice API unavailable — type module below');
+      setTimeout(() => {
+        setListeningUI(false);
+        if (chatInput) {
+          chatInput.focus();
+          chatInput.placeholder = 'Try typing: "Shield Office" or "MDR Services"';
+        }
+      }, 2200);
+      return;
+    }
+
+    recognition = new SpeechRec();
+    recognition.lang = 'en-US';
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    let finalTranscript = '';
+
+    recognition.onstart = () => {
+      setListeningUI(true, 'Listening for module...');
+    };
+
+    recognition.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const t = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += t;
+        } else {
+          interim += t;
+        }
+      }
+      if (voiceTranscript) {
+        voiceTranscript.textContent = (finalTranscript || interim || 'Listening...').trim();
+      }
+    };
+
+    recognition.onerror = () => {
+      setListeningUI(false);
+    };
+
+    recognition.onend = () => {
+      const spoken = finalTranscript.trim();
+      setListeningUI(false);
+      if (spoken) {
+        handleUserQuery(spoken, true);
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch {
+      setListeningUI(false);
+    }
+  }
+
+  if (speakBtn) speakBtn.addEventListener('click', startVoiceSearch);
+  if (micBtn) micBtn.addEventListener('click', startVoiceSearch);
+  if (voiceStopBtn) {
+    voiceStopBtn.addEventListener('click', () => {
+      if (recognition) recognition.stop();
+      setListeningUI(false);
+    });
+  }
+
   // Handle Quick Action Buttons
   quickBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const action = btn.getAttribute('data-scout-action');
-      handleUserQuery(action);
+      handleUserQuery(action, false);
     });
   });
 
@@ -207,46 +383,59 @@ function initScoutAssistant() {
     const query = chatInput.value.trim();
     if (!query) return;
     chatInput.value = '';
-    handleUserQuery(query);
+    handleUserQuery(query, false);
   });
 
-  function handleUserQuery(text) {
-    // Add user bubble
+  function handleUserQuery(text, isVoice = false) {
     const userBubble = document.createElement('div');
-    userBubble.className = 'self-end bg-[#0055ff] text-white text-xs rounded-xl rounded-tr-none px-3.5 py-2 max-w-[85%] my-1.5 shadow-sm';
-    userBubble.textContent = text;
+    userBubble.className = 'self-end bg-[#2563EB] text-white text-xs rounded-xl rounded-tr-none px-3.5 py-2 max-w-[85%] my-1 shadow-sm';
+    userBubble.textContent = isVoice ? `[Voice] ${text}` : text;
     chatMessages.appendChild(userBubble);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
-    // Simulate AI typing indicator
     const typingIndicator = document.createElement('div');
-    typingIndicator.className = 'self-start bg-gray-100 text-gray-500 text-xs rounded-xl rounded-tl-none px-3 py-2 max-w-[85%] my-1.5 flex items-center gap-1';
-    typingIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce"></span><span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:0.2s]"></span><span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:0.4s]"></span>';
+    typingIndicator.className = 'self-start bg-white text-[#94A3B8] text-xs rounded-xl rounded-tl-none px-3 py-2 max-w-[85%] my-1 flex items-center gap-1 border border-black/5';
+    typingIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce"></span><span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce [animation-delay:0.2s]"></span><span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce [animation-delay:0.4s]"></span>';
     chatMessages.appendChild(typingIndicator);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
     setTimeout(() => {
       chatMessages.removeChild(typingIndicator);
       const aiReply = document.createElement('div');
-      aiReply.className = 'self-start bg-gray-100 text-gray-800 text-xs rounded-xl rounded-tl-none p-3 max-w-[90%] my-1.5 leading-relaxed shadow-sm';
+      aiReply.className = 'self-start bg-white text-[#0D1117] text-xs rounded-xl rounded-tl-none p-3 max-w-[92%] my-1 leading-relaxed shadow-sm border border-black/5';
 
       const lower = text.toLowerCase();
-      if (lower.includes('meeting') || lower.includes('book') || lower.includes('demo')) {
-        aiReply.innerHTML = `I'd be glad to schedule an architecture session! A Trapsdetect Senior Security Architect can walk you through live autonomous breach simulation and canary honeynet deployment. <button type="button" data-open-modal="demo" class="mt-2 block w-full py-1.5 rounded-lg bg-[#002266] text-white font-semibold text-center hover:bg-blue-700">Open Calendar Coordinate</button>`;
+      const matchedModule = findMatchingModule(text);
+
+      if (matchedModule) {
+        const navControl = matchedModule.href
+          ? `<a href="${matchedModule.href}" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedModule.actionLabel}</a>`
+          : `<a href="${matchedModule.target}" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8] transition-colors">${matchedModule.actionLabel}</a>`;
+
+        aiReply.innerHTML = `
+          <div class="font-mono text-[10px] text-[#2563EB] font-bold uppercase mb-1">MODULE MATCH</div>
+          <div class="font-semibold text-[#0D1117] mb-1">${matchedModule.title}</div>
+          <div class="text-gray-600">${matchedModule.desc}</div>
+          ${navControl}
+        `;
+
+        if (matchedModule.target) {
+          const targetEl = document.querySelector(matchedModule.target);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else if (lower.includes('meeting') || lower.includes('book') || lower.includes('demo') || lower.includes('call')) {
+        aiReply.innerHTML = `I can schedule a free 15-minute security check-up with a TrapsDetect specialist. <button type="button" data-open-modal="demo" class="mt-2 block w-full py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-center hover:bg-[#1D4ED8]">Open Booking Form</button>`;
       } else if (lower.includes('partner')) {
-        aiReply.textContent = `Welcome to the Trapsdetect MSP & Channel Partner Ecosystem! We offer 100% margin protection, NFR cloud deception licenses, and direct integration with your existing SOC/SIEM stack.`;
+        aiReply.textContent = `Welcome to the TrapsDetect Partner Ecosystem. We offer MSP licensing, co-managed 24/7 MDR, and full channel margin protection.`;
       } else if (lower.includes('support')) {
-        aiReply.textContent = `Trapsdetect 24/7 Global SOC Incident Response hotline is live. For emergency containment assistance, call 1-800-TRAP-911 or trigger automated isolation via the platform HUD.`;
-      } else if (lower.includes('crowdstrike') || lower.includes('falcon') || lower.includes('sophos')) {
-        aiReply.textContent = `Trapsdetect Fusion bridges the gap between Sophos Synchronized Security and CrowdStrike Falcon speed: combining agentless deception honeynets with continuous adversary breach emulation for sub-480ms kill-chain containment.`;
+        aiReply.textContent = `Our Spyware & Breach Remediation and 24/7 SOC team is ready to assist. Use "Get emergency help" for rapid containment.`;
       } else {
-        aiReply.textContent = `Trapsdetect Fusion deploys deceptive canary honeytokens across cloud, identity, and workloads with zero false positives. Would you like to run a live adversary attack simulation?`;
+        aiReply.textContent = `Try asking or speaking a module like "Shield Home", "Shield Office", "Products", "MDR Services", "Emergency Help", or "Resources".`;
       }
 
       chatMessages.appendChild(aiReply);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
-      // Rebind modal trigger if button was injected
       const modalBtn = aiReply.querySelector('[data-open-modal="demo"]');
       if (modalBtn) {
         modalBtn.addEventListener('click', () => {
@@ -257,7 +446,7 @@ function initScoutAssistant() {
           }
         });
       }
-    }, 850);
+    }, 450);
   }
 }
 
