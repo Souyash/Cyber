@@ -227,69 +227,95 @@ globalThis.tailwind.config = {
 
   <main id="hero" class="flex-1 flex flex-col">
     <!-- ====================================================================
-         1. TrapsDetect Shield Hero Section (Exact Content from Reference)
+         1. Opticore-Style 3D Liquid Hero Section (Exact Replica UI)
          ==================================================================== -->
-    <section class="relative overflow-hidden bg-[#0D1117] text-white pt-12 pb-20 sm:pt-16 sm:pb-24 border-b border-[#94A3B8]/20">
-      <div class="absolute inset-0 hero-god-rays pointer-events-none" aria-hidden="true"></div>
+    <section class="relative overflow-hidden bg-[#0D1117] text-white pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-[#94A3B8]/20 min-h-[82vh] flex flex-col justify-between">
+      <!-- Ambient Cobalt / Cyan / Signal-Red Nebula Glow -->
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 72% 45%, rgba(37, 99, 235, 0.28) 0%, rgba(56, 189, 248, 0.12) 28%, rgba(239, 68, 68, 0.08) 48%, rgba(13, 17, 23, 0) 72%);" aria-hidden="true"></div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Right-Edge Vertical Slide Indicators (Matches Reference) -->
+      <div class="hidden xl:flex flex-col items-center gap-2.5 absolute right-6 top-1/2 -translate-y-1/2 z-20" aria-hidden="true">
+        <span class="w-0.5 h-6 rounded-full bg-white"></span>
+        <span class="w-0.5 h-3 rounded-full bg-[#94A3B8]/40"></span>
+        <span class="w-0.5 h-3 rounded-full bg-[#94A3B8]/40"></span>
+      </div>
+
+      <!-- Main 2-Column Hero Grid -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center my-auto py-8">
         
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 flex flex-col items-start text-left gap-6">
-          <!-- Display Headline -->
-          <h1 class="font-headline text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08] hero-reveal" style="transition-delay: 180ms;">
-            Enterprise-grade security,<br>
-            <span class="text-[#38BDF8]">sized for real life.</span>
+        <!-- Left Hero Typography & Pinched CTA -->
+        <div class="lg:col-span-6 flex flex-col items-start text-left gap-4">
+          <span class="font-headline text-sm sm:text-base font-bold tracking-[0.22em] text-white uppercase hero-reveal" style="transition-delay: 80ms;">
+            WE ARE
+          </span>
+
+          <h1 class="font-headline text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white uppercase leading-[0.95] hero-reveal" style="transition-delay: 160ms;">
+            TRAPSDETECT
           </h1>
 
-          <!-- Subheadline -->
-          <p class="font-body text-sm sm:text-base text-[#94A3B8] max-w-xl leading-relaxed hero-reveal" style="transition-delay: 240ms;">
-            Your home Wi-Fi, your family's phones, your office router, your public profile. Attackers go after the people when the company is locked down. Shield protects them.
+          <p class="font-body text-xs sm:text-sm text-[#94A3B8] max-w-md leading-relaxed pt-1 hero-reveal" style="transition-delay: 240ms;">
+            In the evolving landscape of cyber threats, securing your home Wi-Fi, family devices, office routers, and enterprise infrastructure requires precision, speed, and zero-trust resilience.
           </p>
 
-          <!-- CTA Pair -->
-          <div class="flex flex-wrap items-center gap-4 pt-2 hero-reveal" style="transition-delay: 300ms;">
-            <button type="button" data-open-modal="demo" class="rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm px-6 py-3.5 transition-all shadow-[0_0_25px_rgba(37,99,235,0.4)]">
-              Book a security check-up
+          <!-- Connected Pinched Pill + Circular Icon CTA (Exact Replica) -->
+          <div class="pt-4 hero-reveal" style="transition-delay: 320ms;">
+            <button type="button" data-open-modal="demo" class="opticore-cta-group cursor-pointer focus:outline-none">
+              <span class="opticore-cta-pill rounded-full px-7 py-2.5 font-mono text-[11px] font-semibold tracking-widest uppercase text-white">
+                SIGN UP
+              </span>
+              <span class="opticore-cta-circle w-10 h-10 rounded-full bg-white text-[#0D1117] flex items-center justify-center shadow-lg">
+                <span class="material-symbols-outlined text-lg">call</span>
+              </span>
             </button>
-            <a href="#shield-plans" class="rounded-xl bg-[#161B22] border border-[#94A3B8]/25 hover:border-[#38BDF8] text-white font-headline font-semibold text-sm px-6 py-3.5 transition-colors">
-              Compare Shield plans
-            </a>
           </div>
         </div>
 
-        <!-- Right Hero Orbital Graphic (Exact Match to Screenshot) -->
-        <div class="lg:col-span-5 flex items-center justify-center relative hero-reveal-right hero-float-slow" style="transition-delay: 200ms;">
-          <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-            <!-- Outer Dashed Orbital Ring -->
-            <div class="absolute inset-0 rounded-full border border-dashed border-[#2563EB]/30"></div>
-            <!-- Inner Glow Ring -->
-            <div class="absolute inset-10 rounded-full bg-[#161B22]/90 border border-[#2563EB]/40 shadow-[0_0_50px_rgba(37,99,235,0.25)] flex items-center justify-center">
-              <!-- Center User Silhouette Icon -->
-              <svg viewBox="0 0 64 64" class="w-20 h-20 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="32" cy="22" r="10"/>
-                <path d="M14 52c0-9.94 8.06-18 18-18s18 8.06 18 18"/>
-              </svg>
-            </div>
-
-            <!-- 4 Orbiting Nodes -->
-            <!-- Top: Device -->
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#161B22] border border-[#2563EB]/50 flex items-center justify-center text-[#38BDF8] shadow-lg">
-              <span class="material-symbols-outlined text-lg">laptop_mac</span>
-            </div>
-            <!-- Right: Wifi / Network -->
-            <div class="absolute top-1/2 -right-3 -translate-y-1/2 w-10 h-10 rounded-full bg-[#161B22] border border-[#2563EB]/50 flex items-center justify-center text-[#38BDF8] shadow-lg">
-              <span class="material-symbols-outlined text-lg">wifi_lock</span>
-            </div>
-            <!-- Bottom: Cloud / Identity -->
-            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#161B22] border border-[#EF4444]/50 flex items-center justify-center text-[#EF4444] shadow-lg">
-              <span class="material-symbols-outlined text-lg">verified_user</span>
-            </div>
-            <!-- Left: Shield Lock -->
-            <div class="absolute top-1/2 -left-3 -translate-y-1/2 w-10 h-10 rounded-full bg-[#161B22] border border-[#2563EB]/50 flex items-center justify-center text-[#38BDF8] shadow-lg">
-              <span class="material-symbols-outlined text-lg">lock</span>
-            </div>
+        <!-- Right 3D Iridescent Liquid Silk Sculpture -->
+        <div class="lg:col-span-6 flex items-center justify-center relative hero-reveal-right hero-float-slow" style="transition-delay: 200ms;">
+          <div class="relative w-full max-w-lg lg:max-w-xl aspect-square flex items-center justify-center">
+            <img src="assets/hero-liquid-3d.jpg" alt="3D Iridescent Liquid Cyber Sculpture" class="w-full h-full object-contain mix-blend-lighten drop-shadow-[0_20px_60px_rgba(37,99,235,0.35)] select-none pointer-events-none">
           </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom 3-Column Hero Bar (Socials | Scroll Stamp | Arrows) -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 relative z-10 flex items-center justify-between pt-4 hero-reveal" style="transition-delay: 400ms;">
+        
+        <!-- Bottom Left: Minimalist Social Icons -->
+        <div class="flex items-center gap-4 text-[#94A3B8]">
+          <a href="#" aria-label="Facebook" class="hover:text-white transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="hover:text-white transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="X" class="hover:text-white transition-colors">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+
+        <!-- Bottom Center: Circular Rotating "SCROLL TO EXPLORE" Stamp -->
+        <a href="#shield-plans" aria-label="Scroll to explore" class="group relative w-16 h-16 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-full h-full scroll-stamp-spin text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">
+            <defs>
+              <path id="scrollCirclePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
+            </defs>
+            <text font-size="9.2" font-family="Red Hat Mono, monospace" font-weight="600" letter-spacing="2.4" fill="currentColor">
+              <textPath href="#scrollCirclePath">SCROLL TO EXPLORE &bull; SCROLL TO EXPLORE &bull;</textPath>
+            </text>
+          </svg>
+          <span class="material-symbols-outlined text-base text-white group-hover:translate-y-0.5 transition-transform absolute">arrow_downward</span>
+        </a>
+
+        <!-- Bottom Right: Left / Right Directional Arrows -->
+        <div class="flex items-center gap-4 text-[#94A3B8]">
+          <a href="#shield-plans" aria-label="Previous" class="hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-base">west</span>
+          </a>
+          <a href="#shield-plans" aria-label="Next" class="hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-base">east</span>
+          </a>
         </div>
 
       </div>

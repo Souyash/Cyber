@@ -288,6 +288,38 @@ body, html {
   100% { transform: rotate(360deg); }
 }
 
+.scroll-stamp-spin {
+  animation: spinSlow 14s linear infinite;
+}
+
+/* Connected Pinched Pill + Circle CTA */
+.opticore-cta-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.opticore-cta-pill {
+  background: linear-gradient(180deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.opticore-cta-group:hover .opticore-cta-pill {
+  border-color: #2563EB;
+  background: #2563EB;
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.4);
+}
+
+.opticore-cta-circle {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+.opticore-cta-group:hover .opticore-cta-circle {
+  transform: scale(1.06) rotate(10deg);
+  background-color: #38BDF8;
+}
+
 @keyframes spinReverse {
   0% { transform: rotate(360deg); }
   100% { transform: rotate(0deg); }
