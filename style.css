@@ -320,6 +320,38 @@ body, html {
   background-color: #38BDF8;
 }
 
+/* Giant Hollow Wireframe Watermark ("ABOUT") */
+.text-stroke-about {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(148, 163, 184, 0.22);
+  user-select: none;
+}
+
+/* Pinched Bridge Connector for Opticore CTA */
+.opticore-pinch-bridge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.opticore-pinch-bridge::before {
+  content: '';
+  position: absolute;
+  right: 30px;
+  width: 18px;
+  height: 16px;
+  background: #161B22;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  z-index: 0;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.opticore-cta-group:hover.opticore-pinch-bridge::before {
+  background: #2563EB;
+  border-color: #2563EB;
+}
+
 @keyframes spinReverse {
   0% { transform: rotate(360deg); }
   100% { transform: rotate(0deg); }
