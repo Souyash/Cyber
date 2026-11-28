@@ -279,6 +279,8 @@ function initReboundNav() {
 function initScoutAssistant() {
   const container = document.getElementById('scout-widget');
   const toggleBtn = document.getElementById('toggle-scout-btn');
+  const closeScoutBtn = document.getElementById('close-scout-btn');
+  const reopenScoutBtn = document.getElementById('reopen-scout-btn');
   const chatForm = document.getElementById('scout-chat-form');
   const chatInput = document.getElementById('scout-chat-input');
   const chatMessages = document.getElementById('scout-messages');
@@ -301,6 +303,24 @@ function initScoutAssistant() {
       container.classList.toggle('scout-minimized');
       const isMin = container.classList.contains('scout-minimized');
       toggleBtn.innerHTML = isMin ? '<span class="material-symbols-outlined text-lg">chat</span>' : '<span class="material-symbols-outlined text-lg">expand_more</span>';
+    });
+  }
+
+  // Close (Cross Cut) & Reopen Scout Chat Area
+  if (closeScoutBtn && reopenScoutBtn) {
+    closeScoutBtn.addEventListener('click', () => {
+      container.classList.add('hidden');
+      reopenScoutBtn.classList.remove('hidden');
+      reopenScoutBtn.classList.add('inline-flex');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    reopenScoutBtn.addEventListener('click', () => {
+      container.classList.remove('hidden');
+      container.classList.remove('scout-minimized');
+      if (toggleBtn) toggleBtn.innerHTML = '<span class="material-symbols-outlined text-lg">expand_more</span>';
+      reopenScoutBtn.classList.add('hidden');
+      reopenScoutBtn.classList.remove('inline-flex');
     });
   }
 

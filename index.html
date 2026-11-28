@@ -840,9 +840,37 @@ globalThis.tailwind.config = {
   </footer>
 
   <!-- ====================================================================
-       9. FLOATING AI ASSISTANT WIDGET (Unified Reference Palette)
+       9. FLOATING AI ASSISTANT WIDGET & MOBILE CONTACT DOCKS
        ==================================================================== -->
-  <aside id="scout-widget" class="fixed bottom-6 right-6 z-50 w-80 sm:w-96 rounded-2xl bg-white text-[#0D1117] shadow-2xl border border-black/10 overflow-hidden font-body transition-all duration-300">
+  <!-- Mobile-Only Left Side Floating Buttons: Call Us & Mail Us -->
+  <div class="fixed left-3 bottom-5 z-40 flex flex-col gap-2 md:hidden">
+    <a href="tel:+18008727911" aria-label="Call Us" class="inline-flex items-center gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-3.5 py-2.5 shadow-[0_6px_20px_rgba(37,99,235,0.45)] border border-[#38BDF8]/40 text-xs font-headline font-semibold transition-transform active:scale-95">
+      <span class="material-symbols-outlined text-base">call</span>
+      <span>Call Us</span>
+    </a>
+    <a href="mailto:security@trapsdetect.com" aria-label="Mail Us" class="inline-flex items-center gap-2 rounded-full bg-[#161B22]/95 backdrop-blur-md text-white px-3.5 py-2.5 shadow-xl border border-[#38BDF8]/35 text-xs font-headline font-semibold transition-transform active:scale-95">
+      <span class="material-symbols-outlined text-base text-[#38BDF8]">mail</span>
+      <span>Mail Us</span>
+    </a>
+  </div>
+
+  <!-- Mobile-Only Right Side Floating Button: WhatsApp Us -->
+  <div class="fixed right-3 bottom-20 z-40 flex flex-col gap-2 md:hidden">
+    <a href="https://wa.me/18008727911" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Us" class="inline-flex items-center gap-2 rounded-full bg-[#161B22]/95 backdrop-blur-md text-white px-3.5 py-2.5 shadow-xl border border-[#38BDF8]/45 text-xs font-headline font-semibold transition-transform active:scale-95">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#38BDF8] shrink-0" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Reopen Scout AI Floating Pill (Shown when Scout is closed) -->
+  <button id="reopen-scout-btn" type="button" class="hidden fixed bottom-5 right-3 sm:bottom-6 sm:right-6 z-50 items-center gap-2 rounded-full bg-[#0D1117] border border-[#38BDF8]/50 text-white px-4 py-2.5 shadow-[0_8px_25px_rgba(0,0,0,0.65)] hover:bg-[#2563EB] transition-all font-headline text-xs font-semibold">
+    <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+    <span>Scout AI</span>
+  </button>
+
+  <aside id="scout-widget" class="fixed bottom-4 right-3 w-[calc(100vw-24px)] max-w-[360px] sm:bottom-6 sm:right-6 sm:w-96 z-50 rounded-2xl bg-white text-[#0D1117] shadow-2xl border border-black/10 overflow-hidden font-body transition-all duration-300">
     <!-- Scout Header -->
     <div class="bg-[#0D1117] text-white border-b border-[#94A3B8]/20 p-3.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
@@ -852,16 +880,19 @@ globalThis.tailwind.config = {
           <span class="text-[11px] text-[#94A3B8] leading-tight">AI Cyber Assistant</span>
         </div>
       </div>
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1">
         <button id="scout-tts-toggle" type="button" title="Toggle Voice Explanation" class="p-1.5 rounded-full text-[#38BDF8] hover:bg-white/10 transition-colors" aria-label="Toggle Voice Explanation">
           <span id="scout-tts-icon" class="material-symbols-outlined text-base">volume_up</span>
         </button>
-        <button id="scout-speak-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#94A3B8]/25 bg-white/5 text-xs font-medium text-white hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors">
+        <button id="scout-speak-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#94A3B8]/25 bg-white/5 text-xs font-medium text-white hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors">
           <span id="scout-speak-dot" class="w-2 h-2 rounded-full bg-[#38BDF8] inline-block"></span>
           <span id="scout-speak-label">Speak now</span>
         </button>
         <button id="toggle-scout-btn" type="button" class="p-1 text-[#94A3B8] hover:text-white" aria-label="Minimize Scout">
           <span class="material-symbols-outlined text-lg">expand_more</span>
+        </button>
+        <button id="close-scout-btn" type="button" class="p-1 text-[#94A3B8] hover:text-[#EF4444] transition-colors" aria-label="Close Scout Chat">
+          <span class="material-symbols-outlined text-lg">close</span>
         </button>
       </div>
     </div>
