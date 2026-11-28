@@ -27,11 +27,11 @@ function initResourceFilters() {
     btn.addEventListener('click', () => {
       const cat = btn.getAttribute('data-resource-filter');
       filterBtns.forEach(b => {
-        b.classList.remove('bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
-        b.classList.add('bg-[#F4F6FA]', 'text-gray-600');
+        b.classList.remove('bg-[#0D1117]', 'text-[#38BDF8]', 'shadow-md');
+        b.classList.add('bg-[#F4F6FA]', 'text-[#94A3B8]');
       });
-      btn.classList.add('bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
-      btn.classList.remove('bg-[#F4F6FA]', 'text-gray-600');
+      btn.classList.add('bg-[#0D1117]', 'text-[#38BDF8]', 'shadow-md');
+      btn.classList.remove('bg-[#F4F6FA]', 'text-[#94A3B8]');
 
       cards.forEach(card => {
         const cardCat = card.getAttribute('data-resource-category');
@@ -153,10 +153,10 @@ function initReboundNav() {
     tab.addEventListener('click', function() {
       tabs.forEach(t => {
         t.classList.remove('active-rebound-tab', 'text-white');
-        t.classList.add('text-gray-400');
+        t.classList.add('text-[#94A3B8]');
       });
       this.classList.add('active-rebound-tab', 'text-white');
-      this.classList.remove('text-gray-400');
+      this.classList.remove('text-[#94A3B8]');
       activeTab = this;
       movePillTo(activeTab, false);
 
@@ -350,12 +350,12 @@ function initSophosModuleTabs() {
       if (!data) return;
 
       tabs.forEach(t => {
-        t.classList.remove('active-tab', 'bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
-        t.classList.add('bg-[#F4F6FA]', 'text-gray-600', 'hover:text-[#0D1017]');
+        t.classList.remove('active-tab', 'bg-[#0D1117]', 'text-[#38BDF8]', 'shadow-md');
+        t.classList.add('bg-[#F4F6FA]', 'text-[#94A3B8]', 'hover:text-[#0D1117]');
       });
 
-      tab.classList.add('active-tab', 'bg-[#0D1017]', 'text-[#60A5FA]', 'shadow-md');
-      tab.classList.remove('bg-[#F4F6FA]', 'text-gray-600', 'hover:text-[#0D1017]');
+      tab.classList.add('active-tab', 'bg-[#0D1117]', 'text-[#38BDF8]', 'shadow-md');
+      tab.classList.remove('bg-[#F4F6FA]', 'text-[#94A3B8]', 'hover:text-[#0D1117]');
 
       if (badgeEl) badgeEl.textContent = data.badge;
       if (titleEl) titleEl.textContent = data.title;
@@ -367,7 +367,7 @@ function initSophosModuleTabs() {
         bulletsEl.innerHTML = data.bullets.map(b => `
           <li class="flex items-start gap-2.5">
             <span class="material-symbols-outlined text-[#2563EB] text-lg shrink-0 mt-0.5">check_circle</span>
-            <span class="text-[#0D1017] font-body text-sm">${b}</span>
+            <span class="text-[#0D1117] font-body text-sm">${b}</span>
           </li>
         `).join('');
       }

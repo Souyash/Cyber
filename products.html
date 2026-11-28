@@ -26,13 +26,13 @@ globalThis.tailwind.config = {
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#090B10] text-white font-body antialiased selection:bg-[#3B82F6] selection:text-white">
+<body class="bg-[#0D1117] text-white font-body antialiased selection:bg-[#2563EB] selection:text-white">
 
   <!-- Shared Rebound Liquid UX Navbar -->
-  <header class="sticky top-0 z-50 w-full bg-[#090B10]/90 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-8">
+  <header class="sticky top-0 z-50 w-full bg-[#0D1117]/90 backdrop-blur-2xl border-b border-[#94A3B8]/20 py-3.5 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 group shrink-0">
-        <div class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/90 group-hover:border-white/30 transition-all shadow-inner">
+        <div class="w-8 h-8 rounded-full bg-white/5 border border-[#94A3B8]/25 flex items-center justify-center text-white/90 group-hover:border-white/30 transition-all shadow-inner">
           <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12"/>
             <path d="M12 6a6 6 0 0 1 6 6c0 3.314-2.686 6-6 6"/>
@@ -42,56 +42,56 @@ globalThis.tailwind.config = {
         <span class="font-headline font-semibold text-lg sm:text-xl tracking-tight text-white">Trapsdetect</span>
       </a>
 
-      <nav aria-label="Main Navigation" class="rebound-nav-island hidden lg:flex items-center bg-[#0D1017]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
+      <nav aria-label="Main Navigation" class="rebound-nav-island hidden lg:flex items-center bg-[#0D1117]/90 backdrop-blur-md border border-[#94A3B8]/20 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
         <span class="liquid-nav-pill" aria-hidden="true"></span>
-        <a href="index.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Home</a>
+        <a href="index.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Home</a>
         <a href="products.html" aria-current="page" class="rebound-tab active-rebound-tab rounded-full text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Products</a>
-        <a href="services.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Services</a>
-        <a href="solutions.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Solutions</a>
-        <a href="resources.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Resources</a>
-        <a href="company.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Company</a>
+        <a href="services.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Services</a>
+        <a href="solutions.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Solutions</a>
+        <a href="resources.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Resources</a>
+        <a href="company.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Company</a>
       </nav>
 
       <div class="flex items-center gap-3 shrink-0">
         <button type="button" data-open-modal="demo" class="group relative inline-flex items-center justify-center p-[2px] rounded-full bg-gradient-to-b from-white/20 via-white/5 to-black/60 shadow-[0_4px_16px_rgba(0,0,0,0.8)] hover:from-white/30 transition-all">
-          <div class="px-6 py-2 rounded-full bg-gradient-to-b from-[#1C1F28] to-[#0E1017] border border-white/10 flex items-center justify-center">
+          <div class="px-6 py-2 rounded-full bg-gradient-to-b from-[#161B22] to-[#0D1117] border border-[#94A3B8]/20 flex items-center justify-center">
             <span class="font-headline text-xs sm:text-sm font-medium tracking-wide text-white">Get Yours</span>
           </div>
         </button>
-        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-full bg-[#121620] border border-white/10 text-gray-300 hover:text-white" aria-label="Toggle Menu">
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-full bg-[#161B22] border border-[#94A3B8]/20 text-gray-300 hover:text-white" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-xl">menu</span>
         </button>
       </div>
     </div>
-    <div id="mobile-nav-menu" class="hidden lg:hidden pt-4 pb-2 px-2 flex flex-col gap-2 border-t border-white/10 mt-3">
-      <a href="index.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Home</a>
-      <a href="products.html" class="px-4 py-2 rounded-lg bg-[#1A1D26] text-white text-sm font-headline">Products</a>
-      <a href="services.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Services</a>
-      <a href="solutions.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Solutions</a>
-      <a href="resources.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Resources</a>
-      <a href="company.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Company</a>
+    <div id="mobile-nav-menu" class="hidden lg:hidden pt-4 pb-2 px-2 flex flex-col gap-2 border-t border-[#94A3B8]/20 mt-3">
+      <a href="index.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Home</a>
+      <a href="products.html" class="px-4 py-2 rounded-lg bg-[#161B22] text-white text-sm font-headline">Products</a>
+      <a href="services.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Services</a>
+      <a href="solutions.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Solutions</a>
+      <a href="resources.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Resources</a>
+      <a href="company.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Company</a>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="relative overflow-hidden bg-[#090B10] py-20 px-4 sm:px-8 border-b border-white/10">
+    <section class="relative overflow-hidden bg-[#0D1117] py-20 px-4 sm:px-8 border-b border-[#94A3B8]/20">
       <div class="absolute inset-0 hero-god-rays pointer-events-none"></div>
       <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center gap-6">
-        <span class="inline-flex items-center rounded-full bg-[#121620] border border-[#3B82F6]/40 px-4 py-1 font-mono text-xs text-[#60A5FA] uppercase tracking-wider">
+        <span class="inline-flex items-center rounded-full bg-[#161B22] border border-[#2563EB]/40 px-4 py-1 font-mono text-xs text-[#38BDF8] uppercase tracking-wider">
           ADAPTIVE CYBERSECURITY ECOSYSTEM
         </span>
         <h1 class="font-headline text-4xl sm:text-6xl font-bold tracking-tight text-white max-w-4xl">
-          Unified Products Built for <span class="text-[#60A5FA]">Machine-Speed Defense</span>
+          Unified Products Built for <span class="text-[#38BDF8]">Machine-Speed Defense</span>
         </h1>
-        <p class="font-body text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed">
+        <p class="font-body text-base sm:text-lg text-[#94A3B8] max-w-2xl leading-relaxed">
           Every Trapsdetect product shares real-time telemetry inside Trapsdetect Central, turning isolated endpoint, firewall, cloud, and email sensors into one synchronized defense fabric.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
           <button type="button" data-open-modal="demo" class="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-headline font-semibold text-sm px-8 py-3.5 transition-all shadow-[0_0_25px_rgba(37,99,235,0.4)]">
             Request Product Demo
           </button>
-          <a href="services.html" class="rounded-full bg-[#121620] border border-white/15 text-white font-headline font-semibold text-sm px-7 py-3.5 hover:border-[#60A5FA] transition-colors">
+          <a href="services.html" class="rounded-full bg-[#161B22] border border-[#94A3B8]/25 text-white font-headline font-semibold text-sm px-7 py-3.5 hover:border-[#38BDF8] transition-colors">
             Explore 24/7 MDR Services
           </a>
         </div>
@@ -99,7 +99,7 @@ globalThis.tailwind.config = {
     </section>
 
     <!-- Core Product Suite (White + Ice-Slate Bento Cards) -->
-    <section class="bg-white text-[#0D1017] py-20 px-4 sm:px-8">
+    <section class="bg-white text-[#0D1117] py-20 px-4 sm:px-8">
       <div class="max-w-7xl mx-auto flex flex-col gap-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
@@ -116,12 +116,12 @@ globalThis.tailwind.config = {
           <article class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-6 hover:shadow-lg transition-shadow">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="w-11 h-11 rounded-2xl bg-[#0D1017] text-[#60A5FA] flex items-center justify-center">
+                <span class="w-11 h-11 rounded-2xl bg-[#0D1117] text-[#38BDF8] flex items-center justify-center">
                   <span class="material-symbols-outlined">devices</span>
                 </span>
                 <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">INTERCEPT X</span>
               </div>
-              <h3 class="font-headline text-xl font-bold text-[#0D1017]">Trapsdetect Endpoint</h3>
+              <h3 class="font-headline text-xl font-bold text-[#0D1117]">Trapsdetect Endpoint</h3>
               <p class="font-body text-sm text-gray-600 leading-relaxed">
                 Deep-learning AI anti-malware, exploit prevention, and CryptoGuard anti-ransomware rollback for Windows, macOS, and Linux servers.
               </p>
@@ -137,12 +137,12 @@ globalThis.tailwind.config = {
           <article class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-6 hover:shadow-lg transition-shadow">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="w-11 h-11 rounded-2xl bg-[#0D1017] text-[#EF4444] flex items-center justify-center">
+                <span class="w-11 h-11 rounded-2xl bg-[#0D1117] text-[#EF4444] flex items-center justify-center">
                   <span class="material-symbols-outlined">security</span>
                 </span>
                 <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[#EF4444]/15 text-[#B91C1C]">XSTREAM NGFW</span>
               </div>
-              <h3 class="font-headline text-xl font-bold text-[#0D1017]">Trapsdetect Firewall</h3>
+              <h3 class="font-headline text-xl font-bold text-[#0D1117]">Trapsdetect Firewall</h3>
               <p class="font-body text-sm text-gray-600 leading-relaxed">
                 High-performance TLS 1.3 inspection, zero-day sandboxing, and Synchronized Security Heartbeat that isolates compromised hosts automatically.
               </p>
@@ -158,12 +158,12 @@ globalThis.tailwind.config = {
           <article class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-6 hover:shadow-lg transition-shadow">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="w-11 h-11 rounded-2xl bg-[#0D1017] text-[#60A5FA] flex items-center justify-center">
+                <span class="w-11 h-11 rounded-2xl bg-[#0D1117] text-[#38BDF8] flex items-center justify-center">
                   <span class="material-symbols-outlined">cloud_done</span>
                 </span>
                 <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">CNAPP + CANARY</span>
               </div>
-              <h3 class="font-headline text-xl font-bold text-[#0D1017]">Cloud &amp; K8s Workload Defense</h3>
+              <h3 class="font-headline text-xl font-bold text-[#0D1117]">Cloud &amp; K8s Workload Defense</h3>
               <p class="font-body text-sm text-gray-600 leading-relaxed">
                 Agentless cloud posture management (CSPM) combined with synthetic AWS IAM, S3, and Kubernetes decoy honeytokens.
               </p>
@@ -179,12 +179,12 @@ globalThis.tailwind.config = {
           <article class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-6 hover:shadow-lg transition-shadow">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="w-11 h-11 rounded-2xl bg-[#0D1017] text-[#60A5FA] flex items-center justify-center">
+                <span class="w-11 h-11 rounded-2xl bg-[#0D1117] text-[#38BDF8] flex items-center justify-center">
                   <span class="material-symbols-outlined">mark_email_read</span>
                 </span>
                 <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">ZERO-PHISH AI</span>
               </div>
-              <h3 class="font-headline text-xl font-bold text-[#0D1017]">Trapsdetect Email</h3>
+              <h3 class="font-headline text-xl font-bold text-[#0D1117]">Trapsdetect Email</h3>
               <p class="font-body text-sm text-gray-600 leading-relaxed">
                 Natural-language AI detects Business Email Compromise (BEC), credential harvesting, and zero-day malicious attachments before inbox delivery.
               </p>
@@ -200,12 +200,12 @@ globalThis.tailwind.config = {
           <article class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7 flex flex-col justify-between gap-6 hover:shadow-lg transition-shadow">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="w-11 h-11 rounded-2xl bg-[#0D1017] text-[#EF4444] flex items-center justify-center">
+                <span class="w-11 h-11 rounded-2xl bg-[#0D1117] text-[#EF4444] flex items-center justify-center">
                   <span class="material-symbols-outlined">vpn_lock</span>
                 </span>
                 <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[#EF4444]/15 text-[#B91C1C]">ZERO TRUST</span>
               </div>
-              <h3 class="font-headline text-xl font-bold text-[#0D1017]">Trapsdetect ZTNA &amp; NDR</h3>
+              <h3 class="font-headline text-xl font-bold text-[#0D1117]">Trapsdetect ZTNA &amp; NDR</h3>
               <p class="font-body text-sm text-gray-600 leading-relaxed">
                 Replaces legacy VPNs with continuous identity-and-device-health verification while NDR monitors encrypted east-west traffic for anomalies.
               </p>
@@ -218,16 +218,16 @@ globalThis.tailwind.config = {
           </article>
 
           <!-- 6. Central Fusion Console -->
-          <article class="rounded-3xl bg-[#0D1017] text-white border border-white/10 p-7 flex flex-col justify-between gap-6 shadow-xl">
+          <article class="rounded-3xl bg-[#0D1117] text-white border border-[#94A3B8]/20 p-7 flex flex-col justify-between gap-6 shadow-xl">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="w-11 h-11 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center">
                   <span class="material-symbols-outlined">hub</span>
                 </span>
-                <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[#2563EB]/25 text-[#60A5FA] border border-[#3B82F6]/40">FUSION CONSOLE</span>
+                <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[#2563EB]/25 text-[#38BDF8] border border-[#2563EB]/40">FUSION CONSOLE</span>
               </div>
               <h3 class="font-headline text-xl font-bold text-white">Trapsdetect Central</h3>
-              <p class="font-body text-sm text-gray-400 leading-relaxed">
+              <p class="font-body text-sm text-[#94A3B8] leading-relaxed">
                 Single cloud-native command plane unifying policies, XDR Threat Analysis Center, and third-party telemetry across your entire enterprise.
               </p>
             </div>
@@ -241,36 +241,36 @@ globalThis.tailwind.config = {
   </main>
 
   <!-- Enterprise Footer -->
-  <footer class="bg-[#090B10] text-gray-400 py-14 px-4 sm:px-8 border-t border-white/10 text-xs">
-    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 pb-10 border-b border-white/10">
+  <footer class="bg-[#0D1117] text-[#94A3B8] py-14 px-4 sm:px-8 border-t border-[#94A3B8]/20 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 pb-10 border-b border-[#94A3B8]/20">
       <div class="col-span-2 md:col-span-1 flex flex-col gap-2">
-        <span class="font-headline text-lg font-bold text-white tracking-tight">TRAPS<span class="text-[#60A5FA]">DETECT</span></span>
-        <p class="text-gray-500 leading-relaxed">Synchronized AI-driven cyber resilience for 600,000+ organizations worldwide.</p>
+        <span class="font-headline text-lg font-bold text-white tracking-tight">TRAPS<span class="text-[#38BDF8]">DETECT</span></span>
+        <p class="text-[#94A3B8] leading-relaxed">Synchronized AI-driven cyber resilience for 600,000+ organizations worldwide.</p>
       </div>
       <div class="flex flex-col gap-2">
         <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Products</span>
-        <a href="products.html" class="hover:text-[#60A5FA]">Endpoint Protection</a>
-        <a href="products.html" class="hover:text-[#60A5FA]">Xstream Firewall</a>
-        <a href="products.html" class="hover:text-[#60A5FA]">Cloud &amp; Deception</a>
-        <a href="products.html" class="hover:text-[#60A5FA]">Trapsdetect Central</a>
+        <a href="products.html" class="hover:text-[#38BDF8]">Endpoint Protection</a>
+        <a href="products.html" class="hover:text-[#38BDF8]">Xstream Firewall</a>
+        <a href="products.html" class="hover:text-[#38BDF8]">Cloud &amp; Deception</a>
+        <a href="products.html" class="hover:text-[#38BDF8]">Trapsdetect Central</a>
       </div>
       <div class="flex flex-col gap-2">
         <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Services</span>
-        <a href="services.html" class="hover:text-[#60A5FA]">24/7 Agentic MDR</a>
-        <a href="services.html" class="hover:text-[#60A5FA]">Incident Response</a>
-        <a href="services.html" class="hover:text-[#60A5FA]">Managed Risk &amp; BAS</a>
+        <a href="services.html" class="hover:text-[#38BDF8]">24/7 Agentic MDR</a>
+        <a href="services.html" class="hover:text-[#38BDF8]">Incident Response</a>
+        <a href="services.html" class="hover:text-[#38BDF8]">Managed Risk &amp; BAS</a>
       </div>
       <div class="flex flex-col gap-2">
         <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Solutions</span>
-        <a href="solutions.html" class="hover:text-[#60A5FA]">Ransomware Prevention</a>
-        <a href="solutions.html" class="hover:text-[#60A5FA]">Zero-Trust Architecture</a>
-        <a href="solutions.html" class="hover:text-[#60A5FA]">Healthcare &amp; Finance</a>
+        <a href="solutions.html" class="hover:text-[#38BDF8]">Ransomware Prevention</a>
+        <a href="solutions.html" class="hover:text-[#38BDF8]">Zero-Trust Architecture</a>
+        <a href="solutions.html" class="hover:text-[#38BDF8]">Healthcare &amp; Finance</a>
       </div>
       <div class="flex flex-col gap-2">
         <span class="font-mono text-white font-semibold uppercase tracking-wider mb-1">Company</span>
-        <a href="resources.html" class="hover:text-[#60A5FA]">X-Ops Threat Research</a>
-        <a href="company.html" class="hover:text-[#60A5FA]">Why Trapsdetect</a>
-        <a href="company.html" class="hover:text-[#60A5FA]">Global SOC &amp; Contact</a>
+        <a href="resources.html" class="hover:text-[#38BDF8]">X-Ops Threat Research</a>
+        <a href="company.html" class="hover:text-[#38BDF8]">Why Trapsdetect</a>
+        <a href="company.html" class="hover:text-[#38BDF8]">Global SOC &amp; Contact</a>
       </div>
     </div>
     <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -284,24 +284,24 @@ globalThis.tailwind.config = {
 
   <!-- Demo Modal -->
   <div id="demo-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="relative w-full max-w-lg rounded-3xl bg-[#090B10] border border-white/15 p-8 shadow-2xl text-white">
-      <button id="close-demo-modal" type="button" class="absolute top-4 right-4 p-1 text-gray-400 hover:text-white" aria-label="Close">
+    <div class="relative w-full max-w-lg rounded-3xl bg-[#0D1117] border border-[#94A3B8]/25 p-8 shadow-2xl text-white">
+      <button id="close-demo-modal" type="button" class="absolute top-4 right-4 p-1 text-[#94A3B8] hover:text-white" aria-label="Close">
         <span class="material-symbols-outlined text-xl">close</span>
       </button>
       <div class="flex items-center gap-2 mb-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#60A5FA]"></span>
-        <span class="font-mono text-xs text-[#60A5FA] font-bold uppercase tracking-wider">TRAPSDETECT FUSION</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+        <span class="font-mono text-xs text-[#38BDF8] font-bold uppercase tracking-wider">TRAPSDETECT FUSION</span>
       </div>
       <h3 class="font-headline text-2xl font-bold text-white mb-2">Start Your 14-Day Trial</h3>
-      <p class="text-sm text-gray-400 mb-6">Experience synchronized deception and sub-second breach containment.</p>
+      <p class="text-sm text-[#94A3B8] mb-6">Experience synchronized deception and sub-second breach containment.</p>
       <form id="demo-booking-form" class="space-y-4">
-        <input type="email" required placeholder="Work Email" class="w-full rounded-xl bg-[#121620] border border-white/15 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#60A5FA] focus:outline-none">
-        <input type="text" required placeholder="Organization" class="w-full rounded-xl bg-[#121620] border border-white/15 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#60A5FA] focus:outline-none">
+        <input type="email" required placeholder="Work Email" class="w-full rounded-xl bg-[#161B22] border border-[#94A3B8]/25 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#38BDF8] focus:outline-none">
+        <input type="text" required placeholder="Organization" class="w-full rounded-xl bg-[#161B22] border border-[#94A3B8]/25 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#38BDF8] focus:outline-none">
         <button type="submit" class="w-full py-3.5 rounded-full bg-[#2563EB] text-white font-headline font-semibold text-sm hover:bg-[#1D4ED8] transition-colors">
           Confirm Free Trial
         </button>
       </form>
-      <div id="demo-modal-success" class="hidden text-center py-6 text-[#60A5FA] font-semibold">Trial Initiated. Check your email for login credentials.</div>
+      <div id="demo-modal-success" class="hidden text-center py-6 text-[#38BDF8] font-semibold">Trial Initiated. Check your email for login credentials.</div>
     </div>
   </div>
 

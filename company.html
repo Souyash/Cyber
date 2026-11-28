@@ -26,13 +26,13 @@ globalThis.tailwind.config = {
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#090B10] text-white font-body antialiased selection:bg-[#3B82F6] selection:text-white">
+<body class="bg-[#0D1117] text-white font-body antialiased selection:bg-[#2563EB] selection:text-white">
 
   <!-- Shared Rebound Liquid UX Navbar -->
-  <header class="sticky top-0 z-50 w-full bg-[#090B10]/90 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-8">
+  <header class="sticky top-0 z-50 w-full bg-[#0D1117]/90 backdrop-blur-2xl border-b border-[#94A3B8]/20 py-3.5 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 group shrink-0">
-        <div class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/90 group-hover:border-white/30 transition-all shadow-inner">
+        <div class="w-8 h-8 rounded-full bg-white/5 border border-[#94A3B8]/25 flex items-center justify-center text-white/90 group-hover:border-white/30 transition-all shadow-inner">
           <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12"/>
             <path d="M12 6a6 6 0 0 1 6 6c0 3.314-2.686 6-6 6"/>
@@ -42,56 +42,56 @@ globalThis.tailwind.config = {
         <span class="font-headline font-semibold text-lg sm:text-xl tracking-tight text-white">Trapsdetect</span>
       </a>
 
-      <nav aria-label="Main Navigation" class="rebound-nav-island hidden lg:flex items-center bg-[#0D1017]/90 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
+      <nav aria-label="Main Navigation" class="rebound-nav-island hidden lg:flex items-center bg-[#0D1117]/90 backdrop-blur-md border border-[#94A3B8]/20 rounded-full p-1 shadow-[0_8px_30px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)]">
         <span class="liquid-nav-pill" aria-hidden="true"></span>
-        <a href="index.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Home</a>
-        <a href="products.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Products</a>
-        <a href="services.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Services</a>
-        <a href="solutions.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Solutions</a>
-        <a href="resources.html" class="rebound-tab rounded-full text-gray-400 hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Resources</a>
+        <a href="index.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Home</a>
+        <a href="products.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Products</a>
+        <a href="services.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Services</a>
+        <a href="solutions.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Solutions</a>
+        <a href="resources.html" class="rebound-tab rounded-full text-[#94A3B8] hover:text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Resources</a>
         <a href="company.html" aria-current="page" class="rebound-tab active-rebound-tab rounded-full text-white font-headline text-xs sm:text-sm font-medium px-4 py-2">Company</a>
       </nav>
 
       <div class="flex items-center gap-3 shrink-0">
         <button type="button" data-open-modal="demo" class="group relative inline-flex items-center justify-center p-[2px] rounded-full bg-gradient-to-b from-white/20 via-white/5 to-black/60 shadow-[0_4px_16px_rgba(0,0,0,0.8)] hover:from-white/30 transition-all">
-          <div class="px-6 py-2 rounded-full bg-gradient-to-b from-[#1C1F28] to-[#0E1017] border border-white/10 flex items-center justify-center">
+          <div class="px-6 py-2 rounded-full bg-gradient-to-b from-[#161B22] to-[#0D1117] border border-[#94A3B8]/20 flex items-center justify-center">
             <span class="font-headline text-xs sm:text-sm font-medium tracking-wide text-white">Get Yours</span>
           </div>
         </button>
-        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-full bg-[#121620] border border-white/10 text-gray-300 hover:text-white" aria-label="Toggle Menu">
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-full bg-[#161B22] border border-[#94A3B8]/20 text-gray-300 hover:text-white" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-xl">menu</span>
         </button>
       </div>
     </div>
-    <div id="mobile-nav-menu" class="hidden lg:hidden pt-4 pb-2 px-2 flex flex-col gap-2 border-t border-white/10 mt-3">
-      <a href="index.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Home</a>
-      <a href="products.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Products</a>
-      <a href="services.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Services</a>
-      <a href="solutions.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Solutions</a>
-      <a href="resources.html" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white text-sm font-headline">Resources</a>
-      <a href="company.html" class="px-4 py-2 rounded-lg bg-[#1A1D26] text-white text-sm font-headline">Company</a>
+    <div id="mobile-nav-menu" class="hidden lg:hidden pt-4 pb-2 px-2 flex flex-col gap-2 border-t border-[#94A3B8]/20 mt-3">
+      <a href="index.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Home</a>
+      <a href="products.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Products</a>
+      <a href="services.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Services</a>
+      <a href="solutions.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Solutions</a>
+      <a href="resources.html" class="px-4 py-2 rounded-lg text-[#94A3B8] hover:text-white text-sm font-headline">Resources</a>
+      <a href="company.html" class="px-4 py-2 rounded-lg bg-[#161B22] text-white text-sm font-headline">Company</a>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="relative overflow-hidden bg-[#090B10] py-20 px-4 sm:px-8 border-b border-white/10">
+    <section class="relative overflow-hidden bg-[#0D1117] py-20 px-4 sm:px-8 border-b border-[#94A3B8]/20">
       <div class="absolute inset-0 hero-god-rays pointer-events-none"></div>
       <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center gap-6">
-        <span class="inline-flex items-center rounded-full bg-[#121620] border border-[#3B82F6]/40 px-4 py-1 font-mono text-xs text-[#60A5FA] uppercase tracking-wider">
+        <span class="inline-flex items-center rounded-full bg-[#161B22] border border-[#2563EB]/40 px-4 py-1 font-mono text-xs text-[#38BDF8] uppercase tracking-wider">
           WHY TRAPSDETECT
         </span>
         <h1 class="font-headline text-4xl sm:text-6xl font-bold tracking-tight text-white max-w-4xl">
-          Defending <span class="text-[#60A5FA]">600,000+ Organizations</span> Across 150 Countries
+          Defending <span class="text-[#38BDF8]">600,000+ Organizations</span> Across 150 Countries
         </h1>
-        <p class="font-body text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed">
+        <p class="font-body text-base sm:text-lg text-[#94A3B8] max-w-2xl leading-relaxed">
           Recognized 17 times as a Gartner Magic Quadrant Leader, Trapsdetect unites AI-speed automation with global threat intelligence to defeat human-led cyberattacks.
         </p>
       </div>
     </section>
 
     <!-- Global Scale Stats -->
-    <section class="bg-white text-[#0D1017] py-20 px-4 sm:px-8 border-b border-gray-200">
+    <section class="bg-white text-[#0D1117] py-20 px-4 sm:px-8 border-b border-gray-200">
       <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7">
           <div class="font-mono text-4xl font-bold text-[#2563EB]">600K+</div>
@@ -99,7 +99,7 @@ globalThis.tailwind.config = {
           <p class="text-xs text-gray-600 mt-1">Across healthcare, finance, manufacturing, and government.</p>
         </div>
         <div class="rounded-3xl bg-[#F4F6FA] border border-black/[0.06] p-7">
-          <div class="font-mono text-4xl font-bold text-[#0D1017]">17x</div>
+          <div class="font-mono text-4xl font-bold text-[#0D1117]">17x</div>
           <div class="font-headline text-base font-semibold mt-2">Gartner Leader</div>
           <p class="text-xs text-gray-600 mt-1">Magic Quadrant for Endpoint Protection Platforms.</p>
         </div>
@@ -117,35 +117,35 @@ globalThis.tailwind.config = {
 
       <!-- Global SOC Hubs -->
       <div class="max-w-7xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-3xl bg-[#0D1017] text-white p-8 border border-white/10">
-          <span class="font-mono text-xs text-[#60A5FA] uppercase font-bold">AMERICAS SOC</span>
+        <div class="rounded-3xl bg-[#0D1117] text-white p-8 border border-[#94A3B8]/20">
+          <span class="font-mono text-xs text-[#38BDF8] uppercase font-bold">AMERICAS SOC</span>
           <h3 class="font-headline text-xl font-bold mt-2">Boston &amp; Austin</h3>
-          <p class="text-sm text-gray-400 mt-2">24/7 North American threat hunting command center and rapid incident response headquarters.</p>
+          <p class="text-sm text-[#94A3B8] mt-2">24/7 North American threat hunting command center and rapid incident response headquarters.</p>
         </div>
-        <div class="rounded-3xl bg-[#0D1017] text-white p-8 border border-white/10">
+        <div class="rounded-3xl bg-[#0D1117] text-white p-8 border border-[#94A3B8]/20">
           <span class="font-mono text-xs text-[#EF4444] uppercase font-bold">EMEA SOC</span>
           <h3 class="font-headline text-xl font-bold mt-2">Oxford &amp; Frankfurt</h3>
-          <p class="text-sm text-gray-400 mt-2">European X-Ops malware research lab, GDPR-sovereign data lake, and MDR operations.</p>
+          <p class="text-sm text-[#94A3B8] mt-2">European X-Ops malware research lab, GDPR-sovereign data lake, and MDR operations.</p>
         </div>
-        <div class="rounded-3xl bg-[#0D1017] text-white p-8 border border-white/10">
-          <span class="font-mono text-xs text-[#60A5FA] uppercase font-bold">APAC SOC</span>
+        <div class="rounded-3xl bg-[#0D1117] text-white p-8 border border-[#94A3B8]/20">
+          <span class="font-mono text-xs text-[#38BDF8] uppercase font-bold">APAC SOC</span>
           <h3 class="font-headline text-xl font-bold mt-2">Bengaluru &amp; Sydney</h3>
-          <p class="text-sm text-gray-400 mt-2">Asia-Pacific engineering hub powering AI-driven deception meshes and round-the-clock SOC coverage.</p>
+          <p class="text-sm text-[#94A3B8] mt-2">Asia-Pacific engineering hub powering AI-driven deception meshes and round-the-clock SOC coverage.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-[#090B10] text-gray-400 py-12 px-6 border-t border-white/10 text-xs">
+  <footer class="bg-[#0D1117] text-[#94A3B8] py-12 px-6 border-t border-[#94A3B8]/20 text-xs">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-      <span class="font-headline text-base font-bold text-white">TRAPS<span class="text-[#60A5FA]">DETECT</span></span>
+      <span class="font-headline text-base font-bold text-white">TRAPS<span class="text-[#38BDF8]">DETECT</span></span>
       <div class="flex flex-wrap gap-6">
-        <a href="index.html" class="hover:text-[#60A5FA]">Home</a>
-        <a href="products.html" class="hover:text-[#60A5FA]">Products</a>
-        <a href="services.html" class="hover:text-[#60A5FA]">Services</a>
-        <a href="solutions.html" class="hover:text-[#60A5FA]">Solutions</a>
-        <a href="resources.html" class="hover:text-[#60A5FA]">Resources</a>
-        <a href="company.html" class="hover:text-[#60A5FA]">Company</a>
+        <a href="index.html" class="hover:text-[#38BDF8]">Home</a>
+        <a href="products.html" class="hover:text-[#38BDF8]">Products</a>
+        <a href="services.html" class="hover:text-[#38BDF8]">Services</a>
+        <a href="solutions.html" class="hover:text-[#38BDF8]">Solutions</a>
+        <a href="resources.html" class="hover:text-[#38BDF8]">Resources</a>
+        <a href="company.html" class="hover:text-[#38BDF8]">Company</a>
       </div>
       <span>&copy; 2026 Trapsdetect Inc.</span>
     </div>
@@ -153,24 +153,24 @@ globalThis.tailwind.config = {
 
   <!-- Demo Modal -->
   <div id="demo-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="relative w-full max-w-lg rounded-3xl bg-[#090B10] border border-white/15 p-8 shadow-2xl text-white">
-      <button id="close-demo-modal" type="button" class="absolute top-4 right-4 p-1 text-gray-400 hover:text-white" aria-label="Close">
+    <div class="relative w-full max-w-lg rounded-3xl bg-[#0D1117] border border-[#94A3B8]/25 p-8 shadow-2xl text-white">
+      <button id="close-demo-modal" type="button" class="absolute top-4 right-4 p-1 text-[#94A3B8] hover:text-white" aria-label="Close">
         <span class="material-symbols-outlined text-xl">close</span>
       </button>
       <div class="flex items-center gap-2 mb-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#60A5FA]"></span>
-        <span class="font-mono text-xs text-[#60A5FA] font-bold uppercase tracking-wider">TRAPSDETECT</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+        <span class="font-mono text-xs text-[#38BDF8] font-bold uppercase tracking-wider">TRAPSDETECT</span>
       </div>
       <h3 class="font-headline text-2xl font-bold text-white mb-2">Contact Trapsdetect</h3>
-      <p class="text-sm text-gray-400 mb-6">Speak with our enterprise security team.</p>
+      <p class="text-sm text-[#94A3B8] mb-6">Speak with our enterprise security team.</p>
       <form id="demo-booking-form" class="space-y-4">
-        <input type="email" required placeholder="Work Email" class="w-full rounded-xl bg-[#121620] border border-white/15 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#60A5FA] focus:outline-none">
-        <input type="text" required placeholder="Organization" class="w-full rounded-xl bg-[#121620] border border-white/15 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#60A5FA] focus:outline-none">
+        <input type="email" required placeholder="Work Email" class="w-full rounded-xl bg-[#161B22] border border-[#94A3B8]/25 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#38BDF8] focus:outline-none">
+        <input type="text" required placeholder="Organization" class="w-full rounded-xl bg-[#161B22] border border-[#94A3B8]/25 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-[#38BDF8] focus:outline-none">
         <button type="submit" class="w-full py-3.5 rounded-full bg-[#2563EB] text-white font-headline font-semibold text-sm hover:bg-[#1D4ED8] transition-colors">
           Send Inquiry
         </button>
       </form>
-      <div id="demo-modal-success" class="hidden text-center py-6 text-[#60A5FA] font-semibold">Message Received. Our team will contact you shortly.</div>
+      <div id="demo-modal-success" class="hidden text-center py-6 text-[#38BDF8] font-semibold">Message Received. Our team will contact you shortly.</div>
     </div>
   </div>
 
